@@ -25,12 +25,18 @@
 
     <section class="hero">
         <div class="wrap hero-inner">
+            <div class="hero-photo">
+                <img src="assets/images/landing/trener.jpg" alt="Trener Apex Performancea" width="1100" height="1088"
+                     fetchpriority="high">
+            </div>
+            <div class="hero-copy">
             <p class="eyebrow light">APEX PERFORMANCE</p>
             <h1>{{ "landing.heroTitle" | translate }}</h1>
             <p class="hero-text">{{ "landing.heroText" | translate }}</p>
             <div class="hero-actions">
                 <button type="button" class="button white" (click)="ask('OnlineCoaching')">Online coaching</button>
                 <button type="button" class="button outline-light" (click)="ask('PrivateCoaching')">Private coaching</button>
+            </div>
             </div>
         </div>
     </section>
