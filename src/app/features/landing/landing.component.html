@@ -1,3 +1,196 @@
-<app-public-menu></app-public-menu>
+<div class="landing">
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a routerLink="/" class="brand" aria-label="Apex Performance">
+                <img src="assets/images/logo_light.svg" alt="" width="46" height="20">
+                <span>APEX PERFORMANCE</span>
+            </a>
+            <div class="topbar-actions">
+                <div class="languages" role="group" aria-label="Jezik / Language">
+                    @for (language of translationService.languages; track language.code) {
+                        <button type="button" [class.active]="translationService.language() === language.code"
+                                (click)="setLanguage(language.code)" [attr.aria-label]="language.name"
+                                [attr.aria-pressed]="translationService.language() === language.code">
+                            {{ language.code.toUpperCase() }}</button>
+                    }
+                </div>
+                @if (isLogged) {
+                    <a routerLink="/admin/dashboard" class="button small">{{ "landing.openApp" | translate }}</a>
+                } @else {
+                    <a routerLink="/authentication/login" class="button small ghost">{{ "landing.login" | translate }}</a>
+                }
+            </div>
+        </div>
+    </header>
 
-<router-outlet></router-outlet>
+    <section class="hero">
+        <div class="wrap hero-inner">
+            <p class="eyebrow light">APEX PERFORMANCE</p>
+            <h1>{{ "landing.heroTitle" | translate }}</h1>
+            <p class="hero-text">{{ "landing.heroText" | translate }}</p>
+            <div class="hero-actions">
+                <button type="button" class="button white" (click)="ask('OnlineCoaching')">Online coaching</button>
+                <button type="button" class="button outline-light" (click)="ask('PrivateCoaching')">Private coaching</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="programsTitle">
+        <p class="eyebrow">{{ "landing.programs" | translate }}</p>
+        <h2 id="programsTitle">{{ "landing.programsTitle" | translate }}</h2>
+
+        <div class="programs">
+            <article class="program">
+                <span class="program-tag">{{ "landing.online.tag" | translate }}</span>
+                <h3>Online coaching</h3>
+                <p>{{ "landing.online.text" | translate }}</p>
+                <ul class="checks">
+                    <li>{{ "landing.online.point1" | translate }}</li>
+                    <li>{{ "landing.online.point2" | translate }}</li>
+                    <li>{{ "landing.online.point3" | translate }}</li>
+                    <li>{{ "landing.online.point4" | translate }}</li>
+                </ul>
+                <button type="button" class="button" (click)="ask('OnlineCoaching')">{{ "landing.ask" | translate }}
+                    <span aria-hidden="true">→</span></button>
+            </article>
+
+            <article class="program featured">
+                <span class="program-tag">{{ "landing.private.tag" | translate }}</span>
+                <h3>Private coaching</h3>
+                <p>{{ "landing.private.text" | translate }}</p>
+                <ul class="checks">
+                    <li>{{ "landing.private.point1" | translate }}</li>
+                    <li>{{ "landing.private.point2" | translate }}</li>
+                    <li>{{ "landing.private.point3" | translate }}</li>
+                    <li>{{ "landing.private.point4" | translate }}</li>
+                </ul>
+                <button type="button" class="button white" (click)="ask('PrivateCoaching')">{{ "landing.ask" | translate }}
+                    <span aria-hidden="true">→</span></button>
+            </article>
+        </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="stepsTitle">
+        <p class="eyebrow">{{ "landing.steps" | translate }}</p>
+        <ol class="steps" id="stepsTitle">
+            <li><span class="step-number">1</span>
+                <strong>{{ "landing.step1.title" | translate }}</strong>{{ "landing.step1.text" | translate }}</li>
+            <li><span class="step-number">2</span>
+                <strong>{{ "landing.step2.title" | translate }}</strong>{{ "landing.step2.text" | translate }}</li>
+            <li><span class="step-number">3</span>
+                <strong>{{ "landing.step3.title" | translate }}</strong>{{ "landing.step3.text" | translate }}</li>
+        </ol>
+    </section>
+
+    <section class="wrap section" id="upit" aria-labelledby="formTitle">
+        <div class="form-card">
+            <div class="form-intro">
+                <p class="eyebrow">{{ "landing.ask" | translate }}</p>
+                <h2 id="formTitle">{{ "landing.form.title" | translate }}</h2>
+                <p class="muted">{{ "landing.form.text" | translate }}</p>
+            </div>
+
+            @if (state() === "sent") {
+                <div class="sent" role="status">
+                    <span class="sent-check" aria-hidden="true">✓</span>
+                    <h3>{{ "landing.form.sentTitle" | translate }}</h3>
+                    <p class="muted">{{ "landing.form.sentText" | translate }}</p>
+                    <button type="button" class="button ghost" (click)="newInquiry()">{{ "landing.form.another" | translate }}</button>
+                </div>
+            } @else {
+                <form (submit)="$event.preventDefault(); send()" novalidate>
+                    <div class="field">
+                        <span class="label">{{ "landing.form.program" | translate }}</span>
+                        <div class="segmented" role="radiogroup" [attr.aria-label]="'landing.form.program' | translate">
+                            <button type="button" role="radio" [attr.aria-checked]="program() === 'OnlineCoaching'"
+                                    [class.active]="program() === 'OnlineCoaching'" (click)="program.set('OnlineCoaching')">
+                                Online coaching</button>
+                            <button type="button" role="radio" [attr.aria-checked]="program() === 'PrivateCoaching'"
+                                    [class.active]="program() === 'PrivateCoaching'" (click)="program.set('PrivateCoaching')">
+                                Private coaching</button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <label class="field">
+                            <span class="label">{{ "landing.form.name" | translate }}</span>
+                            <input type="text" autocomplete="name" maxlength="100" required
+                                   [value]="name()" (input)="name.set($any($event.target).value)">
+                        </label>
+                        <label class="field">
+                            <span class="label">{{ "landing.form.email" | translate }}</span>
+                            <input type="email" autocomplete="email" maxlength="200" required
+                                   [value]="email()" (input)="email.set($any($event.target).value)">
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span class="label">{{ "landing.form.phone" | translate }}</span>
+                        <input type="tel" autocomplete="tel" maxlength="40"
+                               [value]="phone()" (input)="phone.set($any($event.target).value)">
+                    </label>
+
+                    <label class="field">
+                        <span class="label">{{ "landing.form.message" | translate }}</span>
+                        <textarea rows="5" maxlength="4000" required
+                                  [placeholder]="'landing.form.messagePlaceholder' | translate"
+                                  [value]="message()" (input)="message.set($any($event.target).value)"></textarea>
+                    </label>
+
+                    <!-- Left empty by people, it is not visible. -->
+                    <label class="trap" aria-hidden="true">Website
+                        <input type="text" tabindex="-1" autocomplete="off"
+                               [value]="website()" (input)="website.set($any($event.target).value)">
+                    </label>
+
+                    <label class="consent">
+                        <input type="checkbox" [checked]="consent()" (change)="consent.set($any($event.target).checked)">
+                        <span>{{ "landing.form.consent" | translate }}
+                            <a [href]="privacyPolicy()" target="_blank" rel="noopener">{{ "landing.form.privacy" | translate }}</a></span>
+                    </label>
+
+                    @if (state() === "error") {
+                        <p class="error" role="alert">{{ "landing.form.error" | translate }}</p>
+                    } @else if (state() === "limit") {
+                        <p class="error" role="alert">{{ "landing.form.limit" | translate }}</p>
+                    }
+
+                    <button type="submit" class="button wide" [disabled]="!valid() || state() === 'sending'">
+                        {{ (state() === "sending" ? "landing.form.sending" : "landing.form.send") | translate }}</button>
+                </form>
+            }
+        </div>
+    </section>
+
+    <section class="wrap section app" aria-labelledby="appTitle">
+        <div>
+            <p class="eyebrow">APEX PERFORMANCE</p>
+            <h2 id="appTitle">{{ "landing.app.title" | translate }}</h2>
+            <p class="muted">{{ "landing.app.text" | translate }}</p>
+        </div>
+        <div class="stores">
+            <a class="store" href="https://apps.apple.com/hr/app/apex-performance-fit/id6767208005" target="_blank" rel="noopener">
+                <svg width="18" height="21" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                <span><small>iPhone</small>App Store</span>
+            </a>
+            <a class="store" href="https://play.google.com/apps/testing/software.rdd.apexperformance" target="_blank" rel="noopener">
+                <svg width="17" height="19" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M325.3 234.3 104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
+                <span><small>{{ "landing.app.tester" | translate }}</small>Google Play</span>
+            </a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <div class="brand light">
+                <img src="assets/images/logo_dark.svg" alt="" width="46" height="20">
+                <span>APEX PERFORMANCE</span>
+            </div>
+            <nav class="footer-links">
+                <a [href]="privacyPolicy()" target="_blank" rel="noopener">{{ "landing.form.privacy" | translate }}</a>
+                <a routerLink="/authentication/login">{{ "landing.login" | translate }}</a>
+            </nav>
+            <p class="copy">© {{ year }} Apex Performance. {{ "landing.footer.rights" | translate }}</p>
+        </div>
+    </footer>
+</div>
