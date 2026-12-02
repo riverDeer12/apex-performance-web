@@ -102,6 +102,11 @@ export class AppMenu implements OnInit, OnDestroy {
             icon: "pi pi-fw pi-home",
             routerLink: ["/admin/dashboard"],
           },
+          {
+            label: t("menu.landingPage"),
+            icon: "pi pi-fw pi-globe",
+            routerLink: ["/"],
+          },
         ],
       },
       {
