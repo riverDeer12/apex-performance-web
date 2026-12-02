@@ -6,10 +6,10 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** test ispred produkcije (naslovna stranica)
-- **Zadnje ažurirano:** 2026-12-01
+- **Zadnje ažurirano:** 2026-12-02
 
 ## Zadnje isporučeno
-- 2026-12-01 Naslovna stranica (test): online i private coaching, forma za upit na e-mail, poveznice na aplikaciju
+- 2026-12-02 Naslovna stranica (test): online i private coaching, forma za upit na e-mail, poveznice na aplikaciju; poveznica na naslovnu u izborniku administracije
 - 2026-11-30 Pravila suradnje 1.2: paketi od 8, 10 i 12 treninga, 60 do 75 minuta, videi za mobilnost (hr, en, it, de)
 - 2026-11-17 Profilne slike klijenata, trenera i osoblja u svim popisima
 - 2026-11-17 Izvor pulsa na treningu (Apple Health ili Health Connect)

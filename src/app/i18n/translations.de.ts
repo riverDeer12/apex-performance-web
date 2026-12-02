@@ -157,6 +157,7 @@ export const de: Record<string, string> = {
     "topbar.profile": "Profil",
 
     "menu.home": "Startseite",
+    "menu.landingPage": "Landingpage",
     "menu.dashboard": "Dashboard",
     "menu.administrators": "Administratoren",
     "menu.appointments": "Termine",

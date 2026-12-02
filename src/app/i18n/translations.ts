@@ -162,6 +162,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "topbar.profile": "Profile",
 
     "menu.home": "Home",
+    "menu.landingPage": "Landing page",
     "menu.dashboard": "Dashboard",
     "menu.administrators": "Administrators",
     "menu.appointments": "Appointments",
@@ -1288,6 +1289,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "topbar.profile": "Profil",
 
     "menu.home": "Početna",
+    "menu.landingPage": "Naslovna stranica",
     "menu.dashboard": "Nadzorna ploča",
     "menu.administrators": "Administratori",
     "menu.appointments": "Termini",
