@@ -18,6 +18,8 @@ export class Client {
   // Profile picture link, null without a picture.
   pictureUrl?: string | null;
   lastCreditsIncrease!: Date;
+  // Only from current-client: false until a coach is assigned (web registration).
+  hasCoach?: boolean;
 
   get status(): string {
     return this.isDeleted ? "Inactive" : "Active";

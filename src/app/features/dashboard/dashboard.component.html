@@ -1,6 +1,12 @@
 <app-today-overview *ngIf="userRole == userRoles.Coach || userRole == userRoles.Administrator"></app-today-overview>
 
-<div class="row mb-3" *ngIf="userRole == userRoles.Client">
+<div class="row mb-3" *ngIf="userRole == userRoles.Client && waitingForCoach">
+    <p-card [style]="{ 'background-color': '#e8ebf4' }" [header]="'dashboard.waitingForCoachTitle' | translate">
+        <p class="m-0">{{ "dashboard.waitingForCoachText" | translate }}</p>
+    </p-card>
+</div>
+
+<div class="row mb-3" *ngIf="userRole == userRoles.Client && !waitingForCoach">
     <p-card [style]="{ 'background-color': loggedUserCredits > 0 ? '#d4eddaa8' : '#f8d7dacc' }"
             [header]="'dashboard.creditsStatus' | translate">
         <p class="m-0">

@@ -367,6 +367,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "publicMenu.contact": "Contact",
 
     "dashboard.creditsStatus": "Credits Status",
+    "dashboard.waitingForCoachTitle": "Your account is waiting for a coach",
+    "dashboard.waitingForCoachText": "Thanks for signing up! A coach will be assigned to you shortly and we will get in touch to arrange your first training. Until then, trainings, appointments and chat are not available yet.",
     "dashboard.youHave": "You have",
     "dashboard.appointmentsLeftSuffix": "appointments left.",
     "dashboard.noAppointmentsLeft": "You don't have any appointments left. Contact your coach for appointments top up.",
@@ -1494,6 +1496,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "publicMenu.contact": "Kontakt",
 
     "dashboard.creditsStatus": "Status kredita",
+    "dashboard.waitingForCoachTitle": "Tvoj račun čeka dodjelu trenera",
+    "dashboard.waitingForCoachText": "Hvala na registraciji! Uskoro ćemo ti dodijeliti trenera i javiti se da dogovorimo prvi trening. Do tada treninzi, termini i poruke još nisu dostupni.",
     "dashboard.youHave": "Imate",
     "dashboard.appointmentsLeftSuffix": "preostalih termina.",
     "dashboard.noAppointmentsLeft": "Nemate preostalih termina. Kontaktirajte svog trenera za dopunu termina.",
