@@ -120,6 +120,8 @@ export const it: Record<string, string> = {
     "landing.app.text": "Allenamenti, prenotazioni, progressi e chat con l'allenatore, su iPhone e Android.",
     "landing.app.tester": "Android · diventa tester",
     "landing.footer.rights": "Tutti i diritti riservati.",
+    "landing.theme.dark": "Tema scura",
+    "landing.theme.light": "Tema chiara",
     "landing.price.title": "Pacchetti",
     "landing.price.trainings": "allenamenti",
     "landing.price.note": "Prezzi in euro; non siamo soggetti a IVA.",

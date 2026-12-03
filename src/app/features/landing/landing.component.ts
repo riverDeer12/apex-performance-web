@@ -6,6 +6,7 @@ import { TranslatePipe } from "../../i18n/translate.pipe";
 import { TranslationService } from "../../i18n/translation.service";
 import { Language } from "../../i18n/translations";
 import { RevealDirective } from "./reveal.directive";
+import { LayoutService } from "../../layout/service/layout.service";
 import { AuthenticationService } from "../authentication/services/authentication.service";
 
 export type InquiryProgram = "OnlineCoaching" | "PrivateCoaching";
@@ -72,8 +73,10 @@ export class LandingComponent {
         this.message().trim().length >= 5 &&
         this.consent());
 
+    readonly isDark = computed(() => !!this.layoutService.isDarkTheme());
+
     constructor(private http: HttpClient, public translationService: TranslationService,
-                authenticationService: AuthenticationService) {
+                authenticationService: AuthenticationService, private layoutService: LayoutService) {
         this.isLogged = authenticationService.isUserLogged();
     }
 
@@ -82,6 +85,19 @@ export class LandingComponent {
         this.program.set(program);
         if (this.state() === "sent") this.state.set("idle");
         document.getElementById("upit")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Same setting as the theme switch in the app.
+    toggleTheme(): void {
+        const dark = !this.isDark();
+
+        try {
+            localStorage.setItem("theme", dark ? "dark" : "light");
+        } catch {
+            // Private mode: the theme just isn't remembered.
+        }
+
+        this.layoutService.layoutConfig.update((config) => ({ ...config, darkTheme: dark }));
     }
 
     setLanguage(language: Language): void {
