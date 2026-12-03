@@ -120,6 +120,8 @@ export const de: Record<string, string> = {
     "landing.app.text": "Trainings, Termine, Fortschritt und Chat mit dem Trainer, auf iPhone und Android.",
     "landing.app.tester": "Android · Tester werden",
     "landing.footer.rights": "Alle Rechte vorbehalten.",
+    "landing.theme.dark": "Dunkles Design",
+    "landing.theme.light": "Helles Design",
     "landing.price.title": "Pakete",
     "landing.price.trainings": "Trainings",
     "landing.price.note": "Preise in Euro; wir sind nicht umsatzsteuerpflichtig.",

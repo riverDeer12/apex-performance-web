@@ -9,7 +9,7 @@
 - **Zadnje ažurirano:** 2026-12-03
 
 ## Zadnje isporučeno
-- 2026-12-03 Naslovna (test): cijene paketa za online coaching, private coaching po dogovoru, česta pitanja, primjeri izjava klijenata (samo na testu), animacije, jezici u padajućem izborniku
+- 2026-12-03 Naslovna (test): cijene paketa za online coaching, private coaching po dogovoru, česta pitanja, primjeri izjava klijenata (samo na testu), animacije, jezici u padajućem izborniku, tamna i svijetla tema
 - 2026-12-03 Pravila privatnosti (test): treninzi s drugih uređaja (Garmin Connect, Strava…) iz Apple Healtha i Health Connecta
 - 2026-12-03 Registracija: mail studiju za svaku novu registraciju, poruka klijentu bez trenera na nadzornoj ploči
 - 2026-12-02 Naslovna stranica (test): online i private coaching, forma za upit na e-mail, poveznice na aplikaciju; poveznica na naslovnu u izborniku administracije

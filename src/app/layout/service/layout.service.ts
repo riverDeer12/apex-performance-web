@@ -83,6 +83,9 @@ export class LayoutService {
   private initialized = false;
 
   constructor() {
+    // The saved theme from the start (the effects below only react to changes).
+    if (this._config.darkTheme) document.documentElement.classList.add("app-dark");
+
     effect(() => {
       const config = this.layoutConfig();
       if (config) {

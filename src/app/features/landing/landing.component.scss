@@ -11,8 +11,34 @@
     --line: #e4e3df;
     --background: #f2f1ee;
     --heading: "Michroma", "Arial Black", Arial, sans-serif;
+    --surface: #fff;
+    --topbar: rgba(242, 241, 238, 0.92);
+    --accent: #0034c4;
+    --store-border: transparent;
 
     display: block;
+}
+
+// Dark theme: the same setting as the app (LayoutService, "app-dark" on <html>).
+:host-context(.app-dark) {
+    --navy: #e9ecf5;
+    --tint: #2a3352;
+    --tint-soft: #1a2240;
+    --ink: #e9ebf0;
+    --muted: #9aa1b0;
+    --line: #262a33;
+    --background: #0c0d11;
+    --surface: #15171d;
+    --topbar: rgba(12, 13, 17, 0.88);
+    --accent: #8ea8ff;
+    --store-border: #2e333d;
+
+    color-scheme: dark;
+
+    .topbar .brand {
+        .on-light { display: none; }
+        .on-dark { display: block; }
+    }
 }
 
 .landing {
@@ -104,7 +130,7 @@ h1, h2, h3 {
         border: 1px solid var(--line);
 
         &:hover:not(:disabled) {
-            background: #fff;
+            background: var(--surface);
         }
     }
 
@@ -138,7 +164,7 @@ h1, h2, h3 {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(242, 241, 238, 0.92);
+    background: var(--topbar);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
 }
@@ -172,6 +198,11 @@ h1, h2, h3 {
 
     &.light {
         color: #fff;
+    }
+
+    // Logo for the light or the dark theme.
+    .on-dark {
+        display: none;
     }
 
     @media (max-width: 560px) {
@@ -214,13 +245,34 @@ h1, h2, h3 {
         appearance: none;
 
         &:hover {
-            background-color: #fff;
+            background-color: var(--surface);
         }
 
         &:focus-visible {
             outline: 2px solid var(--blue);
             outline-offset: 2px;
         }
+    }
+}
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+
+    &:hover {
+        background: var(--surface);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
     }
 }
 
@@ -344,7 +396,7 @@ h1, h2, h3 {
     gap: 16px;
     padding: 32px;
     border-radius: 24px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
 
     h3 {
@@ -365,7 +417,7 @@ h1, h2, h3 {
     // Private coaching, the studio's main program.
     &.featured {
         background: linear-gradient(150deg, var(--blue) 0%, #0029a0 100%);
-        border-color: var(--blue);
+        border-color: var(--accent);
         color: #fff;
 
         h3 {
@@ -397,7 +449,7 @@ h1, h2, h3 {
     padding: 4px 12px;
     border-radius: 999px;
     background: var(--tint-soft);
-    color: var(--blue);
+    color: var(--accent);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -512,7 +564,7 @@ h1, h2, h3 {
         gap: 6px;
         padding: 24px;
         border-radius: 20px;
-        background: #fff;
+        background: var(--surface);
         border: 1px solid var(--line);
         color: var(--muted);
     }
@@ -558,7 +610,7 @@ h1, h2, h3 {
     margin: 0;
     padding: 24px;
     border-radius: 20px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
 
     // Without the app's global quote style (border, padding).
@@ -577,7 +629,7 @@ h1, h2, h3 {
             font-family: var(--heading);
             font-size: 44px;
             line-height: 1;
-            color: var(--blue);
+            color: var(--accent);
         }
     }
 
@@ -615,7 +667,7 @@ h1, h2, h3 {
 
     details {
         border-radius: 16px;
-        background: #fff;
+        background: var(--surface);
         border: 1px solid var(--line);
 
         &[open] summary::after {
@@ -647,7 +699,7 @@ h1, h2, h3 {
             height: 28px;
             border-radius: 50%;
             background: var(--tint-soft);
-            color: var(--blue);
+            color: var(--accent);
             font-size: 20px;
             font-weight: 400;
             line-height: 1;
@@ -673,7 +725,7 @@ h1, h2, h3 {
     gap: 28px;
     padding: clamp(24px, 4vw, 48px);
     border-radius: 28px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
 
     @media (min-width: 960px) {
@@ -728,8 +780,8 @@ textarea {
 
     &:focus {
         outline: none;
-        border-color: var(--blue);
-        background: #fff;
+        border-color: var(--accent);
+        background: var(--surface);
     }
 }
 
@@ -746,7 +798,7 @@ textarea {
         border: 0;
         border-radius: 10px;
         background: transparent;
-        color: var(--blue);
+        color: var(--accent);
         font: inherit;
         font-size: 14px;
         font-weight: 700;
@@ -780,12 +832,12 @@ textarea {
         width: 18px;
         height: 18px;
         margin-top: 2px;
-        accent-color: var(--blue);
+        accent-color: var(--accent);
         flex: none;
     }
 
     a {
-        color: var(--blue);
+        color: var(--accent);
     }
 }
 
@@ -851,7 +903,8 @@ textarea {
     gap: 10px;
     padding: 10px 18px;
     border-radius: 12px;
-    background: var(--ink);
+    background: #12151c;
+    border: 1px solid var(--store-border);
     color: #fff;
     text-decoration: none;
     line-height: 1.15;
@@ -879,7 +932,7 @@ textarea {
 .footer {
     margin-top: clamp(56px, 8vw, 96px);
     padding: 36px 0;
-    background: linear-gradient(135deg, var(--navy) 0%, #0b1d6b 60%, var(--blue) 140%);
+    background: linear-gradient(135deg, #0a1440 0%, #0b1d6b 60%, var(--blue) 140%);
     color: rgba(255, 255, 255, 0.75);
     font-size: 14px;
 }
