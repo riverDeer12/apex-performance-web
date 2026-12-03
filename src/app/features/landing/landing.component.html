@@ -56,6 +56,16 @@
                     <li>{{ "landing.online.point3" | translate }}</li>
                     <li>{{ "landing.online.point4" | translate }}</li>
                 </ul>
+                <div class="price">
+                    <span class="price-title">{{ "landing.price.title" | translate }}</span>
+                    <ul class="price-list">
+                        @for (item of packages; track item.trainings) {
+                            <li><span>{{ item.trainings }} {{ "landing.price.trainings" | translate }}</span>
+                                <strong>{{ item.price }} €</strong></li>
+                        }
+                    </ul>
+                    <p class="price-note">{{ "landing.price.note" | translate }}</p>
+                </div>
                 <button type="button" class="button" (click)="ask('OnlineCoaching')">{{ "landing.ask" | translate }}
                     <span aria-hidden="true">→</span></button>
             </article>
@@ -70,6 +80,10 @@
                     <li>{{ "landing.private.point3" | translate }}</li>
                     <li>{{ "landing.private.point4" | translate }}</li>
                 </ul>
+                <div class="price">
+                    <strong class="price-agreement">{{ "landing.price.byArrangement" | translate }}</strong>
+                    <p class="price-note">{{ "landing.price.byArrangementText" | translate }}</p>
+                </div>
                 <button type="button" class="button white" (click)="ask('PrivateCoaching')">{{ "landing.ask" | translate }}
                     <span aria-hidden="true">→</span></button>
             </article>
@@ -86,6 +100,35 @@
             <li><span class="step-number">3</span>
                 <strong>{{ "landing.step3.title" | translate }}</strong>{{ "landing.step3.text" | translate }}</li>
         </ol>
+    </section>
+
+    @if (showTestimonials) {
+        <section class="wrap section" aria-labelledby="testimonialsTitle">
+            <p class="eyebrow">{{ "landing.testimonials" | translate }}</p>
+            <h2 id="testimonialsTitle">{{ "landing.testimonialsTitle" | translate }}</h2>
+            <div class="testimonials">
+                @for (item of testimonials; track item.text) {
+                    <figure class="testimonial">
+                        <span class="sample">{{ "landing.testimonials.example" | translate }}</span>
+                        <blockquote>{{ item.text | translate }}</blockquote>
+                        <figcaption><strong>{{ item.name }}</strong> · {{ item.program }}</figcaption>
+                    </figure>
+                }
+            </div>
+        </section>
+    }
+
+    <section class="wrap section" aria-labelledby="faqTitle">
+        <p class="eyebrow">{{ "landing.faq" | translate }}</p>
+        <h2 id="faqTitle">{{ "landing.faqTitle" | translate }}</h2>
+        <div class="faq">
+            @for (n of faq; track n) {
+                <details>
+                    <summary>{{ "landing.faq.q" + n | translate }}</summary>
+                    <p>{{ "landing.faq.a" + n | translate }}</p>
+                </details>
+            }
+        </div>
     </section>
 
     <section class="wrap section" id="upit" aria-labelledby="formTitle">
