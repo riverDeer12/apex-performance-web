@@ -331,6 +331,8 @@ export const it: Record<string, string> = {
     "publicMenu.contact": "Contatti",
 
     "dashboard.creditsStatus": "Stato crediti",
+    "dashboard.waitingForCoachTitle": "Il tuo account è in attesa di un coach",
+    "dashboard.waitingForCoachText": "Grazie per esserti registrato! A breve ti assegneremo un coach e ti contatteremo per fissare il primo allenamento. Fino ad allora allenamenti, appuntamenti e messaggi non sono ancora disponibili.",
     "dashboard.youHave": "Hai",
     "dashboard.appointmentsLeftSuffix": "appuntamenti rimanenti.",
     "dashboard.noAppointmentsLeft": "Non hai più appuntamenti disponibili. Contatta il tuo allenatore per ricaricarli.",

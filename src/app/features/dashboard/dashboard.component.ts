@@ -58,6 +58,9 @@ export class DashboardComponent {
 
   loggedUserCredits!: number;
 
+  // Client registered on the web, no coach assigned yet.
+  waitingForCoach = false;
+
   get userRoles(): typeof Roles {
     return Roles;
   }
@@ -132,6 +135,7 @@ export class DashboardComponent {
     this.clientService.getCurrentClient().subscribe({
       next: (data: Client) => {
         this.loggedUserCredits = data.credits;
+        this.waitingForCoach = data.hasCoach === false;
       },
       error: (err) => {
         console.error(err);
