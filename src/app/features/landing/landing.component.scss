@@ -405,6 +405,71 @@ h1, h2, h3 {
     }
 }
 
+// Prices ------------------------------------------------------------------------
+
+.price {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: var(--tint-soft);
+
+    .featured & {
+        background: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.price-title {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.price-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--tint);
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+
+    // Lato: the heading font has no euro sign.
+    strong {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--navy);
+        white-space: nowrap;
+    }
+}
+
+.program .price-note {
+    margin: 10px 0 0;
+    font-size: 13px;
+}
+
+.price-agreement {
+    display: block;
+    font-family: var(--heading);
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
 // Steps --------------------------------------------------------------------------
 
 .steps {
@@ -449,6 +514,129 @@ h1, h2, h3 {
     background: var(--blue);
     color: #fff;
     font-weight: 700;
+}
+
+// Testimonials -------------------------------------------------------------------
+
+.testimonials {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+
+    @media (min-width: 860px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.testimonial {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 24px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+
+    // Without the app's global quote style (border, padding).
+    blockquote {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: 16px;
+        color: var(--ink);
+
+        &::before {
+            content: "“";
+            display: block;
+            height: 30px;
+            font-family: var(--heading);
+            font-size: 44px;
+            line-height: 1;
+            color: var(--blue);
+        }
+    }
+
+    figcaption {
+        margin-top: auto;
+        color: var(--muted);
+        font-size: 14px;
+
+        strong {
+            color: var(--navy);
+        }
+    }
+}
+
+// Placeholder testimonials (test only) say so.
+.sample {
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px dashed var(--muted);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+// FAQ ----------------------------------------------------------------------------
+
+.faq {
+    display: grid;
+    gap: 10px;
+    max-width: 860px;
+    margin-top: 28px;
+
+    details {
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid var(--line);
+
+        &[open] summary::after {
+            transform: rotate(45deg);
+        }
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 20px;
+        font-weight: 700;
+        color: var(--navy);
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::after {
+            content: "+";
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--tint-soft);
+            color: var(--blue);
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1;
+            transition: transform 0.15s;
+        }
+    }
+
+    p {
+        margin: 0;
+        padding: 0 20px 18px;
+        color: var(--muted);
+    }
 }
 
 // Inquiry form -------------------------------------------------------------------

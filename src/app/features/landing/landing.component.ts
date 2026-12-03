@@ -17,6 +17,22 @@ const PrivacyPolicies: Record<Language, string> = {
     de: "assets/documents/privacy_policy_de.html",
 };
 
+// Online coaching packages, the same prices as the packages of individual trainings
+// (cooperation rules 1.2).
+const OnlinePackages = [
+    { trainings: 8, price: 280 },
+    { trainings: 10, price: 300 },
+    { trainings: 12, price: 360 },
+];
+
+// Placeholder testimonials until real ones from clients arrive: marked as samples and
+// never shown on production (environment.production).
+const Testimonials = [
+    { text: "landing.testimonials.t1", name: "Marko", program: "Online coaching" },
+    { text: "landing.testimonials.t2", name: "Ivana", program: "Private coaching" },
+    { text: "landing.testimonials.t3", name: "Luka", program: "Online coaching" },
+];
+
 /**
  * Landing page of apex-performance.fit: online and private coaching, an inquiry form
  * for both (sent by email to the studio) and the apps. Logged in users get a button
@@ -29,6 +45,11 @@ const PrivacyPolicies: Record<Language, string> = {
     styleUrl: "./landing.component.scss",
 })
 export class LandingComponent {
+    readonly packages = OnlinePackages;
+    readonly testimonials = Testimonials;
+    readonly showTestimonials = !environment.production;
+    readonly faq = [1, 2, 3, 4, 5, 6];
+
     readonly program = signal<InquiryProgram>("PrivateCoaching");
     readonly name = signal("");
     readonly email = signal("");
