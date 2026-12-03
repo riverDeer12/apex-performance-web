@@ -5,6 +5,7 @@ import { environment } from "../../../environments/environment";
 import { TranslatePipe } from "../../i18n/translate.pipe";
 import { TranslationService } from "../../i18n/translation.service";
 import { Language } from "../../i18n/translations";
+import { RevealDirective } from "./reveal.directive";
 import { AuthenticationService } from "../authentication/services/authentication.service";
 
 export type InquiryProgram = "OnlineCoaching" | "PrivateCoaching";
@@ -40,7 +41,7 @@ const Testimonials = [
  */
 @Component({
     selector: "app-landing",
-    imports: [RouterLink, TranslatePipe],
+    imports: [RouterLink, TranslatePipe, RevealDirective],
     templateUrl: "./landing.component.html",
     styleUrl: "./landing.component.scss",
 })
