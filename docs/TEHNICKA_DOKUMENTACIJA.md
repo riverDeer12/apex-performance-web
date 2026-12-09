@@ -1,0 +1,908 @@
+# Apex Performance – web (Angular): tehnička dokumentacija
+
+Dokument opisuje web frontend aplikacije Apex Performance (repozitorij `apex-performance-web`).
+Sve tvrdnje temelje se na kodu u repozitoriju; identifikatori, putanje i rute navedeni su točno kako
+stoje u kodu. Pravila rada s granama i deployem nalaze se i u `CLAUDE.md` u korijenu repozitorija.
+
+---
+
+## Sadržaj
+
+1. [Pregled](#1-pregled)
+2. [Struktura projekta](#2-struktura-projekta)
+3. [Usmjeravanje i zaštita](#3-usmjeravanje-i-zaštita)
+4. [Izgled (layout)](#4-izgled-layout)
+5. [Moduli (features)](#5-moduli-features)
+6. [Naslovna stranica](#6-naslovna-stranica-featureslanding)
+7. [Internacionalizacija](#7-internacionalizacija)
+8. [Okruženja i build](#8-okruženja-i-build)
+9. [Deploy](#9-deploy)
+10. [Dokumenti](#10-dokumenti)
+11. [Testovi](#11-testovi)
+
+---
+
+## 1. Pregled
+
+Apex Performance je aplikacija za fitness coaching. Web frontend je jedna Angular aplikacija koja
+sadrži dva dijela:
+
+- **Javna naslovna stranica** na korijenu domene (`/`): online i private coaching, cijene paketa,
+  česta pitanja, forma za upit i poveznice na mobilne aplikacije.
+- **Aplikacija za administratore, trenere i klijente** pod `/admin/...` (nakon prijave na
+  `/authentication/login`): termini, zahtjevi, treninzi, vježbe, tjelesna mjerenja, chat,
+  korisnici, webshop administracija itd. Što korisnik vidi ovisi o ulozi i dozvolama iz JWT tokena.
+
+| Okruženje | Frontend | API |
+|---|---|---|
+| Produkcija | https://apex-performance.fit | https://apex-performance.fit/api |
+| Test | https://test.apex-performance.fit | https://test.apex-performance.fit/api |
+
+### Tehnološki stog
+
+Verzije su iz `package.json` (raspon) i instaliranih paketa u `node_modules` (stvarna verzija).
+
+| Paket | `package.json` | Instalirano | Namjena |
+|---|---|---|---|
+| `@angular/*` (core, router, forms, animations…) | `^19.0.0` | 19.0.5 | Framework (standalone komponente, signali) |
+| `@angular/cli`, `@angular-devkit/build-angular` | `^19.0.6` | 19.0.6 | Build (`application` builder), dev server, Karma |
+| `typescript` | `~5.6.2` | 5.6.3 | |
+| `primeng` | `^19.0.5` | 19.0.5 | UI komponente (tablice, dijalozi, toast, menu…) |
+| `@primeng/themes` | `^19.0.5` | 19.0.5 | Tema `Lara` |
+| `primeicons` | `^7.0.0` | | Ikone (`pi pi-…`) |
+| `tailwindcss` | `^3.4.17` | 3.4.17 | Utility CSS |
+| `tailwindcss-primeui` | `^0.3.2` | | Tailwind plugin za PrimeUI tokene |
+| `@microsoft/signalr` | `^8.0.7` | 8.0.7 | Chat u stvarnom vremenu (`/hubs/chat`) |
+| `chart.js` | `4.4.2` | 4.4.2 | Grafovi (napredak treninga, težina) |
+| `jwt-decode` | `^4.0.0` | 4.0.0 | Čitanje JWT tokena (uloge, dozvole, istek) |
+| `quill` | `^2.0.3` | 2.0.3 | Rich-text editor |
+| `rxjs` | `~7.8.0` | 7.8.1 | |
+| `zone.js` | `~0.15.0` | | |
+| `karma` / `jasmine-core` | `~6.4.0` / `~5.4.0` | 6.4.4 / 5.4.0 | Testovi |
+| `eslint`, `prettier` | `^9.14.0`, `^3.0.0` | | Lint i formatiranje (`npm run format`) |
+
+`@angular/cdk` nije izravna ovisnost, ali je instaliran kao ovisnost PrimeNG-a i koristi ga
+`LoaderService` (`@angular/cdk/overlay`).
+
+### Pokretanje aplikacije
+
+`src/main.ts` poziva `bootstrapApplication(AppComponent, appConfig)`.
+
+- `src/app.config.ts`:
+  - `provideRouter(appRoutes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation())`
+  - `provideHttpClient(withFetch(), withInterceptors([DefaultInterceptor]))`
+  - `provideAnimationsAsync()`
+  - `providePrimeNG({ theme: { preset: Lara, options: { darkModeSelector: '.app-dark' } } })`
+- `src/app.component.ts` (`app-root`): globalni `<p-confirmdialog>` i `<p-toast>` (oba `top-center`),
+  `<router-outlet>`, te pokreće `VersionCheckService`.
+- `src/app/core/version-check.service.ts`: svakih 5 minuta dohvaća `/version.json?t=<timestamp>`
+  (`cache: "no-store"`); ako se verzija promijenila u odnosu na onu pri učitavanju, radi
+  `window.location.reload()`. Datoteku `version.json` piše deploy workflow (vidi [Deploy](#9-deploy)).
+
+---
+
+## 2. Struktura projekta
+
+```
+apex-performance-web/
+├── .github/workflows/        GitHub Actions: deploy-test.yml, deploy-production.yml
+├── .angular/, dist/          build izlaz – PRATI SE u gitu (vidi poglavlje 8)
+├── docs/                     dokumentacija (ova datoteka)
+├── tools/documents/          izvori pravnih dokumenata + skripte za HTML/PDF
+├── src/
+│   ├── main.ts, app.component.ts, app.config.ts, app.routes.ts
+│   ├── index.html
+│   ├── styles.scss           globalni stilovi (uvozi tailwind.css, layout.scss, primeicons, theme-overrides.scss)
+│   ├── tailwind.css, theme-overrides.scss
+│   ├── environments/         environment.ts, .development.ts, .test.ts, .production.ts
+│   ├── assets/
+│   │   ├── documents/        PDF/HTML pravila i pravila privatnosti
+│   │   ├── images/           logotipi (svijetli/tamni), landing/trener.jpg, email/
+│   │   ├── icons/            favicon, manifest, ikone mišićnih skupina
+│   │   ├── layout/           SCSS layouta (topbar, menu, footer, responsive…)
+│   │   ├── templates/        workouts-import-template.xlsx
+│   │   ├── fonts/, video/, demo/
+│   └── app/
+│       ├── constants/        roles.ts, permissions.ts, error-codes.ts, client-plans.ts,
+│       │                     business-statuses.ts, dialog-form-config.ts, dialog-info-config.ts
+│       ├── core/             version-check.service.ts
+│       ├── enums/            action-type.ts, day-of-week.ts, entity-type.ts, redirect-type.ts
+│       ├── features/         moduli po domeni (poglavlje 5)
+│       ├── guards/           admin.guard.ts, access.guard.ts
+│       ├── i18n/             translation.service.ts, translate.pipe.ts, translations*.ts
+│       ├── interceptors/     default.interceptor.ts
+│       ├── layout/           component/ (AdminLayout, topbar, menu, sidebar…), service/layout.service.ts
+│       └── shared/           zajedničke komponente, servisi, modeli, DTO-ovi, extensions
+├── angular.json, package.json, tsconfig*.json, tailwind.config.js, eslint.config.js
+├── STATUS.md, CLAUDE.md
+├── production-pipeline.yml, test-pipeline.yml, test-pipelines.yml   (stari Azure DevOps pipelinei)
+└── vercel.json               (rewrite svih putanja na /index.html)
+```
+
+### Konvencije unutar feature mape
+
+Većina modula ima isti raspored:
+
+```
+features/<modul>/
+├── <modul>.component.{ts,html,scss}   glavna (lista/tablica) komponenta
+├── <modul>.routes.ts                  lazy rute (loadChildren)
+├── components/<x>-form/               forma za kreiranje/uređivanje (otvara se u DynamicDialog)
+├── models/                            TypeScript sučelja/klase
+└── services/<x>.service.ts            HTTP pozivi prema API-ju (environment.apiUrl + "/…")
+```
+
+Komponente su standalone; `angular.json` schematics postavlja `standalone: true`, `style: scss` i
+`skipTests: true` za komponente, servise i klase.
+
+### `shared/`
+
+| Putanja | Sadržaj |
+|---|---|
+| `shared/components/dialog-form` | Generički dijalog s formom (koristi se iz više modula; npr. ugrađuje `app-client-goal-form`) |
+| `shared/components/dialog-info` | Dijalog za prikaz detalja |
+| `shared/components/key-value-display` | Prikaz parova ključ–vrijednost |
+| `shared/components/loader` | Overlay za učitavanje (otvara ga `LoaderService`) |
+| `shared/components/user-avatar` | Avatar korisnika + `UserPictureService` (slike se dohvaćaju kao blob s API-ja) |
+| `shared/components/not-found`, `forbidden`, `error` | Stranice za `/not-found`, `/forbidden`, `/error` |
+| `shared/services/helper.service.ts` | `redirectUserAfterSubmit(...)`, `getDataStatus()` / `triggerDataRefresh()` (osvježavanje lista nakon spremanja) |
+| `shared/services/dialog-helper.service.ts` | Zatvaranje dijaloga po ID-u |
+| `shared/services/loader.service.ts` | Otvara/zatvara CDK overlay s loaderom |
+| `shared/services/validation.service.ts` | Pomoć za validaciju reaktivnih formi (`hasErrors`, klasa `ng-invalid ng-dirty`) |
+| `shared/models/` | `DefaultPostRequest`, `DefaultUpdateRequest` |
+| `shared/data-transfer-objects/` | `AppointmentsStatus`, `CatalogData` |
+| `shared/extensions/date-extensions.ts` | Pomoćne funkcije za datume |
+
+### `constants/` i `enums/`
+
+- `roles.ts` – `Roles.SuperAdmin`, `Roles.Administrator`, `Roles.Coach`, `Roles.Client`.
+- `permissions.ts` – nazivi dozvola (`CanGet…`, `CanCreate…`, `CanUpdate…`, `CanDelete…`) za
+  Administrators, Appointments, AppointmentRequests, AppointmentTypes, BodyMeasurements, Clients,
+  Coaches, FunctionalMovementScreens, Logs (`CanGetLogs`), RecurringAppointments, Roles, TimeSlots, Users.
+- `error-codes.ts` – `ERROR_CODE_MESSAGES` (API vraća numeričke kodove, npr. `1102` = pogrešno
+  korisničko ime/lozinka, `1500` = previše pokušaja) i `getErrorMessage(error)` koja čita
+  `error.error.errors.generalErrors[0]`.
+- `client-plans.ts` – `PrivateCoaching`, `OnlineCoaching`, `Membership`.
+- `business-statuses.ts` – `Approved`, `Declined`, `Canceled`, `InProgress`, `Pending`.
+- `dialog-form-config.ts` / `dialog-info-config.ts` – zajednička `DynamicDialogConfig` konfiguracija.
+- `enums/` – `ActionType` (Create/Update/Delete), `DayOfWeek`, `EntityType`, `RedirectType`
+  (Page/CloseDialog/NoRedirect).
+
+---
+
+## 3. Usmjeravanje i zaštita
+
+### 3.1 Tablica ruta
+
+Korijenske rute su u `src/app.routes.ts`. Moduli pod `/admin` učitavaju se lijeno (`loadChildren`
+/ `loadComponent`). `title` i `section` u `data` su ključevi prijevoda koje koristi `AppPageHeader`.
+
+**Javne rute**
+
+| Putanja | Komponenta | Guard |
+|---|---|---|
+| `/` | `LandingComponent` (`features/landing`) | – |
+| `/authentication/login` | `LoginComponent` | – |
+| `/authentication/registration` | `RegistrationComponent` | – |
+| `/authentication/reset-password` | `ResetPasswordComponent` (čita `?token=`) | – |
+| `/authentication/mail-confirmation` | `MailConfirmationComponent` (čita `?token=`) | – |
+| `/not-found` | `NotFound` | – |
+| `/forbidden` | `Forbidden` | – |
+| `/error` | `Error` | – |
+| `**` | preusmjerenje na `/not-found` | – |
+
+**Aplikacija – `/admin` (komponenta `AdminLayout`, `canActivate: [AdminGuard]`)**
+
+Stupac „`data.permissions`" prikazuje vrijednost zapisanu u definiciji rute (vidi napomenu u 3.2).
+
+| Putanja | Komponenta | `data.permissions` |
+|---|---|---|
+| `/admin/dashboard` | `DashboardComponent` | – |
+| `/admin/administrators` | `AdministratorsComponent` | `CanGetAdministrators` |
+| `/admin/appointments` | `AppointmentsComponent` | `CanGetAppointments` |
+| `/admin/appointments/appointment-types` | `AppointmentTypesComponent` | `CanGetAppointmentTypes` |
+| `/admin/appointments/appointment-locations` | `AppointmentLocationsComponent` | – |
+| `/admin/appointments/appointment-requests` | `PendingAppointmentsComponent` | – |
+| `/admin/appointments/cancelation-requests` | `AppointmentRequestsComponent` (`requestType: "CancelationRequest"`) | – |
+| `/admin/appointments/join-requests` | `AppointmentRequestsComponent` (`requestType: "JoinRequest"`) | – |
+| `/admin/appointments/recurring-appointments` | `RecurringAppointmentsComponent` | `CanGetRecurringAppointments` |
+| `/admin/body-measurements` | `BodyMeasurementsComponent` | `CanGetBodyMeasurements` |
+| `/admin/chat` | `ChatComponent` | – |
+| `/admin/trainings` | `TrainingsComponent` | – |
+| `/admin/trainings/progress` | `TrainingProgressComponent` | – |
+| `/admin/trainings/templates` | `TrainingTemplatesComponent` | – |
+| `/admin/trainings/records` | `PersonalRecordsComponent` | – |
+| `/admin/clients` | `ClientsComponent` | `CanGetClients` |
+| `/admin/clients/functional-movement-screens` | `FunctionalMovementScreensComponent` | `CanGetFunctionalMovementScreens` |
+| `/admin/coaches` | `CoachesComponent` | `CanGetCoaches` |
+| `/admin/profile` | `ProfileComponent` (`loadComponent`) | – |
+| `/admin/shop` | preusmjerenje na `products` | – |
+| `/admin/shop/products` | `ShopProductsComponent` | – |
+| `/admin/shop/orders` | `ShopOrdersComponent` | – |
+| `/admin/shop/stock` | `ShopStockComponent` | – |
+| `/admin/shop/promo-codes` | `ShopPromoCodesComponent` | – |
+| `/admin/shop/stats` | `ShopStatsComponent` | – |
+| `/admin/shop/settings` | `ShopSettingsComponent` | – |
+| `/admin/time-slots` | `TimeSlotsComponent` | `CanGetTimeSlots` |
+| `/admin/users` | `UsersComponent` | `CanGetUsers` |
+| `/admin/users/device-tokens` | `DeviceTokensComponent` (`features/device-tokens`) | – |
+| `/admin/users/sessions` | `UserSessionsComponent` (`features/user-sessions`) | – |
+| `/admin/users/roles` | `RolesComponent` (`features/roles`) | `CanGetRoles` |
+| `/admin/users/audit-log` | `AuditLogsComponent` (`features/audit-logs`; komentar: samo super admin, API povijest vraća samo njemu) | – |
+| `/admin/users/logs` | `LogsComponent` | `CanGetLogs` |
+| `/admin/workouts` | `WorkoutsComponent` | – |
+| `/admin/workouts/types` | `WorkoutTypesComponent` | – |
+
+### 3.2 Guardovi
+
+**`AdminGuard`** (`guards/admin.guard.ts`) – jedini guard vezan na rute (na `/admin`). Provjerava samo
+je li korisnik prijavljen (`AuthenticationService.isUserLogged()`); ako nije, preusmjerava na
+`/authentication/login`. Ne provjerava ulogu ni dozvole.
+
+**`AccessGuard`** (`guards/access.guard.ts`) – čita `route.data['permissions']` i propušta samo ako
+korisnik ima sve navedene dozvole. **U trenutnom kodu nije dodan ni na jednu rutu**, pa
+`data.permissions` u definicijama ruta služi kao dokumentacija namjere; stvarnu zaštitu podataka
+radi API (403 → interceptor preusmjerava na `/forbidden`), a vidljivost u sučelju kontroliraju
+izbornik i komponente preko `AuthenticationService`.
+
+### 3.3 Uloge i dozvole iz JWT-a (`AuthenticationService`)
+
+`features/authentication/services/authentication.service.ts`. Token se nakon prijave sprema u
+`localStorage['token']` i dekodira se pomoću `jwt-decode` u `AuthResponse`
+(`exp`, `nameid`, `name`, `role`, `permissions`, `nbf`, `iat`).
+
+| Metoda | Ponašanje |
+|---|---|
+| `isUserLogged()` | `token.exp >= sada` (bez tokena → `false`) |
+| `getLoggedUserRoles()` | claim `role` kao niz (podržava i jednu vrijednost i niz) |
+| `getLoggedUserPermissions()` | claim `permissions` |
+| `checkPermission(p)` | `permissions.includes(p)` |
+| `validateUserRole(role?)` | `true` ako je korisnik `SuperAdmin`, inače `roles.includes(role)`. Poziv bez argumenta je dakle provjera „samo super admin". |
+| `getUserRole()` | svodi uloge na jednu: `Administrator` ili `SuperAdmin` → `Administrator`; zatim `Client`; zatim `Coach`; zadano `Client` |
+| `getLoggedUserUsername()` | claim `name` |
+| `validateToken(t)` | provjera isteka tokena iz URL-a (reset lozinke, potvrda maila) |
+| `logOut(url)` | `POST /authentication/logout` (ako je prijavljen), briše token, navigira na `url` |
+
+HTTP pozivi servisa: `POST /authentication/login`, `POST /users/register`,
+`POST /authentication/forgot-password`, `GET /authentication/mail-confirmation`,
+`POST /authentication/change-username`, `POST /authentication/logout`.
+
+Tokovi:
+
+- **Login** – ako je korisnik već prijavljen, preusmjerava na `/admin/dashboard`. Nakon uspjeha
+  sprema `token` i ide na `admin/dashboard`. Ako je u `sessionStorage` zapisano `sessionEnded=1`,
+  prikazuje poruku da je sesija završila (npr. prijava na drugom uređaju ili opoziv).
+- **Reset lozinke / potvrda maila** – token iz `?token=` se provjeri (`validateToken`) i privremeno
+  spremi u `localStorage['token']`; nevaljan token → `/authentication/login`.
+
+### 3.4 Interceptor (`interceptors/default.interceptor.ts`)
+
+Jedan funkcijski interceptor, `DefaultInterceptor`:
+
+1. **Loader** – za svaki zahtjev otvara overlay (`LoaderService.open()`) i drži ga najmanje
+   `MIN_OVERLAY_MS = 500` ms. Zahtjevi u pozadini to preskaču postavljanjem
+   `HttpContextToken` `SKIP_LOADER` na `true` (chat, obavijesti).
+2. **Autorizacija** – ako je korisnik prijavljen, dodaje `Authorization: Bearer <localStorage.token>`.
+3. **Greške**:
+   - `401` – ako je zahtjev nosio `Authorization` i nije `/authentication/logout`, zapisuje
+     `sessionStorage['sessionEnded'] = '1'`; briše token i navigira na `authentication/login`.
+   - `403` – navigira na `forbidden`.
+   - `500` – navigira na `error`.
+   - Greška se uvijek prosljeđuje dalje (`throwError`) da je komponenta može prikazati
+     (obično preko `getErrorMessage`).
+
+---
+
+## 4. Izgled (layout)
+
+### 4.1 `AdminLayout` (`layout/component/admin-layout.component.ts`)
+
+Okvir za sve rute pod `/admin`:
+
+```
+.layout-wrapper
+├── app-topbar
+├── app-sidebar            (sadrži app-menu)
+├── .layout-main-container
+│   ├── .layout-main
+│   │   ├── app-page-header
+│   │   └── router-outlet
+│   └── app-footer         ("Apex Performance by RDD")
+├── .layout-mask
+└── app-rules-acceptance-dialog
+```
+
+- CSS klase wrappera ovise o `LayoutService` (`layout-static`, `layout-overlay`,
+  `layout-static-inactive`, `layout-overlay-active`, `layout-mobile-active`).
+- Klik izvan sidebara i svaka navigacija (`NavigationEnd`) zatvaraju mobilni/overlay izbornik;
+  dok je mobilni izbornik otvoren, `body` dobiva `blocked-scroll`.
+- **`AppPageHeader`** iz najdublje rute čita `data.title` i `data.section` (ključevi prijevoda),
+  prikazuje naslov i sekciju (sekcija se skriva ako je jednaka naslovu) i postavlja
+  `document.title` na `"<naslov> | Apex Performance"`. Reagira na promjenu jezika.
+- **`RulesAcceptanceDialogComponent`** – vidi [rules](#rules) u poglavlju 5.
+
+### 4.2 Izbornik (`layout/component/app.menu.ts`)
+
+Model izbornika gradi se u `buildMenu()` i ponovno se gradi (kroz `effect`) kad se promijeni jezik
+ili broj nepročitanih chat poruka. Za trenere i klijente `AppMenu` pri inicijalizaciji pokreće
+`ChatService.start()` (SignalR), a u `ngOnDestroy` (odjava) ga zaustavlja.
+
+Oznake u tablici: **SA** = `SuperAdmin` (`validateUserRole()` bez argumenta), **Admin** =
+`getUserRole() === Administrator` (Administrator ili SuperAdmin), **Coach**, **Client**.
+
+| Grupa (hr) | Stavka | Ruta / akcija | Vidljivo |
+|---|---|---|---|
+| Početna | Nadzorna ploča | `/admin/dashboard` | svi |
+| | Naslovna stranica | `/` | svi |
+| Chat | Poruke (badge s brojem nepročitanih, „99+") | `/admin/chat` | Coach, Client |
+| Administratori | Administratori | `/admin/administrators` | SA |
+| Termini (grupa skrivena za Client) | Povijest termina | `/admin/appointments` | dozvola `CanGetAppointments` |
+| | Vrste termina | `/admin/appointments/appointment-types` | SA |
+| | Lokacije termina | `/admin/appointments/appointment-locations` | SA |
+| | Ponavljajući termini | `/admin/appointments/recurring-appointments` | dozvola `CanGetRecurringAppointments` |
+| Zahtjevi | Zahtjevi za termine / za otkazivanje / za pridruživanje | `/admin/appointments/appointment-requests`, `…/cancelation-requests`, `…/join-requests` | svi (API vraća samo ono što korisnik smije vidjeti) |
+| Treninzi | Treninzi, Napredak | `/admin/trainings`, `/admin/trainings/progress` | svi |
+| | Predlošci treninga, Osobni rekordi | `/admin/trainings/templates`, `/admin/trainings/records` | Admin, Coach |
+| Tjelesna mjerenja | Tjelesna mjerenja | `/admin/body-measurements` | dozvola `CanGetBodyMeasurements` ili Client (ili SA) |
+| Klijenti | Klijenti, FMS | `/admin/clients`, `/admin/clients/functional-movement-screens` | Coach ili SA |
+| Treneri | Treneri | `/admin/coaches` | SA |
+| Vremenski termini | Vremenski termini | `/admin/time-slots` | Coach ili SA |
+| Korisnici (grupa: SA ili Coach) | Sesije | `/admin/users/sessions` | SA, Coach (trener vidi sesije svojih klijenata) |
+| | Tokeni uređaja | `/admin/users/device-tokens` | SA |
+| | Korisnici | `/admin/users` | SA |
+| | Korisničke uloge | `/admin/users/roles` | SA |
+| | Pozadinski poslovi | `openJobsDashboard()` – vidi niže | SA |
+| | Povijest promjena | `/admin/users/audit-log` | SA |
+| | Zapisnici | `/admin/users/logs` | SA |
+| Vježbe | Vježbe | `/admin/workouts` | svi |
+| | Vrste vježbi | `/admin/workouts/types` | Admin, Coach |
+| Webshop | Narudžbe, Proizvodi, Skladište, Promo kodovi, Statistika, Postavke shopa | `/admin/shop/…` | Admin |
+
+**Pozadinski poslovi**: otvara prazan prozor odmah (da ga preglednik ne blokira kao popup), zatim
+dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
+`<origin API-ja>/jobs?token=<token>`.
+
+### 4.3 Topbar (`layout/component/app.topbar.ts`)
+
+- Gumb za otvaranje/zatvaranje izbornika (`layoutService.onMenuToggle()`).
+- Logo (svijetla/tamna varijanta prema temi) s poveznicom na `/`.
+- `AppConfigurator` (paleta) je u predlošku, ali skriven (`visibility: hidden`).
+- `app-language-switcher variant="topbar"` – gumb s kodom jezika (HR/EN/IT/DE) i popup izbornik sa
+  svim jezicima (kvačica uz trenutni).
+- Prekidač svijetle/tamne teme (ikona `pi-sun` / `pi-moon`).
+- `app-notifications-bell` – izvan sklopivog dijela, pa je vidljivo i na mobitelu.
+- Poveznica na `/admin/profile` sa slikom profila (`ProfileService.pictureUrl()`) ili ikonom, i
+  korisničkim imenom.
+- Odjava: čisti `ProfileService` i `UserPictureService`, zatim `logOut("/authentication/login")`.
+
+### 4.4 Tema (`layout/service/layout.service.ts`)
+
+- Početna konfiguracija: `preset: "Lara"`, `primary: "sky"`, `menuMode: "static"`,
+  `darkTheme: localStorage.getItem("theme") === "dark"`.
+- Tamna tema = klasa **`app-dark`** na `document.documentElement`. Isti selektor koriste PrimeNG
+  (`darkModeSelector: '.app-dark'` u `app.config.ts`) i Tailwind
+  (`darkMode: ['selector', '[class="app-dark"]']` u `tailwind.config.js`).
+- Spremljena tema primjenjuje se već u konstruktoru servisa; promjene se primjenjuju kroz `effect`
+  nad signalom `layoutConfig`, uz View Transitions API (`document.startViewTransition`) ako ga
+  preglednik podržava.
+- **`localStorage['theme']`**: topbar prije prebacivanja upisuje `"dark"`, a
+  `LayoutService.toggleDarkMode()` pri gašenju tamne teme upisuje `"light"`. Naslovna stranica upisuje
+  izravno `"dark"`/`"light"`. Rezultat je da se zadnji izbor pamti.
+- Izbornik: na desktopu (`window.innerWidth > 991`) prebacuje `staticMenuDesktopInactive`, na
+  mobitelu `staticMenuMobileActive`.
+- Javne stranice (login, registracija, reset lozinke, not-found, forbidden, error) koriste
+  `AppFloatingConfigurator` (plutajući prekidač teme/jezika).
+
+### 4.5 Ostalo u `layout/`
+
+- `app.sidebar.ts` – omotač za `app-menu`.
+- `app.menuitem.ts` – rekurzivna stavka izbornika (PrimeNG `MenuItem`).
+- `public-menu/` – `PublicMenuComponent` (Menubar s ključevima `publicMenu.*`); u trenutnom kodu ga
+  ne koristi nijedan predložak.
+
+---
+
+## 5. Moduli (features)
+
+Sve putanje API-ja su relativne na `environment.apiUrl` (npr. `https://apex-performance.fit/api`).
+
+### administrators
+Popis i uređivanje administratora (samo SA u izborniku).
+- Komponente: `AdministratorsComponent`, `AdministratorFormComponent`.
+- `AdministratorService`: `GET /administrators`, `GET /administrators/{id}`, `POST /administrators/`,
+  `PUT /administrators/{id}`, `DELETE /administrators/{id}`.
+
+### appointments
+Termini i sve vezano uz njih; podmape su zasebne cjeline.
+- `AppointmentsComponent` + `AppointmentsListComponent` (povijest termina), `AppointmentFormComponent`
+  (novi termin; koristi i nadzorna ploča).
+- `AppointmentService`: `GET /appointments` (status termina prijavljenog korisnika),
+  `GET /appointments/occupied`, `GET /appointments/all`, `POST /appointments/`,
+  `GET /appointments/approve/{id}`, `GET /appointments/decline/{id}`, `GET /appointments/cancel/{id}`.
+- **appointment-types** – `AppointmentTypesComponent`, `AppointmentTypeFormComponent`;
+  `GET /appointment-types`, `GET /appointment-types/{id}`, `POST /appointment-types/coaches`,
+  `POST /appointment-types/`, `PUT /appointment-types/{id}`, `DELETE /appointment-types/{id}`.
+- **appointment-locations** – `AppointmentLocationsComponent`, `AppointmentLocationFormComponent`;
+  `GET|POST /appointment-locations`, `PUT|DELETE /appointment-locations/{id}`.
+- **appointment-requests** – `AppointmentRequestsComponent` (otkazivanja i pridruživanja, prema
+  `data.requestType`), `AppointmentsRequestsListComponent`, `CancelationRequestFormComponent`;
+  `GET /appointment-requests`, `GET /appointment-requests/pending`,
+  `POST /appointment-requests/cancelation/{appointmentId}`, `GET /appointment-requests/approve/{id}`,
+  `GET /appointment-requests/decline/{id}`, `GET /appointment-requests/join/{appointmentId}`.
+- **pending-appointments** – `PendingAppointmentsComponent`: termini koje su kreirali klijenti i čekaju
+  odobrenje (ruta `appointment-requests`).
+- **recurring-appointments** – `RecurringAppointmentsComponent`, `RecurringAppointmentFormComponent`;
+  `GET /recurring-appointments`, `GET /recurring-appointments/{id}/activity`,
+  `POST /recurring-appointments/`, `PUT /recurring-appointments/{id}`,
+  `GET /recurring-appointments/generate-next-week`. Model koristi `status: boolean` (true = aktivan).
+
+### audit-logs
+`AuditLogsComponent` – povijest promjena za super admina (tko je što kreirao, promijenio, obrisao ili
+vratio, sa starim i novim vrijednostima). `AuditLogService`: `GET /audit-logs` (s query parametrima).
+
+### authentication
+Vidi 3.3. Komponente: `LoginComponent`, `RegistrationComponent`, `ResetPasswordComponent`,
+`ResetPasswordFormComponent`, `MailConfirmationComponent`, `EmailFormComponent` (zaboravljena lozinka,
+otvara se iz logina u dijalogu), `ChangeUsernameFormComponent`.
+
+### body-measurements
+Tjelesna mjerenja klijenata.
+- `BodyMeasurementsComponent`, `BodyMeasurementFormComponent`, `WeightProgressChartComponent`
+  (linijski graf težine kroz vrijeme, zadnja težina i promjena od prvog mjerenja; Chart.js).
+- `BodyMeasurementService`: `GET /body-measurements`, `POST /body-measurements/`,
+  `PUT|DELETE /body-measurements/{id}`.
+
+### chat
+Chat trenera i njegovih klijenata. Trener bira klijente s kojima chata i može chat isključiti;
+klijent vidi samo uključene razgovore.
+- `ChatComponent`, `ChatService`.
+- REST (svi pozivi sa `SKIP_LOADER`): `GET /chat/conversations`, `GET /chat/contacts`,
+  `POST /chat/conversations/start` (`{ coachId }`), `POST /chat/conversations` (`{ clientId, isEnabled }`),
+  `GET|POST /chat/conversations/{id}/messages`, `POST /chat/conversations/{id}/images`,
+  `POST /chat/conversations/{id}/block`, `POST /chat/conversations/{id}/report`,
+  `GET /chat/conversations/{id}/attachments/{attachmentId}`, `POST /chat/conversations/{id}/read`,
+  `GET /chat/unread-count`.
+- SignalR: hub `environment.apiUrl + "/hubs/chat"`, token kroz `accessTokenFactory` (query string,
+  jer WebSocket ne može slati headere), `withCredentials: false`, automatski reconnect. Događaji:
+  `MessageReceived`, `MessagesRead`, `ConversationUpdated`; nakon reconnecta osvježava broj
+  nepročitanih. Poruke se šalju i učitavaju preko REST-a, hub samo gura događaje.
+- `unreadCount` je signal koji prikazuje izbornik.
+
+### client-goals
+Cilj i plan klijenta koje piše trener (jedan po klijentu).
+- `ClientGoalCardComponent` (na nadzornoj ploči klijenta), `ClientGoalFormComponent` (ugrađen u
+  `shared/components/dialog-form`).
+- `ClientGoalService`: `GET /client-goals/{clientId}`, `GET /client-goals/my`, `PUT /client-goals/{clientId}`.
+
+### clients
+- `ClientsComponent`, `ClientFormComponent`; u popisu se koristi i `MonthlyReviewsManagerComponent`
+  te prihvaćanja pravila (`RulesService.getAcceptances`).
+- `ClientService`: `GET /clients`, `GET /clients/coach/{coachId}`, `POST /clients/coaches`,
+  `GET /clients/current-client`, `POST /clients/`, `PUT|DELETE /clients/{id}`.
+- **functional-movement-screens** – `FunctionalMovementScreensComponent`,
+  `FunctionalMovementScreenFormComponent`; `GET /functional-movement-screens`,
+  `POST /functional-movement-screens/`, `PUT|DELETE /functional-movement-screens/{id}`.
+
+### coaches
+- `CoachesComponent`, `CoachFormComponent`.
+- `CoachService`: `GET /coaches/all`, `GET /coaches/{id}`, `GET /coaches/client`, `POST /coaches/`,
+  `PUT|DELETE /coaches/{id}`, `GET /coaches/current-coach` (preko `getCurrentCoachId()`).
+
+### dashboard
+`DashboardComponent` (`/admin/dashboard`), sadržaj ovisi o ulozi:
+- Coach/Administrator: `TodayOverviewComponent` – ključni brojevi, današnji termini kao timeline,
+  zahtjevi na čekanju, klijenti s malo kredita, neaktivni klijenti i mjesečni pregledi
+  (`GET /dashboard/today`, izravno preko `HttpClient`).
+- Client: kartica „čeka trenera" ili stanje kredita (preko `GET /clients/current-client`),
+  `app-client-goal-card`, `app-monthly-reviews-list`.
+- Coach: gumb za generiranje rasporeda (ponavljajući termini za sljedeći tjedan).
+- Svi: gumb „novi termin", `AppointmentsCalendarComponent` (odobreni i zauzeti termini) i popis
+  zahtjeva na čekanju (`GET /appointments`, `GET /appointments/occupied`,
+  `GET /appointment-requests/pending`).
+
+### device-tokens
+`DeviceTokensComponent` – FCM tokeni uređaja (SA). `DeviceTokenService`: `GET /fcm-tokens`.
+
+### landing
+Javna naslovna stranica – vidi [poglavlje 6](#6-naslovna-stranica-featureslanding).
+`components/shop/ShopComponent` je prazna komponenta bez rute.
+
+### monthly-reviews
+- `MonthlyReviewsListComponent` – mjesečni pregledi prijavljenog klijenta (najnoviji prvi).
+- `MonthlyReviewsManagerComponent` – trenerov pregled i forma za odabrani mjesec.
+- `MonthlyReviewService`: `GET /monthly-reviews` (opcionalno `?clientId=`), `PUT /monthly-reviews`,
+  `DELETE /monthly-reviews/{id}`.
+
+### notifications
+`NotificationsBellComponent` u topbaru: broj nepročitanih se osvježava periodički dok je kartica
+vidljiva (`visibilitychange`), popis se učitava pri otvaranju.
+`NotificationService` (svi pozivi sa `SKIP_LOADER`): `GET /notifications`,
+`POST /notifications/{id}/read`, `POST /notifications/read-all`, `DELETE /notifications/read`,
+`GET /notifications/unread-count`.
+
+### profile
+`ProfileComponent` (`/admin/profile`) – podaci profila, slika profila, a za klijente i pravila
+(`RulesService.getRules`).
+`ProfileService`: `GET|PUT /profile`, `PUT|GET|DELETE /profile/picture` (slika se dohvaća kao blob
+i prikazuje preko object URL-a).
+
+### roles
+`RolesComponent`, `RoleFormComponent` (ruta `/admin/users/roles`).
+`RoleService`: `GET /roles`, `GET /permissions`, `GET /roles/{id}`, `POST /roles/`,
+`PUT|DELETE /roles/{id}`.
+
+### rules
+Pravila suradnje za individualne treninge.
+- `RulesAcceptanceDialogComponent` (u `AdminLayout`): samo za ulogu Client; ako je
+  `rules.isRequired && !rules.isAccepted`, prikazuje dijalog koji se ne može zatvoriti (jedini izlaz je
+  odjava). Za maloljetne klijente prihvaća roditelj/skrbnik (`guardianName`) uz opcionalno odobrenje
+  samostalnog dolaska i odlaska (`independentTravelApproved`).
+- PDF po jeziku: `rulesDocumentUrl(rules, language)` – `documentUrls[language]`, inače hrvatski
+  `documentUrl` (hrvatska verzija je obvezujuća).
+- `RulesService`: `GET /rules`, `POST /rules/accept`, `GET /rules/acceptances`.
+
+### shop
+Administracija webshopa (izbornik: Admin). Sve pod `environment.apiUrl + "/shop/admin"`:
+- `ShopProductsComponent` – proizvodi s varijantama (veličina, boja) i vlastitim stanjem; slike se
+  dodaju nakon spremanja. `GET|POST /products`, `PUT|DELETE /products/{id}`,
+  `POST|PUT /products/{id}/images`, `DELETE /products/{id}/images/{imageId}`.
+- `ShopOrdersComponent` – narudžbe; plaćene idu u BoxNow paketomat i ovdje se označavaju poslanima.
+  `GET /orders`, `PUT /orders/{id}/status`.
+- `ShopStockComponent` – skladište po varijanti, primke/otpisi/inventura i povijest.
+  `GET /stock`, `POST /stock/{variantId}`, `GET /stock/{variantId}/movements`.
+- `ShopPromoCodesComponent` – postotak ili iznos popusta po komadu. `GET|POST /promo-codes`,
+  `PUT|DELETE /promo-codes/{id}`.
+- `ShopStatsComponent` – posjete (bez kolačića) i prodaja. `GET /stats?days=`.
+- `ShopSettingsComponent` – cijena i besplatna dostava, popust za klijente studija, e-mail za
+  narudžbe. `GET|PUT /settings`.
+- Slike proizvoda: `environment.apiUrl + "/shop/images/{imageId}"`. Cijene formatira
+  `utils/format-price.ts`.
+
+### time-slots
+`TimeSlotsComponent`, `TimeSlotFormComponent`.
+`TimeSlotService`: `GET /time-slots/all` (admin), `GET /time-slots` (trener), `POST /time-slots/available`,
+`GET /time-slots/recurring/available/{coachId}`, `POST /time-slots/coach`, `POST /time-slots/`,
+`PUT /time-slots/{id}`, `GET /time-slots/{id}/coach/{coachId}/activity`.
+Napomena iz `CLAUDE.md`: `GET /api/time-slots/all` ne vraća polje `status` (za razliku od
+`GET /api/time-slots`), pa podatke admin endpointa ne filtrirati po `.status`.
+
+### trainings
+- `TrainingsComponent` (popis; prikaz ovisi o ulozi), `TrainingFormComponent` (Admin/Coach),
+  `TrainingDetailsComponent` (samo za čitanje), `TrainingProgressComponent` (trend snage, maksimalna
+  težina po vježbi, ponavljanja, treninzi po tjednu, serije po mišićnoj skupini; Chart.js; izbor
+  klijenta za ne-klijente), `TrainingTemplatesComponent` (predlošci trenera, administratori vide sve;
+  predložak se dodjeljuje klijentima), `PersonalRecordsComponent` (rekordi koje računa API iz
+  završenih treninga).
+- `TrainingService`: `GET|POST /trainings`, `PUT|DELETE /trainings/{id}`, `PUT /trainings/{id}/completion`.
+- `TrainingTemplateService`: `GET|POST /training-templates`, `PUT|DELETE /training-templates/{id}`,
+  `POST /training-templates/{id}/assign` (`{ clients, date, notifyClient }`).
+- `PersonalRecordService`: `GET /personal-records` (s parametrima).
+
+### user-sessions
+`UserSessionsComponent` – zadnje sesije korisnika i opoziv. `UserSessionService`:
+`GET /user-sessions`, `GET /user-sessions/{userId}`, `POST /user-sessions/{sessionId}/revoke`.
+
+### users
+- `UsersComponent`, `UserFormComponent`, `LogsComponent` (zapisnici jednog dana: sažetak, greške
+  grupirane po uzroku, detalji sa stack traceom i svi zapisi istog zahtjeva).
+- `UserService`: `GET /users`, `GET /users/{id}`, `POST /users/`, `PUT|DELETE /users/{id}`,
+  `POST /users/reset-password`, `GET /background-jobs/dashboard-token`.
+- `LogService`: `GET /logs?level=&take=500[&file=][&search=]`, `GET /logs/request?requestId=[&file=]`.
+
+### workouts
+- `WorkoutsComponent` – popis vježbi; upravljanje za Admin/Coach (`validateUserRole`), klijenti samo
+  pregledavaju. Uvoz iz `.xlsx` (predložak `assets/templates/workouts-import-template.xlsx`) i favoriti.
+- `WorkoutFormComponent` – prihvaća YouTube poveznice (`watch?v=`, `youtu.be/`, `shorts/`, `/embed/`,
+  `/live/`).
+- `WorkoutTypesComponent` – sve vrste vježbi s brojem vježbi; administrator preimenuje/briše.
+- `WorkoutService`: `GET|POST /workouts`, `PUT|DELETE /workouts/{id}`, `POST /workouts/import`,
+  `PUT|DELETE /workouts/{id}/favorite`, `GET|POST /workout-types`, `PUT|DELETE /workout-types/{id}`.
+
+### Aktivno/neaktivno po modelu (iz `CLAUDE.md`)
+
+| Model | Polje | Značenje |
+|---|---|---|
+| `Client`, `Coach`, `Administrator`, `User`, `Role` | `isDeleted: boolean` | `true` = neaktivan |
+| `TimeSlot`, `RecurringAppointment` | `status: boolean` | `true` = aktivan |
+
+---
+
+## 6. Naslovna stranica (`features/landing`)
+
+`LandingComponent` je na ruti `/`, izvan `AdminLayout`-a, s vlastitim stilovima
+(`landing.component.scss`). Prijavljeni korisnik u zaglavlju dobiva gumb „otvori aplikaciju"
+(`/admin/dashboard`), neprijavljeni gumb za prijavu (`/authentication/login`).
+
+### 6.1 Sekcije
+
+| Redoslijed | Sekcija | Sadržaj |
+|---|---|---|
+| 1 | Zaglavlje (`header.topbar`) | Logo, izbor jezika, prekidač teme, prijava / otvori aplikaciju |
+| 2 | Hero | Fotografija `assets/images/landing/trener.jpg`, naslov, gumbi „Online coaching" i „Private coaching" (`ask(program)`) |
+| 3 | Programi | Online coaching s cijenama paketa (8 treninga 280 €, 10 → 300 €, 12 → 360 €, konstanta `OnlinePackages`); Private coaching „po dogovoru" |
+| 4 | Koraci | Tri koraka (`landing.step1..3`) |
+| 5 | Izjave klijenata | Samo ako `showTestimonials` (vidi 6.3) |
+| 6 | Česta pitanja | 6 pitanja (`landing.faq.q1..6` / `a1..6`) kao `<details>` |
+| 7 | Forma za upit (`id="upit"`) | Vidi 6.2 |
+| 8 | Aplikacija | Poveznice na App Store i Google Play (testna verzija) |
+| 9 | Podnožje | Pravila privatnosti, prijava, © godina |
+
+Gumbi programa pozivaju `ask(program)`: odabiru program u formi i glatko skrolaju do `#upit`.
+
+### 6.2 Forma za upit → `POST /api/inquiries`
+
+Stanje forme je u signalima (`program`, `name`, `email`, `phone`, `message`, `consent`, `website`,
+`state`). `valid` zahtijeva: ime, e-mail koji odgovara `/^\S+@\S+\.\S+$/`, poruku od barem 5 znakova
+i označenu privolu (s poveznicom na pravila privatnosti na jeziku posjetitelja).
+
+`send()` šalje `POST ${environment.apiUrl}/inquiries` s tijelom:
+
+```json
+{ "program": "OnlineCoaching | PrivateCoaching", "name": "...", "email": "...",
+  "phone": "... ili null", "message": "...", "website": "" }
+```
+
+- **Honeypot**: polje `website` je skriveno (`label.trap`, `aria-hidden`, `tabindex="-1"`); ljudi ga
+  ostavljaju praznim, spam skripte ga popune. Vrijednost se šalje API-ju.
+- **Stanja** (`state`): `idle` → `sending` → `sent` (potvrda + „pošalji novi upit") ili `error`;
+  odgovor **429** postavlja `limit` i prikazuje posebnu poruku o previše pokušaja.
+- Gumb za slanje je onemogućen dok forma nije valjana ili dok traje slanje.
+
+Pravila privatnosti po jeziku (`PrivacyPolicies`): `assets/documents/privacy_policy_hr.html`,
+`privacy_policy.html` (en), `privacy_policy_it.html`, `privacy_policy_de.html`.
+
+### 6.3 Primjeri izjava klijenata
+
+`Testimonials` su privremeni primjeri (označeni kao primjer, `landing.testimonials.example`).
+`showTestimonials = !environment.production`, pa se na produkcijskom buildu sekcija ne prikazuje,
+a na testu (development konfiguracija) prikazuje.
+
+### 6.4 Animacije – `RevealDirective`
+
+Selektor `[appReveal]` (programi, koraci, izjave, FAQ, forma, sekcija aplikacije):
+
+- Dodaje klasu `reveal`, a kad element uđe u viewport (`IntersectionObserver`, `threshold: 0.12`,
+  `rootMargin: "0px 0px -40px 0px"`) dodaje `in` i prestaje promatrati.
+- Uz `prefers-reduced-motion: reduce` ili bez `IntersectionObserver` direktiva ne radi ništa, pa je
+  element odmah vidljiv. SCSS dodatno gasi animacije hero dijela u
+  `@media (prefers-reduced-motion: reduce)`.
+
+### 6.5 Jezik i tema
+
+- **Jezik**: nativni `<select>` sa svim jezicima iz `TranslationService.languages` (naziv jezika na
+  tom jeziku); promjena poziva `setLanguage()` i sprema se u `localStorage['lang']`.
+- **Tema**: `toggleTheme()` upisuje `localStorage['theme']` (`"dark"`/`"light"`, u `try/catch` zbog
+  privatnog načina) i ažurira `LayoutService.layoutConfig` – ista postavka kao u aplikaciji.
+  Logo i ikona (sunce/mjesec) mijenjaju se prema `isDark()`.
+
+---
+
+## 7. Internacionalizacija
+
+Prijevodi su ručno napravljeni (ne koristi se `@angular/localize`).
+
+### 7.1 `TranslationService` (`i18n/translation.service.ts`)
+
+- Jezici (`LANGUAGES`): `hr` (Hrvatski, `hr-HR`), `en` (English, `en-GB`), `it` (Italiano, `it-IT`),
+  `de` (Deutsch, `de-DE`). Tip `Language = "en" | "hr" | "it" | "de"`.
+- `language` je **signal**; početna vrijednost iz `localStorage['lang']` ako je poznat jezik,
+  inače **`'hr'`** (i kad `localStorage` nije dostupan).
+- `effect` sprema svaku promjenu u `localStorage['lang']`.
+- `locale` (computed) – locale za formatiranje datuma i brojeva; `isEnglish` (computed).
+- `setLanguage(language)`.
+- `t(key)` – `translations[jezik][key]`, zatim engleski, zatim sam ključ (novi tekstovi nikad se ne
+  prikazuju kao ključ ako postoje na engleskom).
+
+Komponente koje grade tekst u TypeScriptu (izbornik, page header) čitaju `language()` unutar
+`effect`/`computed` da bi se osvježile pri promjeni jezika.
+
+### 7.2 `TranslatePipe`
+
+`{{ "menu.dashboard" | translate }}` – standalone pipe `translate`, `pure: false`, poziva
+`TranslationService.t(key)`.
+
+### 7.3 Datoteke prijevoda
+
+| Datoteka | Sadržaj |
+|---|---|
+| `i18n/translations.ts` | Tip `Language`, objekt `translations` s blokovima `en` i `hr`, te uvoz `it` i `de` |
+| `i18n/translations.it.ts` | `export const it: Record<string, string>` |
+| `i18n/translations.de.ts` | `export const de: Record<string, string>` |
+
+Ključevi su ravni stringovi s točkom kao imenskim prostorom, npr. `common.save`, `menu.dashboard`,
+`landing.form.send`, `shop.*`, `trainings.*`, `chat.*`.
+
+### 7.4 Pravilo za nove ključeve
+
+Novi ključ dodaj u **sva četiri jezika**: `en` i `hr` u `translations.ts`, te u `translations.it.ts`
+i `translations.de.ts`. Fallback na engleski sprječava prikaz sirovog ključa, ali tekst bi tada bio
+na engleskom za hr/it/de korisnike. (`CLAUDE.md` spominje `en` i `hr`; datoteke `it` i `de` u
+komentarima navode „same keys as English and Croatian".)
+
+---
+
+## 8. Okruženja i build
+
+### 8.1 Okruženja (`src/environments/`)
+
+| Datoteka | `production` | `apiUrl` | Koristi ga konfiguracija |
+|---|---|---|---|
+| `environment.ts` | `false` | `https://localhost:7173/api` | osnovna (bez zamjene datoteke) |
+| `environment.development.ts` | `false` | `https://test.apex-performance.fit/api` | `development` |
+| `environment.test.ts` | `false` | `https://test.apex-performance.fit/api` | `test` |
+| `environment.production.ts` | `true` | `https://apex-performance.fit/api` | `production` |
+
+Zamjena se radi kroz `fileReplacements` u `angular.json`.
+
+### 8.2 Build konfiguracije (`angular.json`)
+
+- Builder `@angular-devkit/build-angular:application`, izlaz `dist/apex-performance`
+  (preglednički dio u `dist/apex-performance/browser`).
+- Zadana build konfiguracija: **`production`** (budgeti: initial 2 MB upozorenje / 5 MB greška,
+  stil komponente 4 kB / 10 kB; `outputHashing: all`).
+- `development` i `test`: bez optimizacije, sa source mapama, `outputHashing: all`.
+- `ng serve` zadano koristi `development` (dakle testni API).
+
+### 8.3 Naredbe
+
+| Naredba | Što radi |
+|---|---|
+| `npm start` (`ng serve`) | Dev server, `development` konfiguracija (testni API) |
+| `ng build --configuration test` | Build prema testnom API-ju – za lokalnu provjeru |
+| `ng build --configuration production` / `npm run production` | Produkcijski build (produkcijski API) |
+| `npm run development` | `ng build --configuration development` (koristi ga deploy na test) |
+| `npm run watch` | Build u watch načinu, `development` |
+| `npm run format` | Prettier nad `js, mjs, ts, mts, d.ts, html` |
+| `npm test` (`ng test`) | Karma testovi (poglavlje 11) |
+
+Za lokalnu provjeru koristi `--configuration test`, da se slučajno ne radi s produkcijskim backendom.
+
+### 8.4 Važno: `dist/` i `.angular/` su u gitu
+
+Iako su build izlaz, `dist/` i `.angular/` se prate u gitu. Nakon svakog lokalnog `ng build` prije
+commita vrati ih:
+
+```bash
+git checkout -- dist/ .angular/
+```
+
+### 8.5 Stilovi
+
+`src/styles.scss` uvozi `tailwind.css`, `assets/layout/layout.scss`, `primeicons`,
+`assets/demo/demo.scss` i `theme-overrides.scss`. Tailwind (`tailwind.config.js`) skenira
+`./src/**/*.{html,ts,scss,css}`, koristi plugin `tailwindcss-primeui` i breakpointove
+`sm 576px`, `md 768px`, `lg 992px`, `xl 1200px`, `2xl 1920px`.
+
+---
+
+## 9. Deploy
+
+### 9.1 Grane
+
+| Grana | Uloga | Workflow |
+|---|---|---|
+| `production` | Radna grana; push pokreće produkcijski deploy | „Deploy to Production" – čeka ručno odobrenje |
+| `test` | Push pokreće deploy na test, bez odobrenja | „Deploy to Test" |
+
+Propisani tok iz `CLAUDE.md`: promjena se radi na `production`, prebaci se (`git stash`) na `test`,
+commit i push na `test`, pričeka se workflow i stvarno provjeri na https://test.apex-performance.fit,
+zatim se `test` spoji u `production` i pusha; vlasnik odobrava deploy u GitHubu, a nakon toga se
+provjeri status runa (`gh run view <id> --json status,conclusion`) i stvarna promjena na produkciji.
+
+### 9.2 GitHub Actions (`.github/workflows/`)
+
+Oba workflowa (`deploy-test.yml`, `deploy-production.yml`) su ista po strukturi:
+
+| | Test | Produkcija |
+|---|---|---|
+| Okidač | `push` na `test` | `push` na `production` |
+| Runner | `[self-hosted, apex-performance]` | `[self-hosted, apex-performance]` |
+| GitHub Environment | `test` | `production` (zahtijeva ručno odobrenje) |
+| `concurrency` | `deploy-test` | `deploy-production` (bez prekidanja tekućeg) |
+| Build | `npm run development` | `npm run production` |
+| `SITE_NAME` | `test.apex-performance.fit` | `apex-performance.fit` |
+| `DEPLOY_PATH` | `C:\inetpub\wwwroot\apex-performance-test\wwwroot` | `C:\inetpub\wwwroot\apex-performance\wwwroot` |
+
+Koraci:
+
+1. `actions/checkout@v4`, `actions/setup-node@v4` (Node `20.x`), `npm install`.
+2. Build (vidi tablicu); izlaz `dist/apex-performance/browser`.
+3. **`version.json`** (PowerShell) – `{ "version": "<github.sha>-<vrijeme>" }` u build izlaz.
+   Na njega se oslanja `VersionCheckService` za automatski reload otvorenih kartica.
+4. **Sinkronizacija u wwwroot** – `robocopy <build> <DEPLOY_PATH> /MIR /R:3 /W:5` (izlazni kod ≥ 8 =
+   greška).
+5. **Provjera svježine** – `index.html` u `DEPLOY_PATH` mora biti mlađi od 5 minuta, inače job pada.
+6. **Health check** – do 5 pokušaja `GET https://<SITE_NAME>/` (čeka se 200), jer istovremeni deploy
+   backenda može kratko vratiti 503.
+
+### 9.3 Kako frontend završava u wwwrootu API-ja
+
+`DEPLOY_PATH` frontenda je mapa `wwwroot` unutar IIS mape API-ja. U repozitoriju backenda
+(`apex-performance`) deploy kopira API u `C:\inetpub\wwwroot\apex-performance` (odnosno
+`…-test`) s `robocopy /MIR … /XD Logs wwwroot …`, tj. ne dira `wwwroot`, a `Program.cs` poslužuje
+statičke datoteke (`UseStaticFiles`) i za ostale putanje vraća `index.html`
+(`MapFallbackToFile("index.html", …)`), što omogućuje Angular routing na istoj domeni s `/api`.
+
+### 9.4 Stare konfiguracije
+
+`production-pipeline.yml`, `test-pipeline.yml` i `test-pipelines.yml` u korijenu su Azure DevOps
+pipelinei (`NodeTool@0`, `ArchiveFiles@2`, `PublishBuildArtifacts@1`) iz vremena prije prelaska na
+GitHub. `vercel.json` sadrži rewrite svih putanja na `/index.html`. Aktivni deploy su GitHub Actions
+workflowi iz 9.2.
+
+---
+
+## 10. Dokumenti
+
+### 10.1 Što se poslužuje
+
+`src/assets/documents/` (kopira se u build kao asset):
+
+| Dokument | Datoteke |
+|---|---|
+| Pravila privatnosti (HTML) | `privacy_policy.html` (en), `privacy_policy_hr.html`, `privacy_policy_it.html`, `privacy_policy_de.html` |
+| Pravila privatnosti (PDF) | `privacy_policy.pdf`, `privacy_policy_hr.pdf`, `privacy_policy_it.pdf`, `privacy_policy_de.pdf` |
+| Pravila suradnje za individualne treninge | `pravila-individualni-treninzi-v1.1[-en|-it|-de].pdf`, `pravila-individualni-treninzi-v1.2[-en|-it|-de].pdf` (bez sufiksa = hrvatski) |
+
+HTML pravila privatnosti otvara naslovna stranica (6.2); PDF pravila suradnje dolaze preko API-ja
+(`Rules.documentUrl` / `documentUrls`) u dijalogu za prihvaćanje i na profilu.
+
+### 10.2 Izvori i generiranje (`tools/documents/`)
+
+| Datoteka | Namjena |
+|---|---|
+| `src/privacy-<lang>.html` | Izvor pravila privatnosti (hr, en, it, de) |
+| `src/rules-<lang>.html` | Izvor pravila suradnje (hr je obvezujući; ostali su prijevodi) |
+| `src/privacy_style.css`, `src/rules_style.css` | Stilovi |
+| `build.py` | Gradi stranice u Apex Performance izgledu (fontovi Michroma i Lato i logo ugrađeni, svaka stranica je jedna datoteka) |
+| `pdf.js` | Ispisuje izgrađenu stranicu u PDF (Playwright Chromium, A4; za pravila podnožje s brojem stranice) |
+| `README.md` | Upute |
+
+Postupak (iz `tools/documents/README.md`; treba Python 3 i Node s Playwrightom):
+
+```bash
+npm i --no-save --prefix /tmp/apex-fonts @fontsource/lato @fontsource/michroma
+python3 tools/documents/build.py /tmp/apex-fonts/node_modules/@fontsource src/assets/images/logo_light.svg /tmp/apex-docs
+node tools/documents/pdf.js /tmp/apex-docs/web/privacy_policy_it.html src/assets/documents/privacy_policy_it.pdf privacy
+node tools/documents/pdf.js /tmp/apex-docs/rules/rules-it.print.html src/assets/documents/pravila-individualni-treninzi-v1.1-it.pdf
+```
+
+- `build.py <fontovi> <logo svg> <izlaz>`: `privacy-<lang>.html` → `web/privacy_policy[_<lang>].html`
+  i `android/privacy-policy-<lang>.html`; `rules-<lang>.html` → `rules/rules-<lang>.print.html`.
+- `pdf.js <stranica.html> <izlaz.pdf> [rules|privacy]` (zadano `rules`).
+- `web/*.html` ide u `src/assets/documents/`, `android/*.html` u `play-store/privacy-policy/` u
+  repozitoriju `apex-performance-android`.
+- Nova verzija pravila dobiva novo ime datoteke i novu `RulesDocuments` verziju u API-ju, kako bi je
+  klijenti ponovno prihvatili. Prihvaćeni hrvatski PDF v1.1 ostaje nepromijenjen.
+
+---
+
+## 11. Testovi
+
+- Okvir: **Karma + Jasmine** preko `@angular-devkit/build-angular:karma` (target `test` u
+  `angular.json`, `tsconfig.spec.json`, polyfills `zone.js` i `zone.js/testing`). Zasebne
+  `karma.conf.js` datoteke nema, pa se koristi zadana konfiguracija buildera
+  (`karma-chrome-launcher`, `karma-jasmine`, `karma-coverage`, `karma-jasmine-html-reporter`).
+- Specovi: `tsconfig.spec.json` uključuje `src/**/*.spec.ts`; spec datoteka stoji uz datoteku koju
+  testira (npr. `i18n/translation.service.spec.ts`, `i18n/translations.spec.ts`,
+  `guards/admin.guard.spec.ts`, `features/landing/reveal.directive.spec.ts`). Zajednički pomoćni kod
+  za testove je u `src/testing/` (npr. `jwt.ts` s `fakeJwt()` za nepotpisane JWT-ove, jer aplikacija
+  tokene samo dekodira). Schematics u `angular.json` imaju `skipTests: true`, pa `ng generate` ne
+  stvara specove automatski.
+- `i18n/translations.spec.ts` provjerava da `hr`, `it` i `de` imaju sve ključeve iz `en`, što je
+  automatska provjera pravila iz 7.4.
+- Pokretanje:
+
+```bash
+npm test                                   # ng test, interaktivno (Chrome)
+npm run test:ci                            # jednom, bez prozora (ChromeHeadless)
+```
+
+  Pokriveno testovima: prijevodi (svi ključevi na sva četiri jezika, bez praznih tekstova),
+  `TranslationService` i `TranslatePipe`, `AuthenticationService` (uloge, dozvole, istek tokena,
+  odjava), `AdminGuard`, naslovna (`LandingComponent`: cijene, česta pitanja, primjeri izjava samo
+  izvan produkcije, obrazac za upit sa stanjima `sent`/`limit`/`error`, jezik, tema) i
+  `RevealDirective`.
+
+  Za headless pokretanje (CI, poslužitelj bez prikaza) `CHROME_BIN` mora pokazivati na izvršnu
+  datoteku Chromea/Chromiuma, a preglednik se bira s `--browsers=ChromeHeadless`.
