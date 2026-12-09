@@ -30,7 +30,7 @@ describe("TranslationService", () => {
     service.setLanguage("en");
     TestBed.flushEffects();
 
-    expect(service.t("landing.form.send")).toBe(translations.en["landing.form.send"]);
+    expect(service.t("menu.home")).toBe(translations.en["menu.home"]);
     expect(service.isEnglish()).toBeTrue();
     expect(service.locale()).toBe("en-GB");
     expect(localStorage.getItem("lang")).toBe("en");
