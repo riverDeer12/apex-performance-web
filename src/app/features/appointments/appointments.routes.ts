@@ -1,5 +1,6 @@
+import { roleGuard } from "../../guards/role.guard";
+import { Roles } from "../../constants/roles";
 import {Routes} from "@angular/router";
-import {Permissions} from "../../constants/permissions";
 import {AppointmentsComponent} from "./appointments.component";
 import {AppointmentTypesComponent} from './appointment-types/components/appointment-types/appointment-types.component';
 import {AppointmentRequestsComponent} from "./appointment-requests/components/appointment-requests/appointment-requests.component";
@@ -11,23 +12,18 @@ export const AppointmentsRoutes: Routes = [
     {
         path: "",
         component: AppointmentsComponent,
-        data: {
-            title: "menu.appointmentsHistory", section: "menu.appointments",
-            permissions: [Permissions.CanGetAppointments],
-        }
+        data: { title: "menu.appointmentsHistory", section: "menu.appointments" }
     },
     {
         path: 'appointment-types',
         component: AppointmentTypesComponent,
-        data: {
-            title: "menu.appointmentTypes", section: "menu.appointments",
-            permissions: [Permissions.CanGetAppointmentTypes]
-        }
+        data: { title: "menu.appointmentTypes", section: "menu.appointments" }
     },
     {
         path: 'appointment-locations',
         component: AppointmentLocationsComponent,
-        data: { title: "menu.appointmentLocations", section: "menu.appointments" },
+        canActivate: [roleGuard],
+        data: { roles: [Roles.SuperAdmin], title: "menu.appointmentLocations", section: "menu.appointments" },
     },
     {
         path: 'appointment-requests',
@@ -47,9 +43,6 @@ export const AppointmentsRoutes: Routes = [
     {
         path: 'recurring-appointments',
         component: RecurringAppointmentsComponent,
-        data: {
-            title: "menu.recurringAppointments", section: "menu.appointments",
-            permissions: [Permissions.CanGetRecurringAppointments]
-        }
+        data: { title: "menu.recurringAppointments", section: "menu.appointments" }
     }
 ];

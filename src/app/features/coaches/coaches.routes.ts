@@ -1,5 +1,6 @@
+import { roleGuard } from "../../guards/role.guard";
+import { Roles } from "../../constants/roles";
 import {Routes} from "@angular/router";
-import {Permissions} from "../../constants/permissions";
 import {CoachesComponent} from "./coaches.component";
 import {TimeSlotsComponent} from "../time-slots/time-slots.component";
 
@@ -7,9 +8,7 @@ export const CoachesRoutes: Routes = [
     {
         path: "",
         component: CoachesComponent,
-        data: {
-            title: "menu.coaches", section: "menu.coaches",
-            permissions: [Permissions.CanGetCoaches],
-        },
+        canActivate: [roleGuard],
+        data: { roles: [Roles.SuperAdmin, Roles.Administrator], title: "menu.coaches", section: "menu.coaches" },
     }
 ];

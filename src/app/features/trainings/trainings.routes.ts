@@ -1,3 +1,5 @@
+import { roleGuard } from "../../guards/role.guard";
+import { Roles } from "../../constants/roles";
 import {Routes} from "@angular/router";
 import {TrainingsComponent} from "./trainings.component";
 import {TrainingProgressComponent} from "./components/training-progress/training-progress.component";
@@ -18,7 +20,8 @@ export const TrainingsRoutes: Routes = [
     {
         path: "templates",
         component: TrainingTemplatesComponent,
-        data: { title: "menu.trainingTemplates", section: "menu.trainings" },
+        canActivate: [roleGuard],
+        data: { roles: [Roles.SuperAdmin, Roles.Administrator, Roles.Coach], title: "menu.trainingTemplates", section: "menu.trainings" },
     },
     {
         path: "records",

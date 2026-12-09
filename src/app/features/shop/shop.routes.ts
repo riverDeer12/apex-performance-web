@@ -1,3 +1,5 @@
+import { roleGuard } from "../../guards/role.guard";
+import { Roles } from "../../constants/roles";
 import { Routes } from "@angular/router";
 import { ShopProductsComponent } from "./components/shop-products/shop-products.component";
 import { ShopOrdersComponent } from "./components/shop-orders/shop-orders.component";
@@ -11,31 +13,37 @@ export const ShopRoutes: Routes = [
     {
         path: "products",
         component: ShopProductsComponent,
-        data: { title: "menu.shopProducts", section: "menu.shop" },
+        canActivate: [roleGuard],
+        data: { roles: [Roles.SuperAdmin, Roles.Administrator], title: "menu.shopProducts", section: "menu.shop" },
     },
     {
         path: "orders",
         component: ShopOrdersComponent,
-        data: { title: "menu.shopOrders", section: "menu.shop" },
+        canActivate: [roleGuard],
+        data: { roles: [Roles.SuperAdmin, Roles.Administrator], title: "menu.shopOrders", section: "menu.shop" },
     },
     {
         path: "stock",
         component: ShopStockComponent,
-        data: { title: "menu.shopStock", section: "menu.shop" },
+        canActivate: [roleGuard],
+        data: { roles: [Roles.SuperAdmin, Roles.Administrator], title: "menu.shopStock", section: "menu.shop" },
     },
     {
         path: "promo-codes",
         component: ShopPromoCodesComponent,
-        data: { title: "menu.shopPromoCodes", section: "menu.shop" },
+        canActivate: [roleGuard],
+        data: { roles: [Roles.SuperAdmin, Roles.Administrator], title: "menu.shopPromoCodes", section: "menu.shop" },
     },
     {
         path: "stats",
         component: ShopStatsComponent,
-        data: { title: "menu.shopStats", section: "menu.shop" },
+        canActivate: [roleGuard],
+        data: { roles: [Roles.SuperAdmin, Roles.Administrator], title: "menu.shopStats", section: "menu.shop" },
     },
     {
         path: "settings",
         component: ShopSettingsComponent,
-        data: { title: "menu.shopSettings", section: "menu.shop" },
+        canActivate: [roleGuard],
+        data: { roles: [Roles.SuperAdmin, Roles.Administrator], title: "menu.shopSettings", section: "menu.shop" },
     },
 ];
