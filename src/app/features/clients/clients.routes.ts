@@ -1,5 +1,6 @@
+import { roleGuard } from "../../guards/role.guard";
+import { Roles } from "../../constants/roles";
 import { Routes } from "@angular/router";
-import { Permissions } from "../../constants/permissions";
 import { ClientsComponent } from "./clients.component";
 import { FunctionalMovementScreensComponent } from "./functional-movement-screens/components/functional-movement-screens/functional-movement-screens.component";
 
@@ -7,17 +8,12 @@ export const ClientsRoutes: Routes = [
   {
     path: "",
     component: ClientsComponent,
-    data: {
-      title: "menu.clients", section: "menu.clients",
-      permissions: [Permissions.CanGetClients],
-    },
+    canActivate: [roleGuard],
+    data: { roles: [Roles.SuperAdmin, Roles.Administrator, Roles.Coach], title: "menu.clients", section: "menu.clients" },
   },
   {
     path: "functional-movement-screens",
     component: FunctionalMovementScreensComponent,
-    data: {
-      title: "menu.fms", section: "menu.clients",
-      permissions: [Permissions.CanGetFunctionalMovementScreens],
-    },
+    data: { title: "menu.fms", section: "menu.clients" },
   },
 ];

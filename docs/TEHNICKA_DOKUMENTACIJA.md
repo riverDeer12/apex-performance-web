@@ -193,43 +193,43 @@ Korijenske rute su u `src/app.routes.ts`. Moduli pod `/admin` učitavaju se lije
 
 **Aplikacija – `/admin` (komponenta `AdminLayout`, `canActivate: [AdminGuard]`)**
 
-Stupac „`data.permissions`" prikazuje vrijednost zapisanu u definiciji rute (vidi napomenu u 3.2).
+Stupac „`data.roles`" su uloge koje `roleGuard` propušta (vidi 3.2); „–" znači svaki prijavljeni korisnik.
 
-| Putanja | Komponenta | `data.permissions` |
+| Putanja | Komponenta | `data.roles` |
 |---|---|---|
 | `/admin/dashboard` | `DashboardComponent` | – |
-| `/admin/administrators` | `AdministratorsComponent` | `CanGetAdministrators` |
-| `/admin/appointments` | `AppointmentsComponent` | `CanGetAppointments` |
-| `/admin/appointments/appointment-types` | `AppointmentTypesComponent` | `CanGetAppointmentTypes` |
-| `/admin/appointments/appointment-locations` | `AppointmentLocationsComponent` | – |
+| `/admin/administrators` | `AdministratorsComponent` | SuperAdmin |
+| `/admin/appointments` | `AppointmentsComponent` | – |
+| `/admin/appointments/appointment-types` | `AppointmentTypesComponent` | – |
+| `/admin/appointments/appointment-locations` | `AppointmentLocationsComponent` | SuperAdmin |
 | `/admin/appointments/appointment-requests` | `PendingAppointmentsComponent` | – |
 | `/admin/appointments/cancelation-requests` | `AppointmentRequestsComponent` (`requestType: "CancelationRequest"`) | – |
 | `/admin/appointments/join-requests` | `AppointmentRequestsComponent` (`requestType: "JoinRequest"`) | – |
-| `/admin/appointments/recurring-appointments` | `RecurringAppointmentsComponent` | `CanGetRecurringAppointments` |
-| `/admin/body-measurements` | `BodyMeasurementsComponent` | `CanGetBodyMeasurements` |
-| `/admin/chat` | `ChatComponent` | – |
+| `/admin/appointments/recurring-appointments` | `RecurringAppointmentsComponent` | – |
+| `/admin/body-measurements` | `BodyMeasurementsComponent` | – |
+| `/admin/chat` | `ChatComponent` | Coach, Client |
 | `/admin/trainings` | `TrainingsComponent` | – |
 | `/admin/trainings/progress` | `TrainingProgressComponent` | – |
-| `/admin/trainings/templates` | `TrainingTemplatesComponent` | – |
+| `/admin/trainings/templates` | `TrainingTemplatesComponent` | SuperAdmin, Administrator, Coach |
 | `/admin/trainings/records` | `PersonalRecordsComponent` | – |
-| `/admin/clients` | `ClientsComponent` | `CanGetClients` |
-| `/admin/clients/functional-movement-screens` | `FunctionalMovementScreensComponent` | `CanGetFunctionalMovementScreens` |
-| `/admin/coaches` | `CoachesComponent` | `CanGetCoaches` |
+| `/admin/clients` | `ClientsComponent` | SuperAdmin, Administrator, Coach |
+| `/admin/clients/functional-movement-screens` | `FunctionalMovementScreensComponent` | – |
+| `/admin/coaches` | `CoachesComponent` | SuperAdmin, Administrator |
 | `/admin/profile` | `ProfileComponent` (`loadComponent`) | – |
 | `/admin/shop` | preusmjerenje na `products` | – |
-| `/admin/shop/products` | `ShopProductsComponent` | – |
-| `/admin/shop/orders` | `ShopOrdersComponent` | – |
-| `/admin/shop/stock` | `ShopStockComponent` | – |
-| `/admin/shop/promo-codes` | `ShopPromoCodesComponent` | – |
-| `/admin/shop/stats` | `ShopStatsComponent` | – |
-| `/admin/shop/settings` | `ShopSettingsComponent` | – |
-| `/admin/time-slots` | `TimeSlotsComponent` | `CanGetTimeSlots` |
-| `/admin/users` | `UsersComponent` | `CanGetUsers` |
-| `/admin/users/device-tokens` | `DeviceTokensComponent` (`features/device-tokens`) | – |
-| `/admin/users/sessions` | `UserSessionsComponent` (`features/user-sessions`) | – |
-| `/admin/users/roles` | `RolesComponent` (`features/roles`) | `CanGetRoles` |
-| `/admin/users/audit-log` | `AuditLogsComponent` (`features/audit-logs`; komentar: samo super admin, API povijest vraća samo njemu) | – |
-| `/admin/users/logs` | `LogsComponent` | `CanGetLogs` |
+| `/admin/shop/products` | `ShopProductsComponent` | SuperAdmin, Administrator |
+| `/admin/shop/orders` | `ShopOrdersComponent` | SuperAdmin, Administrator |
+| `/admin/shop/stock` | `ShopStockComponent` | SuperAdmin, Administrator |
+| `/admin/shop/promo-codes` | `ShopPromoCodesComponent` | SuperAdmin, Administrator |
+| `/admin/shop/stats` | `ShopStatsComponent` | SuperAdmin, Administrator |
+| `/admin/shop/settings` | `ShopSettingsComponent` | SuperAdmin, Administrator |
+| `/admin/time-slots` | `TimeSlotsComponent` | SuperAdmin, Administrator, Coach |
+| `/admin/users` | `UsersComponent` | SuperAdmin |
+| `/admin/users/device-tokens` | `DeviceTokensComponent` (`features/device-tokens`) | SuperAdmin, Administrator |
+| `/admin/users/sessions` | `UserSessionsComponent` (`features/user-sessions`) | SuperAdmin, Coach |
+| `/admin/users/roles` | `RolesComponent` (`features/roles`) | SuperAdmin |
+| `/admin/users/audit-log` | `AuditLogsComponent` (`features/audit-logs`; komentar: samo super admin, API povijest vraća samo njemu) | SuperAdmin |
+| `/admin/users/logs` | `LogsComponent` | SuperAdmin |
 | `/admin/workouts` | `WorkoutsComponent` | – |
 | `/admin/workouts/types` | `WorkoutTypesComponent` | – |
 
@@ -239,11 +239,17 @@ Stupac „`data.permissions`" prikazuje vrijednost zapisanu u definiciji rute (v
 je li korisnik prijavljen (`AuthenticationService.isUserLogged()`); ako nije, preusmjerava na
 `/authentication/login`. Ne provjerava ulogu ni dozvole.
 
-**`AccessGuard`** (`guards/access.guard.ts`) – čita `route.data['permissions']` i propušta samo ako
-korisnik ima sve navedene dozvole. **U trenutnom kodu nije dodan ni na jednu rutu**, pa
-`data.permissions` u definicijama ruta služi kao dokumentacija namjere; stvarnu zaštitu podataka
-radi API (403 → interceptor preusmjerava na `/forbidden`), a vidljivost u sučelju kontroliraju
-izbornik i komponente preko `AuthenticationService`.
+**`roleGuard`** (`guards/role.guard.ts`, funkcijski guard) – na rutama s `data.roles` propušta samo
+korisnika koji ima jednu od tih uloga iz JWT-a, ostale preusmjerava na `/forbidden`. Uloge su iste
+kao `Roles(...)` na API endpointu s kojeg ekran čita podatke, pa ekran ne otvara nitko kome bi API
+ionako vratio 403. Rute bez `data.roles` otvorene su svakom prijavljenom korisniku (API tada sam
+filtrira podatke po korisniku). Dozvole (`permissions`) se na rutama ne koriste: API provjerava
+uloge, a dozvole po ulozi su u bazi. Test `guards/role.guard.spec.ts` provjerava da svaka ruta s
+`data.roles` ima i `roleGuard`. Nova ruta: dodaj `canActivate: [roleGuard]` i
+`data: { roles: [...] }` s ulogama s API-ja.
+
+Vidljivost u izborniku (`app.menu.ts`) je zasebna i može biti uža od dopuštenog (npr. `Administrator`
+smije na `/admin/clients`, ali stavku ne vidi u izborniku).
 
 ### 3.3 Uloge i dozvole iz JWT-a (`AuthenticationService`)
 
@@ -900,7 +906,7 @@ npm run test:ci                            # jednom, bez prozora (ChromeHeadless
 
   Pokriveno testovima: prijevodi (svi ključevi na sva četiri jezika, bez praznih tekstova),
   `TranslationService` i `TranslatePipe`, `AuthenticationService` (uloge, dozvole, istek tokena,
-  odjava), `AdminGuard`, naslovna (`LandingComponent`: cijene, česta pitanja, primjeri izjava samo
+  odjava), `AdminGuard`, `roleGuard` (i da svaka ruta s ulogama ima guard), naslovna (`LandingComponent`: cijene, česta pitanja, primjeri izjava samo
   izvan produkcije, obrazac za upit sa stanjima `sent`/`limit`/`error`, jezik, tema) i
   `RevealDirective`.
 
