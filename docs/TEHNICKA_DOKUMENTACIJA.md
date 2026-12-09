@@ -248,8 +248,7 @@ uloge, a dozvole po ulozi su u bazi. Test `guards/role.guard.spec.ts` provjerava
 `data.roles` ima i `roleGuard`. Nova ruta: dodaj `canActivate: [roleGuard]` i
 `data: { roles: [...] }` s ulogama s API-ja.
 
-Vidljivost u izborniku (`app.menu.ts`) je zasebna i može biti uža od dopuštenog (npr. `Administrator`
-smije na `/admin/clients`, ali stavku ne vidi u izborniku).
+Vidljivost u izborniku (`app.menu.ts`) je zasebna i može biti uža od dopuštenog.
 
 ### 3.3 Uloge i dozvole iz JWT-a (`AuthenticationService`)
 

@@ -9,7 +9,7 @@
 - **Zadnje ažurirano:** 2026-12-09
 
 ## Zadnje isporučeno
-- 2026-12-09 Zaštita ruta po ulogama (iste kao na API-ju): bez pristupa stranica 403 umjesto ekrana koji ne radi
+- 2026-12-09 Zaštita ruta po ulogama (iste kao na API-ju): bez pristupa stranica 403 umjesto ekrana koji ne radi; Klijenti u izborniku i za administratore
 - 2026-12-09 Tehnička dokumentacija i korisnički priručnik (docs/), unit testovi (43, Karma + Jasmine, npm run test:ci)
 - 2026-12-03 Naslovna (test): cijene paketa za online coaching, private coaching po dogovoru, česta pitanja, primjeri izjava klijenata (samo na testu), animacije, jezici u padajućem izborniku, tamna i svijetla tema
 - 2026-12-03 Pravila privatnosti (test): treninzi s drugih uređaja (Garmin Connect, Strava…) iz Apple Healtha i Health Connecta

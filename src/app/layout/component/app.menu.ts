@@ -237,7 +237,8 @@ export class AppMenu implements OnInit, OnDestroy {
       },
       {
         label: t("menu.clients"),
-        visible: this.authenticationService.validateUserRole(Roles.Coach),
+        // Coaches see their clients, administrators all of them (same roles as the API).
+        visible: this.authenticationService.validateUserRole(Roles.Coach) || isAdministrator,
         items: [
           {
             label: t("menu.clients"),
