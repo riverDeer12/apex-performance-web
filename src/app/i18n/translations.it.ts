@@ -709,6 +709,7 @@ export const it: Record<string, string> = {
     "shop.markNotShipped": "Non ancora spedito",
     "shop.cancelOrder": "Annulla ordine",
     "shop.confirmCancel": "I pezzi tornano in magazzino. Rimborsa il denaro manualmente in Stripe.",
+    "shop.confirmCancelShipped": "Il pacco è già stato spedito, quindi i pezzi non tornano in magazzino; registra a mano i pezzi resi. Rimborsa il denaro manualmente in Stripe.",
     "shop.refundHint": "I rimborsi si fanno nella dashboard di Stripe.",
     "shop.orderUpdated": "Ordine aggiornato.",
     "shop.noOrders": "Ancora nessun ordine.",

@@ -709,6 +709,7 @@ export const de: Record<string, string> = {
     "shop.markNotShipped": "Noch nicht versendet",
     "shop.cancelOrder": "Bestellung stornieren",
     "shop.confirmCancel": "Die Stücke gehen zurück in den Bestand. Erstatte das Geld selbst in Stripe.",
+    "shop.confirmCancelShipped": "Das Paket wurde schon versendet, die Stücke gehen also nicht zurück in den Bestand; trage zurückgegebene Stücke selbst ein. Erstatte das Geld selbst in Stripe.",
     "shop.refundHint": "Erstattungen erfolgen im Stripe-Dashboard.",
     "shop.orderUpdated": "Bestellung aktualisiert.",
     "shop.noOrders": "Noch keine Bestellungen.",
