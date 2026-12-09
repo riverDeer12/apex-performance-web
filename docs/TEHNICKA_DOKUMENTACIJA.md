@@ -19,6 +19,7 @@ stoje u kodu. Pravila rada s granama i deployem nalaze se i u `CLAUDE.md` u kori
 9. [Deploy](#9-deploy)
 10. [Dokumenti](#10-dokumenti)
 11. [Testovi](#11-testovi)
+12. [Poznata ograničenja i nalazi](#12-poznata-ograničenja-i-nalazi)
 
 ---
 
@@ -614,6 +615,13 @@ Napomena iz `CLAUDE.md`: `GET /api/time-slots/all` ne vraća polje `status` (za 
 
 ## 6. Naslovna stranica (`features/landing`)
 
+> **Stanje po granama:** ovo poglavlje opisuje naslovnu stranicu s grane `test`
+> (https://test.apex-performance.fit), koja čeka odobrenje vlasnika za produkciju. Na grani
+> `production` `LandingComponent` u konstruktoru samo preusmjerava na `/authentication/login`, pa
+> https://apex-performance.fit otvara prijavu; tamo nema ni stavke izbornika „Naslovna stranica"
+> ni datoteka `reveal.directive.ts`, `landing.component.spec.ts` i `reveal.directive.spec.ts`.
+> Kad naslovna stranica ode na produkciju, ovu napomenu treba obrisati.
+
 `LandingComponent` je na ruti `/`, izvan `AdminLayout`-a, s vlastitim stilovima
 (`landing.component.scss`). Prijavljeni korisnik u zaglavlju dobiva gumb „otvori aplikaciju"
 (`/admin/dashboard`), neprijavljeni gumb za prijavu (`/authentication/login`).
@@ -903,11 +911,41 @@ npm test                                   # ng test, interaktivno (Chrome)
 npm run test:ci                            # jednom, bez prozora (ChromeHeadless)
 ```
 
-  Pokriveno testovima: prijevodi (svi ključevi na sva četiri jezika, bez praznih tekstova),
-  `TranslationService` i `TranslatePipe`, `AuthenticationService` (uloge, dozvole, istek tokena,
-  odjava), `AdminGuard`, `roleGuard` (i da svaka ruta s ulogama ima guard), naslovna (`LandingComponent`: cijene, česta pitanja, primjeri izjava samo
-  izvan produkcije, obrazac za upit sa stanjima `sent`/`limit`/`error`, jezik, tema) i
-  `RevealDirective`.
+  Pokriveno testovima:
+
+| Područje | Spec |
+|---|---|
+| Prijevodi: svi ključevi na sva četiri jezika, bez praznih tekstova | `i18n/translations.spec.ts` |
+| `TranslationService`, `TranslatePipe` | `i18n/translation.service.spec.ts`, `i18n/translate.pipe.spec.ts` |
+| `AuthenticationService`: uloge, dozvole, istek tokena, odjava | `features/authentication/services/authentication.service.spec.ts` |
+| `AdminGuard`, `roleGuard` (i da svaka ruta s ulogama ima guard) | `guards/*.spec.ts` |
+| `DefaultInterceptor`: `Authorization` zaglavlje, overlay i `SKIP_LOADER`, 401 (brisanje tokena, `sessionStorage['sessionEnded']`, osim za odjavu), 403 → `forbidden`, 500 → `error`, ostale greške pozivatelju | `interceptors/default.interceptor.spec.ts` |
+| `LayoutService`: spremljena tamna tema primijenjena pri pokretanju, `"light"` pri gašenju | `layout/service/layout.service.spec.ts` |
+| Napredak klijenta: `parseReps` (raspon, decimalni zarez, „30 s"), `toWorkoutPoints`, indeks snage (Epley), najveća težina, treninzi po tjednu, mišićne skupine, serije po skupini bez drop setova, postotna promjena | `features/trainings/components/training-progress/training-progress.spec.ts` |
+| `getTranslation` (rezervni jezici HR → EN, ostali → EN → HR, JSON string) | `features/workouts/models/localized-property.spec.ts` |
+| `getErrorMessage` i `ERROR_CODE_MESSAGES` | `constants/error-codes.spec.ts` |
+| `describeUserAgent` (preglednik · sustav, mobilne aplikacije) | `features/user-sessions/models/user-session.spec.ts` |
+| `DateExtensions` (vrijeme na datum, dani u tjednu) | `shared/extensions/date-extensions.spec.ts` |
+| `initialsOf`, `UserPictureService.url` | `shared/components/user-avatar/user-picture.service.spec.ts` |
+| Samo na grani `test`: `LandingComponent` (cijene, česta pitanja, primjeri izjava samo izvan produkcije, obrazac za upit sa stanjima `sent`/`limit`/`error`, jezik, tema) i `RevealDirective` | `features/landing/*.spec.ts` |
+
+  Na grani `production` je 89 testova (stanje 2026-12-09), svi prolaze.
 
   Za headless pokretanje (CI, poslužitelj bez prikaza) `CHROME_BIN` mora pokazivati na izvršnu
   datoteku Chromea/Chromiuma, a preglednik se bira s `--browsers=ChromeHeadless`.
+  Chrome kao root (npr. u kontejneru) traži `--no-sandbox`: tada `CHROME_BIN` neka pokazuje na malu
+  skriptu izvan repozitorija koja poziva Chrome s `--no-sandbox "$@"`; konfiguracija u repozitoriju
+  se ne mijenja.
+
+---
+
+## 12. Poznata ograničenja i nalazi
+
+Uočeno pri pisanju dokumentacije i testova; ništa od ovoga nije mijenjano u kodu.
+
+| # | Što | Gdje | Zašto je važno | Prijedlog |
+|---|---|---|---|---|
+| 1 | Poruke grešaka API-ja su samo na engleskom | `constants/error-codes.ts` (`ERROR_CODE_MESSAGES`, `getErrorMessage`), koriste ih 34 datoteke (uglavnom forme) | Sučelje je zadano na hrvatskom (i talijanskom, njemačkom), a poruka greške (npr. „This email already exists.") ostaje engleska | Ključeve `errors.<kod>` dodati u `translations*.ts` i `getErrorMessage` prevoditi kroz `TranslationService` |
+| 2 | Dokumentacija na `production` opisuje naslovnu stranicu s `test` grane | `docs/TEHNICKA_DOKUMENTACIJA.md` pogl. 6, `docs/KORISNICKI_PRIRUCNIK.md` pogl. 3 | Na produkciji `/` vodi na prijavu; dodane su napomene | Napomene obrisati kad naslovna ode na produkciju |
+| 3 | Komentar uz `LocalizedProperty` navodi samo `HR, EN, IT` | `features/workouts/models/localized-property.ts` | Aplikacija ima i `de`; za njemački `getTranslation` uzima EN pa HR, što je u redu, ali komentar zbunjuje | Uskladiti komentar s jezicima koje API stvarno vraća |
+

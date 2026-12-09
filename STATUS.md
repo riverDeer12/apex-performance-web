@@ -9,8 +9,8 @@
 - **Zadnje ažurirano:** 2026-12-09
 
 ## Zadnje isporučeno
+- 2026-12-09 Tehnička dokumentacija, korisnički priručnik i unit testovi (89 testova: interceptor, tema, napredak klijenta, prijevodi, greške)
 - 2026-12-09 Zaštita ruta po ulogama (iste kao na API-ju): bez pristupa stranica 403; Klijenti u izborniku i za administratore
-- 2026-12-09 Tehnička dokumentacija i korisnički priručnik (docs/), unit testovi (Karma + Jasmine, npm run test:ci)
 - 2026-12-03 Pravila privatnosti: treninzi s drugih uređaja (Garmin Connect, Strava…) iz Apple Healtha i Health Connecta
 - 2026-12-03 Registracija: mail studiju za svaku novu registraciju, poruka klijentu bez trenera na nadzornoj ploči
 - 2026-11-30 Pravila suradnje 1.2: paketi od 8, 10 i 12 treninga, 60 do 75 minuta, videi za mobilnost (hr, en, it, de)
