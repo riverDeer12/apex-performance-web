@@ -1,37 +1,49 @@
-export const ERROR_CODE_MESSAGES: Record<string, string> = {
-    '1000': 'This field is required.',
-    '1001': 'This value is not valid.',
-    '1002': 'Duplicate values are not allowed.',
-    '1100': 'You are not authorized.',
-    '1101': 'You are not authorized to perform this action.',
-    '1102': 'Incorrect username or password.',
-    '1103': 'Your account has not been approved yet.',
-    '1104': 'No roles were provided.',
-    '1200': 'The requested item was not found.',
-    '1201': 'This item has already been changed.',
-    '1202': 'User not found.',
-    '1300': 'This item already exists.',
-    '1301': 'This username already exists.',
-    '1302': 'This email already exists.',
-    '1303': 'Not enough in stock.',
-    '1304': 'This promo code is not valid.',
-    '1305': 'This promo code is not for these products.',
-    '1400': 'An error occurred while saving.',
-    '1401': 'An error occurred while sending the email.',
-    '1500': 'Too many attempts. Please wait a few minutes and try again.',
-};
+import { TranslationService } from "../i18n/translation.service";
+import { translations } from "../i18n/translations";
 
 /**
- * Resolves an API error response into a human-readable message.
- * The API returns numeric error codes (see ErrorCodes.cs) as the
- * generalErrors text, so this maps the code to display text - falling
- * back to the raw value for the rare endpoint that already sends plain
- * text, and to a generic message when nothing is present.
+ * Error codes the API returns (see ErrorCodes.cs). Their texts are the
+ * `errors.<code>` keys in the translation files, in every language.
  */
-export function getErrorMessage(error: any): string {
+export const API_ERROR_CODES: readonly string[] = [
+    "1000", "1001", "1002", "1003",
+    "1100", "1101", "1102", "1103", "1104",
+    "1200", "1201", "1202",
+    "1300", "1301", "1302", "1303", "1304", "1305",
+    "1400", "1401",
+    "1500",
+];
+
+// Same as AuthenticationSettings.MinPasswordLength in the API (error code 1003).
+export const MIN_PASSWORD_LENGTH = 8;
+
+export const UNEXPECTED_ERROR_KEY = "errors.unexpected";
+
+export const errorMessageKey = (code: string): string => `errors.${code}`;
+
+type Translator = Pick<TranslationService, "t">;
+
+// Before the app creates TranslationService (e.g. in a unit test), texts are English.
+const english: Translator = { t: (key) => translations.en[key] ?? key };
+
+const defaultTranslator = (): Translator => TranslationService.current ?? english;
+
+/** Text of a known API error code in the user's language, undefined for anything else. */
+export function errorCodeMessage(code: string, translation: Translator = defaultTranslator()): string | undefined {
+    return API_ERROR_CODES.includes(code) ? translation.t(errorMessageKey(code)) : undefined;
+}
+
+/**
+ * Resolves an API error response into a message in the user's language.
+ * The API returns numeric error codes as the generalErrors text, so the code
+ * is translated through TranslationService - falling back to the raw value
+ * for the rare endpoint that already sends plain text, and to a generic
+ * message when nothing is present.
+ */
+export function getErrorMessage(error: any, translation: Translator = defaultTranslator()): string {
     const raw = error?.error?.errors?.generalErrors?.[0];
     if (!raw) {
-        return 'An unexpected error occurred.';
+        return translation.t(UNEXPECTED_ERROR_KEY);
     }
-    return ERROR_CODE_MESSAGES[raw] ?? raw;
+    return errorCodeMessage(raw, translation) ?? raw;
 }

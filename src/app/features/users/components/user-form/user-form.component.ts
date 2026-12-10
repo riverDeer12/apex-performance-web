@@ -11,7 +11,7 @@ import {User} from "../../models/user";
 import {UserService} from "../../services/user.service";
 import {RedirectType} from "../../../../enums/redirect-type";
 import {HelperService} from "../../../../shared/services/helper.service";
-import {getErrorMessage} from "../../../../constants/error-codes";
+import {getErrorMessage, MIN_PASSWORD_LENGTH} from "../../../../constants/error-codes";
 import {MultiSelect} from "primeng/multiselect";
 import {Role} from "../../../roles/roles/models/role";
 import {RoleService} from "../../../roles/roles/services/role.service";
@@ -97,7 +97,7 @@ export class UserFormComponent {
     private initCreateForm() {
         this.form = this.formBuilder.group({
             username: ['', [Validators.required]],
-            password: ['', Validators.required],
+            password: ['', [Validators.required, Validators.minLength(MIN_PASSWORD_LENGTH)]],
             confirmPassword: ['', [Validators.required, this.passwordMatchValidator]],
             email: ['', [Validators.required]],
             roles: ['', Validators.required]

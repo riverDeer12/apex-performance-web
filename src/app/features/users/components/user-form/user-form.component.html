@@ -16,6 +16,9 @@
             <small class="p-error"
                    *ngIf="validationService.hasErrors(form, 'password', 'required')"
                    id="password-input">{{ "common.required" | translate }}</small>
+            <small class="p-error"
+                   *ngIf="validationService.hasErrors(form, 'password', 'minlength')"
+                   id="password-length">{{ "errors.1003" | translate }}</small>
         </div>
         <div *ngIf="type == formType.Create" class="field col-12 xl:col-6 lg:col-6 md:col-6">
             <label for="confirmPassword">{{ "common.confirmPassword" | translate }}</label>

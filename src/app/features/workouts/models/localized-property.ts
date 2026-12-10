@@ -1,7 +1,8 @@
 /**
  * Mirrors API LocalizedProperty.
- * Translations are keyed by
- * API language code (HR, EN, IT).
+ * Translations are keyed by API language code: the API's Language
+ * enum has HR, EN and IT. The app also has German ("de"): there is
+ * no DE translation yet, so getTranslation shows EN, then HR.
  */
 export class LocalizedProperty {
     translations: Record<string, string> = {};

@@ -14,7 +14,7 @@ import {EntityType} from "../../enums/entity-type";
 import {ActionType} from "../../enums/action-type";
 import {TranslationService} from "../../i18n/translation.service";
 import {TranslatePipe} from "../../i18n/translate.pipe";
-import {ERROR_CODE_MESSAGES, getErrorMessage} from "../../constants/error-codes";
+import {errorCodeMessage, getErrorMessage} from "../../constants/error-codes";
 import {Workout} from "./models/workout";
 import {getTranslation} from "./models/localized-property";
 import {WorkoutService} from "./services/workout.service";
@@ -263,7 +263,7 @@ export class WorkoutsComponent implements OnInit {
         if (errors.length === 0) return getErrorMessage(error);
 
         return errors
-            .map(x => ERROR_CODE_MESSAGES[x] ?? x.replace(/^\d{4}\s*/, ""))
+            .map(x => errorCodeMessage(x, this.translationService) ?? x.replace(/^\d{4}\s*/, ""))
             .join("\n");
     }
 

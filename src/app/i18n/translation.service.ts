@@ -28,6 +28,9 @@ function storedLanguage(): Language {
 
 @Injectable({ providedIn: "root" })
 export class TranslationService {
+  // The app's instance, for plain functions outside Angular's injection (getErrorMessage).
+  static current?: TranslationService;
+
   readonly languages = LANGUAGES;
 
   language = signal<Language>(storedLanguage());
@@ -38,6 +41,8 @@ export class TranslationService {
   locale = computed(() => LANGUAGES.find((x) => x.code === this.language())?.locale ?? "hr-HR");
 
   constructor() {
+    TranslationService.current = this;
+
     effect(() => {
       try {
         localStorage.setItem(STORAGE_KEY, this.language());
