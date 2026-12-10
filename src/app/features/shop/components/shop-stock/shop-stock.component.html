@@ -64,6 +64,8 @@
             <td>
                 <span class="text-lg font-semibold" [class.text-red-500]="row.stock === 0"
                       [class.text-orange-500]="row.stock > 0 && row.stock <= lowStock">{{ row.stock }}</span>
+                <div *ngIf="row.held > 0" class="text-xs text-muted-color" [title]="'shop.heldHint' | translate">
+                    <i class="pi pi-clock text-xs"></i> {{ row.held }} {{ "shop.held" | translate }}</div>
             </td>
             <td>{{ row.soldLast30Days }}
                 <div *ngIf="row.waitingAlerts > 0" class="text-xs text-primary">

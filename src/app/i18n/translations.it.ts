@@ -731,6 +731,8 @@ export const it: Record<string, string> = {
     "shop.notificationEmailHint": "Riceve nuovi ordini, etichette BoxNow e avvisi sui pagamenti.",
     "shop.settingsSaved": "Impostazioni salvate.",
     "shop.waiting": "in attesa",
+    "shop.held": "in pagamento",
+    "shop.heldHint": "Pezzi in ordini in fase di pagamento (al massimo circa un'ora). Lo shop vende solo il magazzino meno questi.",
     "shop.statsHint": "Le visualizzazioni sono contate per giorno, senza cookie né dati sui visitatori.",
     "shop.daysShort": "giorni",
     "shop.visits": "Visualizzazioni",

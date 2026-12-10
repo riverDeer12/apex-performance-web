@@ -731,6 +731,8 @@ export const de: Record<string, string> = {
     "shop.notificationEmailHint": "Erhält neue Bestellungen, BoxNow-Etiketten und Zahlungswarnungen.",
     "shop.settingsSaved": "Einstellungen gespeichert.",
     "shop.waiting": "warten",
+    "shop.held": "in Bezahlung",
+    "shop.heldHint": "Stücke in Bestellungen, die gerade bezahlt werden (höchstens etwa eine Stunde). Der Shop verkauft nur den Bestand ohne diese.",
     "shop.statsHint": "Seitenaufrufe werden pro Tag gezählt, ohne Cookies und ohne Besucherdaten.",
     "shop.daysShort": "Tage",
     "shop.visits": "Seitenaufrufe",

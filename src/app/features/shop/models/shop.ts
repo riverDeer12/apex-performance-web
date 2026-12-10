@@ -134,6 +134,8 @@ export interface ShopStockRow {
     lastMovementAt: string | null;
     // Customers waiting for an email when it is back in stock.
     waitingAlerts: number;
+    // Pieces in checkouts being paid; the shop sells only stock minus these.
+    held?: number;
 }
 
 export interface ShopStockMovement {
