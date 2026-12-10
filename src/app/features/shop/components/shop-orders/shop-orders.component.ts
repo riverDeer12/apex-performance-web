@@ -110,7 +110,8 @@ export class ShopOrdersComponent implements OnInit {
         }
 
         this.confirmationService.confirm({
-            message: this.translationService.t("shop.confirmCancel"),
+            // Only an order not shipped yet gives its pieces back to the stock (the API does the same).
+            message: this.translationService.t(order.status === "Paid" ? "shop.confirmCancel" : "shop.confirmCancelShipped"),
             header: this.translationService.t("shop.cancelOrder") + " " + order.number,
             closable: true,
             closeOnEscape: true,

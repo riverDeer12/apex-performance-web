@@ -722,6 +722,8 @@ Upozorenja na narudžbi:
 
 Pregled zalihe po proizvodu i veličini/boji: **Komada na zalihi**, **Vrijednost zalihe (prodajne cijene)**, **Niska zaliha (3 ili manje)**, **Prodano (30 dana)**. Filter **Samo niska zaliha**.
 
+Ispod zalihe, sa satom, piše koliko je komada **u plaćanju**: rezervirani su za kupce koji upravo plaćaju (najviše oko sat vremena) i shop ih ne nudi drugima. Kad kupac plati, postaju prodaja; kad odustane ili plaćanje istekne, vraćaju se u ponudu.
+
 - **Primka** – upis pristigle robe (broj komada, napomena npr. broj računa dobavljača).
 - **olovka** (**Promjena zalihe**) – **Korekcija** (upis prebrojanog stanja) ili **Otpis**.
 - **Povijest** – sve promjene zalihe (početna zaliha, primka, korekcija, otpis, prodaja, povrat).
