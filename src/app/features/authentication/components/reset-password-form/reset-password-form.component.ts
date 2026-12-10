@@ -15,7 +15,7 @@ import {MessageService} from 'primeng/api';
 import {UserService} from "../../../users/services/user.service";
 import {ValidationService} from '../../../../shared/services/validation.service';
 import {HelperService} from '../../../../shared/services/helper.service';
-import {getErrorMessage} from '../../../../constants/error-codes';
+import {getErrorMessage, MIN_PASSWORD_LENGTH} from '../../../../constants/error-codes';
 import {RedirectType} from "../../../../enums/redirect-type";
 import {TranslationService} from "../../../../i18n/translation.service";
 import {TranslatePipe} from "../../../../i18n/translate.pipe";
@@ -79,7 +79,7 @@ export class ResetPasswordFormComponent {
     private initForm() {
         this.form = this.formBuilder.group(
             {
-                newPassword: ["", [Validators.required]],
+                newPassword: ["", [Validators.required, Validators.minLength(MIN_PASSWORD_LENGTH)]],
                 confirmPassword: ["", [Validators.required]],
             },
             {validators: this.passwordMatchValidator},

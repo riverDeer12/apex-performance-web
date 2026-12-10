@@ -160,9 +160,12 @@ Komponente su standalone; `angular.json` schematics postavlja `standalone: true`
 - `permissions.ts` – nazivi dozvola (`CanGet…`, `CanCreate…`, `CanUpdate…`, `CanDelete…`) za
   Administrators, Appointments, AppointmentRequests, AppointmentTypes, BodyMeasurements, Clients,
   Coaches, FunctionalMovementScreens, Logs (`CanGetLogs`), RecurringAppointments, Roles, TimeSlots, Users.
-- `error-codes.ts` – `ERROR_CODE_MESSAGES` (API vraća numeričke kodove, npr. `1102` = pogrešno
-  korisničko ime/lozinka, `1500` = previše pokušaja) i `getErrorMessage(error)` koja čita
-  `error.error.errors.generalErrors[0]`.
+- `error-codes.ts` – `API_ERROR_CODES` (API vraća numeričke kodove, npr. `1102` = pogrešno
+  korisničko ime/lozinka, `1003` = nova lozinka kraća od 8 znakova, `1500` = previše pokušaja) i
+  `getErrorMessage(error)` koja čita `error.error.errors.generalErrors[0]` i prevodi kod kroz
+  `TranslationService` (ključevi `errors.<kod>` i `errors.unexpected` u `translations*.ts`, na sva
+  četiri jezika; hrvatski s „Vi”). Nepoznat tekst prikazuje kakav je. `errorCodeMessage(kod)` prevodi
+  jedan kod (uvoz vježbi). `MIN_PASSWORD_LENGTH` (8) koriste obrasci za lozinku (`minlength`).
 - `client-plans.ts` – `PrivateCoaching`, `OnlineCoaching`, `Membership`.
 - `business-statuses.ts` – `Approved`, `Declined`, `Canceled`, `InProgress`, `Pending`.
 - `dialog-form-config.ts` / `dialog-info-config.ts` – zajednička `DynamicDialogConfig` konfiguracija.
@@ -923,13 +926,14 @@ npm run test:ci                            # jednom, bez prozora (ChromeHeadless
 | `LayoutService`: spremljena tamna tema primijenjena pri pokretanju, `"light"` pri gašenju | `layout/service/layout.service.spec.ts` |
 | Napredak klijenta: `parseReps` (raspon, decimalni zarez, „30 s"), `toWorkoutPoints`, indeks snage (Epley), najveća težina, treninzi po tjednu, mišićne skupine, serije po skupini bez drop setova, postotna promjena | `features/trainings/components/training-progress/training-progress.spec.ts` |
 | `getTranslation` (rezervni jezici HR → EN, ostali → EN → HR, JSON string) | `features/workouts/models/localized-property.spec.ts` |
-| `getErrorMessage` i `ERROR_CODE_MESSAGES` | `constants/error-codes.spec.ts` |
+| `getErrorMessage` i `errorCodeMessage` na sva četiri jezika; svaki kod ima tekst u svakom jeziku (i nema viška) | `constants/error-codes.spec.ts` |
 | `describeUserAgent` (preglednik · sustav, mobilne aplikacije) | `features/user-sessions/models/user-session.spec.ts` |
 | `DateExtensions` (vrijeme na datum, dani u tjednu) | `shared/extensions/date-extensions.spec.ts` |
 | `initialsOf`, `UserPictureService.url` | `shared/components/user-avatar/user-picture.service.spec.ts` |
 | Samo na grani `test`: `LandingComponent` (cijene, česta pitanja, primjeri izjava samo izvan produkcije, obrazac za upit sa stanjima `sent`/`limit`/`error`, jezik, tema) i `RevealDirective` | `features/landing/*.spec.ts` |
 
-  Na grani `production` je 89 testova (stanje 2026-12-09), svi prolaze.
+  Na grani `production` je 89 testova (stanje 2026-12-09), svi prolaze; s ispravkama nalaza 1 i 3
+  (grana `fix/error-messages-i18n`) 100 testova (2026-12-10).
 
   Za headless pokretanje (CI, poslužitelj bez prikaza) `CHROME_BIN` mora pokazivati na izvršnu
   datoteku Chromea/Chromiuma, a preglednik se bira s `--browsers=ChromeHeadless`.
@@ -941,11 +945,11 @@ npm run test:ci                            # jednom, bez prozora (ChromeHeadless
 
 ## 12. Poznata ograničenja i nalazi
 
-Uočeno pri pisanju dokumentacije i testova; ništa od ovoga nije mijenjano u kodu.
+Uočeno pri pisanju dokumentacije i testova. Točke 1 i 3 su riješene (2026-12-10).
 
 | # | Što | Gdje | Zašto je važno | Prijedlog |
 |---|---|---|---|---|
-| 1 | Poruke grešaka API-ja su samo na engleskom | `constants/error-codes.ts` (`ERROR_CODE_MESSAGES`, `getErrorMessage`), koriste ih 34 datoteke (uglavnom forme) | Sučelje je zadano na hrvatskom (i talijanskom, njemačkom), a poruka greške (npr. „This email already exists.") ostaje engleska | Ključeve `errors.<kod>` dodati u `translations*.ts` i `getErrorMessage` prevoditi kroz `TranslationService` |
+| 1 | **Riješeno.** Poruke grešaka API-ja bile su samo na engleskom | `constants/error-codes.ts` (`ERROR_CODE_MESSAGES`, `getErrorMessage`), koriste ih 34 datoteke (uglavnom forme) | Sučelje je zadano na hrvatskom (i talijanskom, njemačkom), a poruka greške (npr. „This email already exists.") ostaje engleska | Ključevi `errors.<kod>` u `translations*.ts` (hr, en, it, de), `getErrorMessage` prevodi kroz `TranslationService`; test provjerava da svaki kod ima tekst u svakom jeziku |
 | 2 | Dokumentacija na `production` opisuje naslovnu stranicu s `test` grane | `docs/TEHNICKA_DOKUMENTACIJA.md` pogl. 6, `docs/KORISNICKI_PRIRUCNIK.md` pogl. 3 | Na produkciji `/` vodi na prijavu; dodane su napomene | Napomene obrisati kad naslovna ode na produkciju |
-| 3 | Komentar uz `LocalizedProperty` navodi samo `HR, EN, IT` | `features/workouts/models/localized-property.ts` | Aplikacija ima i `de`; za njemački `getTranslation` uzima EN pa HR, što je u redu, ali komentar zbunjuje | Uskladiti komentar s jezicima koje API stvarno vraća |
+| 3 | **Riješeno.** Komentar uz `LocalizedProperty` navodio je samo `HR, EN, IT` | `features/workouts/models/localized-property.ts` | Aplikacija ima i `de`; za njemački `getTranslation` uzima EN pa HR, što je u redu, ali komentar zbunjuje | Komentar navodi jezike API-ja (HR, EN, IT) i da za `de` vrijedi EN pa HR |
 
