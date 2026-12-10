@@ -618,13 +618,6 @@ Napomena iz `CLAUDE.md`: `GET /api/time-slots/all` ne vraća polje `status` (za 
 
 ## 6. Naslovna stranica (`features/landing`)
 
-> **Stanje po granama:** ovo poglavlje opisuje naslovnu stranicu s grane `test`
-> (https://test.apex-performance.fit), koja čeka odobrenje vlasnika za produkciju. Na grani
-> `production` `LandingComponent` u konstruktoru samo preusmjerava na `/authentication/login`, pa
-> https://apex-performance.fit otvara prijavu; tamo nema ni stavke izbornika „Naslovna stranica"
-> ni datoteka `reveal.directive.ts`, `landing.component.spec.ts` i `reveal.directive.spec.ts`.
-> Kad naslovna stranica ode na produkciju, ovu napomenu treba obrisati.
-
 `LandingComponent` je na ruti `/`, izvan `AdminLayout`-a, s vlastitim stilovima
 (`landing.component.scss`). Prijavljeni korisnik u zaglavlju dobiva gumb „otvori aplikaciju"
 (`/admin/dashboard`), neprijavljeni gumb za prijavu (`/authentication/login`).

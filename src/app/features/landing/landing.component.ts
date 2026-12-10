@@ -1,15 +1,128 @@
-import {Component} from '@angular/core';
-import {PublicMenuComponent} from '../../layout/component/public-menu/public-menu.component';
-import {Router, RouterOutlet} from '@angular/router';
+import { Component, computed, signal } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { RouterLink } from "@angular/router";
+import { environment } from "../../../environments/environment";
+import { TranslatePipe } from "../../i18n/translate.pipe";
+import { TranslationService } from "../../i18n/translation.service";
+import { Language } from "../../i18n/translations";
+import { RevealDirective } from "./reveal.directive";
+import { LayoutService } from "../../layout/service/layout.service";
+import { AuthenticationService } from "../authentication/services/authentication.service";
 
+export type InquiryProgram = "OnlineCoaching" | "PrivateCoaching";
+
+// Privacy policy in the visitor's language; English for the others.
+const PrivacyPolicies: Record<Language, string> = {
+    hr: "assets/documents/privacy_policy_hr.html",
+    en: "assets/documents/privacy_policy.html",
+    it: "assets/documents/privacy_policy_it.html",
+    de: "assets/documents/privacy_policy_de.html",
+};
+
+// Online coaching packages, the same prices as the packages of individual trainings
+// (cooperation rules 1.2).
+const OnlinePackages = [
+    { trainings: 8, price: 280 },
+    { trainings: 10, price: 300 },
+    { trainings: 12, price: 360 },
+];
+
+// Placeholder testimonials until real ones from clients arrive: marked as samples and
+// never shown on production (environment.production).
+const Testimonials = [
+    { text: "landing.testimonials.t1", name: "Marko", program: "Online coaching" },
+    { text: "landing.testimonials.t2", name: "Ivana", program: "Private coaching" },
+    { text: "landing.testimonials.t3", name: "Luka", program: "Online coaching" },
+];
+
+/**
+ * Landing page of apex-performance.fit: online and private coaching, an inquiry form
+ * for both (sent by email to the studio) and the apps. Logged in users get a button
+ * to the app instead of the login.
+ */
 @Component({
     selector: "app-landing",
-    imports: [PublicMenuComponent, RouterOutlet],
+    imports: [RouterLink, TranslatePipe, RevealDirective],
     templateUrl: "./landing.component.html",
     styleUrl: "./landing.component.scss",
 })
 export class LandingComponent {
-    constructor(private router: Router) {
-        this.router.navigateByUrl("/authentication/login").then();
+    readonly packages = OnlinePackages;
+    readonly testimonials = Testimonials;
+    readonly showTestimonials = !environment.production;
+    readonly faq = [1, 2, 3, 4, 5, 6];
+
+    readonly program = signal<InquiryProgram>("PrivateCoaching");
+    readonly name = signal("");
+    readonly email = signal("");
+    readonly phone = signal("");
+    readonly message = signal("");
+    readonly consent = signal(false);
+    // Hidden from people; spam scripts fill it in.
+    readonly website = signal("");
+    readonly state = signal<"idle" | "sending" | "sent" | "error" | "limit">("idle");
+
+    readonly isLogged: boolean;
+    readonly year = new Date().getFullYear();
+
+    readonly privacyPolicy = computed(() => PrivacyPolicies[this.translationService.language()]);
+
+    readonly valid = computed(() =>
+        !!this.name().trim() &&
+        /^\S+@\S+\.\S+$/.test(this.email().trim()) &&
+        this.message().trim().length >= 5 &&
+        this.consent());
+
+    readonly isDark = computed(() => !!this.layoutService.isDarkTheme());
+
+    constructor(private http: HttpClient, public translationService: TranslationService,
+                authenticationService: AuthenticationService, private layoutService: LayoutService) {
+        this.isLogged = authenticationService.isUserLogged();
+    }
+
+    // From a program's button: picks it in the form and scrolls there.
+    ask(program: InquiryProgram): void {
+        this.program.set(program);
+        if (this.state() === "sent") this.state.set("idle");
+        document.getElementById("upit")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Same setting as the theme switch in the app.
+    toggleTheme(): void {
+        const dark = !this.isDark();
+
+        try {
+            localStorage.setItem("theme", dark ? "dark" : "light");
+        } catch {
+            // Private mode: the theme just isn't remembered.
+        }
+
+        this.layoutService.layoutConfig.update((config) => ({ ...config, darkTheme: dark }));
+    }
+
+    setLanguage(language: Language): void {
+        this.translationService.setLanguage(language);
+    }
+
+    send(): void {
+        if (!this.valid() || this.state() === "sending") return;
+
+        this.state.set("sending");
+        this.http.post(`${environment.apiUrl}/inquiries`, {
+            program: this.program(),
+            name: this.name().trim(),
+            email: this.email().trim(),
+            phone: this.phone().trim() || null,
+            message: this.message().trim(),
+            website: this.website(),
+        }).subscribe({
+            next: () => this.state.set("sent"),
+            error: (error) => this.state.set(error?.status === 429 ? "limit" : "error"),
+        });
+    }
+
+    newInquiry(): void {
+        this.message.set("");
+        this.state.set("idle");
     }
 }

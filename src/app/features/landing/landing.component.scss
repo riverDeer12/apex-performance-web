@@ -1,0 +1,1030 @@
+// Landing page in the Apex Performance design (the app's colors, Michroma and Lato),
+// always light, whatever theme the admin part uses.
+:host {
+    --blue: #0034c4;
+    --blue-dark: #00269a;
+    --navy: #0a1440;
+    --tint: #d5dae9;
+    --tint-soft: #e8ebf4;
+    --ink: #12151c;
+    --muted: #6b7180;
+    --line: #e4e3df;
+    --background: #f2f1ee;
+    --heading: "Michroma", "Arial Black", Arial, sans-serif;
+    --surface: #fff;
+    --topbar: rgba(242, 241, 238, 0.92);
+    --accent: #0034c4;
+    --store-border: transparent;
+
+    display: block;
+}
+
+// Dark theme: the same setting as the app (LayoutService, "app-dark" on <html>).
+:host-context(.app-dark) {
+    --navy: #e9ecf5;
+    --tint: #2a3352;
+    --tint-soft: #1a2240;
+    --ink: #e9ebf0;
+    --muted: #9aa1b0;
+    --line: #262a33;
+    --background: #0c0d11;
+    --surface: #15171d;
+    --topbar: rgba(12, 13, 17, 0.88);
+    --accent: #8ea8ff;
+    --store-border: #2e333d;
+
+    color-scheme: dark;
+
+    .topbar .brand {
+        .on-light { display: none; }
+        .on-dark { display: block; }
+    }
+}
+
+.landing {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--ink);
+    font-family: "Lato", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    font-family: var(--heading);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    font-family: var(--heading);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+
+    &.light {
+        color: #8ea8ff;
+    }
+}
+
+.muted {
+    color: var(--muted);
+}
+
+// Buttons ------------------------------------------------------------------------
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--blue);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+
+    &:hover:not(:disabled) {
+        background: var(--blue-dark);
+    }
+
+    &:active:not(:disabled) {
+        transform: scale(0.98);
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    &.small {
+        min-height: 40px;
+        padding: 0 16px;
+        font-size: 12px;
+    }
+
+    &.ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+
+        &:hover:not(:disabled) {
+            background: var(--surface);
+        }
+    }
+
+    &.white {
+        background: #fff;
+        color: var(--blue);
+
+        &:hover:not(:disabled) {
+            background: var(--tint-soft);
+        }
+    }
+
+    &.outline-light {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+
+        &:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.12);
+        }
+    }
+
+    &.wide {
+        width: 100%;
+    }
+}
+
+// Top bar ------------------------------------------------------------------------
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--topbar);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 68px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    text-decoration: none;
+
+    img {
+        width: 46px;
+        height: auto;
+    }
+
+    span {
+        font-family: var(--heading);
+        font-size: 12px;
+        letter-spacing: 0.32em;
+        white-space: nowrap;
+    }
+
+    &.light {
+        color: #fff;
+    }
+
+    // Logo for the light or the dark theme.
+    .on-dark {
+        display: none;
+    }
+
+    @media (max-width: 560px) {
+        span {
+            display: none;
+        }
+    }
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+// Language: a select with the full names; the native list on phones.
+.language {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+
+    svg {
+        position: absolute;
+        left: 10px;
+        pointer-events: none;
+    }
+
+    select {
+        height: 40px;
+        padding: 0 32px 0 32px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7180' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        appearance: none;
+
+        &:hover {
+            background-color: var(--surface);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
+        }
+    }
+}
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+
+    &:hover {
+        background: var(--surface);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+    }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+// Hero ---------------------------------------------------------------------------
+
+// Dark like the background of the photo, so the photo has no visible edge; a blue glow
+// of the brand on the left.
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(60% 90% at 0% 100%, rgba(0, 52, 196, 0.45) 0%, transparent 70%),
+        #0c0d11;
+    color: #fff;
+}
+
+.hero-inner {
+    position: relative;
+    display: grid;
+    align-items: center;
+
+    @media (min-width: 900px) {
+        grid-template-columns: 1.15fr 1fr;
+        min-height: 640px;
+    }
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: 8px 0 56px;
+
+    h1 {
+        max-width: 760px;
+        font-size: clamp(30px, 4.4vw, 54px);
+        // The app's global heading color is dark.
+        color: #fff;
+    }
+
+    @media (min-width: 900px) {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 96px 0;
+    }
+}
+
+// The photo fades into the background: down on phones, to the left on computers.
+.hero-photo {
+    margin: 0 -20px;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    }
+
+    @media (min-width: 900px) {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: stretch;
+        display: flex;
+        align-items: flex-end;
+        margin: 0 -40px 0 -80px;
+
+        // Fades out towards every edge, so no edge of the photo shows on the background.
+        img {
+            -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 46%, #000 62%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 52% at 50% 46%, #000 62%, transparent 100%);
+        }
+    }
+}
+
+.hero-text {
+    max-width: 560px;
+    margin: 20px 0 0;
+    font-size: clamp(16px, 1.6vw, 19px);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+// Sections -----------------------------------------------------------------------
+
+.section {
+    padding-top: clamp(48px, 7vw, 88px);
+
+    h2 {
+        font-size: clamp(22px, 3vw, 32px);
+    }
+}
+
+.programs {
+    display: grid;
+    gap: 20px;
+    margin-top: 28px;
+
+    @media (min-width: 860px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.program {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px;
+    border-radius: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+
+    h3 {
+        font-size: clamp(22px, 2.6vw, 28px);
+        color: var(--navy);
+    }
+
+    p {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .button {
+        align-self: flex-start;
+        margin-top: auto;
+    }
+
+    // Private coaching, the studio's main program.
+    &.featured {
+        background: linear-gradient(150deg, var(--blue) 0%, #0029a0 100%);
+        border-color: var(--accent);
+        color: #fff;
+
+        h3 {
+            color: #fff;
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .program-tag {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+        }
+
+        .checks li::before {
+            background-color: #fff;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%230034c4' stroke-width='2.4'/%3E%3C/svg%3E");
+        }
+    }
+
+    @media (max-width: 560px) {
+        padding: 24px 20px;
+    }
+}
+
+.program-tag {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--tint-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.checks {
+    display: grid;
+    gap: 10px;
+    margin: 4px 0 8px;
+    padding: 0;
+    list-style: none;
+
+    li {
+        position: relative;
+        padding-left: 32px;
+    }
+
+    li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 1px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat center;
+    }
+}
+
+// Prices ------------------------------------------------------------------------
+
+.price {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: var(--tint-soft);
+
+    .featured & {
+        background: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.price-title {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.price-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--tint);
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+
+    // Lato: the heading font has no euro sign.
+    strong {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--navy);
+        white-space: nowrap;
+    }
+}
+
+.program .price-note {
+    margin: 10px 0 0;
+    font-size: 13px;
+}
+
+.price-agreement {
+    display: block;
+    font-family: var(--heading);
+    font-weight: 400;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+// Steps --------------------------------------------------------------------------
+
+.steps {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 860px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    li {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 24px;
+        border-radius: 20px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--muted);
+    }
+
+    strong {
+        font-family: var(--heading);
+        font-weight: 400;
+        font-size: 15px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--navy);
+    }
+}
+
+.step-number {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+}
+
+// Testimonials -------------------------------------------------------------------
+
+.testimonials {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+
+    @media (min-width: 860px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.testimonial {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+
+    // Without the app's global quote style (border, padding).
+    blockquote {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-size: 16px;
+        color: var(--ink);
+
+        &::before {
+            content: "“";
+            display: block;
+            height: 30px;
+            font-family: var(--heading);
+            font-size: 44px;
+            line-height: 1;
+            color: var(--accent);
+        }
+    }
+
+    figcaption {
+        margin-top: auto;
+        color: var(--muted);
+        font-size: 14px;
+
+        strong {
+            color: var(--navy);
+        }
+    }
+}
+
+// Placeholder testimonials (test only) say so.
+.sample {
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px dashed var(--muted);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+// FAQ ----------------------------------------------------------------------------
+
+.faq {
+    display: grid;
+    gap: 10px;
+    max-width: 860px;
+    margin-top: 28px;
+
+    details {
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+
+        &[open] summary::after {
+            transform: rotate(45deg);
+        }
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 20px;
+        font-weight: 700;
+        color: var(--navy);
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::after {
+            content: "+";
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--tint-soft);
+            color: var(--accent);
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1;
+            transition: transform 0.15s;
+        }
+    }
+
+    p {
+        margin: 0;
+        padding: 0 20px 18px;
+        color: var(--muted);
+    }
+}
+
+// Inquiry form -------------------------------------------------------------------
+
+#upit {
+    scroll-margin-top: 80px;
+}
+
+.form-card {
+    display: grid;
+    gap: 28px;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+
+    @media (min-width: 960px) {
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 48px;
+    }
+}
+
+.form-intro p:last-child {
+    margin: 14px 0 0;
+}
+
+form {
+    display: grid;
+    gap: 16px;
+}
+
+.row {
+    display: grid;
+    gap: 16px;
+
+    @media (min-width: 600px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--background);
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+
+    &:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: var(--surface);
+    }
+}
+
+.segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--tint-soft);
+
+    button {
+        min-height: 44px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--accent);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+
+        &.active {
+            background: var(--blue);
+            color: #fff;
+        }
+    }
+}
+
+// Off screen for people, filled in by spam scripts.
+.trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+
+    input {
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        accent-color: var(--accent);
+        flex: none;
+    }
+
+    a {
+        color: var(--accent);
+    }
+}
+
+.error {
+    margin: 0;
+    color: #c62828;
+}
+
+.sent {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 24px 0;
+    text-align: center;
+
+    h3 {
+        font-size: 20px;
+        color: var(--navy);
+    }
+
+    p {
+        margin: 0 0 8px;
+    }
+}
+
+.sent-check {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #e8f5ec;
+    color: #1a7f37;
+    font-size: 28px;
+}
+
+// App ----------------------------------------------------------------------------
+
+.app {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+
+    @media (min-width: 860px) {
+        grid-template-columns: 1fr auto;
+    }
+
+    p {
+        max-width: 520px;
+        margin: 12px 0 0;
+    }
+}
+
+.stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.store {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: #12151c;
+    border: 1px solid var(--store-border);
+    color: #fff;
+    text-decoration: none;
+    line-height: 1.15;
+
+    span {
+        display: flex;
+        flex-direction: column;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    small {
+        font-size: 11px;
+        font-weight: 400;
+        opacity: 0.8;
+    }
+
+    &:hover {
+        background: #000;
+    }
+}
+
+// Footer -------------------------------------------------------------------------
+
+.footer {
+    margin-top: clamp(56px, 8vw, 96px);
+    padding: 36px 0;
+    background: linear-gradient(135deg, #0a1440 0%, #0b1d6b 60%, var(--blue) 140%);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+
+    a {
+        color: #fff;
+    }
+}
+
+.copy {
+    width: 100%;
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+// Animations ---------------------------------------------------------------------
+// Short and calm; none with reduced motion (the reveal directive also skips it then).
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(1.04); }
+    to { opacity: 1; transform: none; }
+}
+
+.hero-copy > * {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-copy > :nth-child(2) { animation-delay: 0.08s; }
+.hero-copy > :nth-child(3) { animation-delay: 0.16s; }
+.hero-copy > :nth-child(4) { animation-delay: 0.24s; }
+
+.hero-photo img {
+    animation: appear 1.1s ease-out both;
+}
+
+// Sections come up as they scroll into view, their cards one after another. An
+// animation (not a transition), so its delays don't slow down the hover lift later.
+.reveal > * {
+    opacity: 0;
+}
+
+.reveal.in > * {
+    opacity: 1;
+    animation: rise 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+
+    @for $i from 2 through 6 {
+        &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.09}s; }
+    }
+}
+
+.program,
+.testimonial,
+.steps li {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 34px rgba(10, 20, 64, 0.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-copy > *,
+    .hero-photo img {
+        animation: none;
+    }
+
+    .program,
+    .testimonial,
+    .steps li {
+        transition: none;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
