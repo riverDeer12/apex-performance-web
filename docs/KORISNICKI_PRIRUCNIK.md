@@ -164,10 +164,6 @@ Kliknite **Odjava** u gornjoj traci (na mobitelu je u izborniku iza ikone s tri 
 
 ## 3. Naslovna stranica
 
-> **Napomena:** naslovna stranica opisana u ovom poglavlju zasad je samo na testnoj adresi
-> https://test.apex-performance.fit i čeka odobrenje. Dok ne bude objavljena, https://apex-performance.fit
-> otvara izravno stranicu za prijavu, a u izborniku nema stavke **Naslovna stranica**.
-
 Javna stranica na adresi https://apex-performance.fit (bez prijave) predstavlja programe studija. Prijavljeni korisnici do nje dolaze i preko izbornika **Početna → Naslovna stranica**.
 
 > Slika: vrh naslovne stranice s naslovom „Trening po mjeri vašeg cilja“ i gumbima Online coaching / Private coaching.

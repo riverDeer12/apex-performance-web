@@ -945,11 +945,11 @@ npm run test:ci                            # jednom, bez prozora (ChromeHeadless
 
 ## 12. Poznata ograničenja i nalazi
 
-Uočeno pri pisanju dokumentacije i testova. Točke 1 i 3 su riješene (2026-12-10).
+Uočeno pri pisanju dokumentacije i testova. Sve točke su riješene (2026-12-10).
 
 | # | Što | Gdje | Zašto je važno | Prijedlog |
 |---|---|---|---|---|
 | 1 | **Riješeno.** Poruke grešaka API-ja bile su samo na engleskom | `constants/error-codes.ts` (`ERROR_CODE_MESSAGES`, `getErrorMessage`), koriste ih 34 datoteke (uglavnom forme) | Sučelje je zadano na hrvatskom (i talijanskom, njemačkom), a poruka greške (npr. „This email already exists.") ostaje engleska | Ključevi `errors.<kod>` u `translations*.ts` (hr, en, it, de), `getErrorMessage` prevodi kroz `TranslationService`; test provjerava da svaki kod ima tekst u svakom jeziku |
-| 2 | Dokumentacija na `production` opisuje naslovnu stranicu s `test` grane | `docs/TEHNICKA_DOKUMENTACIJA.md` pogl. 6, `docs/KORISNICKI_PRIRUCNIK.md` pogl. 3 | Na produkciji `/` vodi na prijavu; dodane su napomene | Napomene obrisati kad naslovna ode na produkciju |
+| 2 | **Riješeno.** Dokumentacija je opisivala naslovnu koja je bila samo na `test` grani | `docs/KORISNICKI_PRIRUCNIK.md` pogl. 3 | – | Naslovna je na produkciji od 2026-12-10, napomena je uklonjena |
 | 3 | **Riješeno.** Komentar uz `LocalizedProperty` navodio je samo `HR, EN, IT` | `features/workouts/models/localized-property.ts` | Aplikacija ima i `de`; za njemački `getTranslation` uzima EN pa HR, što je u redu, ali komentar zbunjuje | Komentar navodi jezike API-ja (HR, EN, IT) i da za `de` vrijedi EN pa HR |
 
