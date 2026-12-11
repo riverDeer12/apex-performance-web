@@ -1,5 +1,6 @@
 import { it } from "./translations.it";
 import { de } from "./translations.de";
+import { invoiceTranslations } from "../features/invoices/invoices.translations";
 
 export type Language = "en" | "hr" | "it" | "de";
 
@@ -1187,6 +1188,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "errors.1401": "An error occurred while sending the email.",
     "errors.1500": "Too many attempts. Please wait a few minutes and try again.",
     "errors.unexpected": "An unexpected error occurred.",
+    ...invoiceTranslations.en,
   },
   hr: {
     "common.required": "Ovo polje je obavezno.",
@@ -2371,7 +2373,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "errors.1401": "Došlo je do greške pri slanju emaila.",
     "errors.1500": "Previše pokušaja. Pričekajte nekoliko minuta i pokušajte ponovno.",
     "errors.unexpected": "Došlo je do neočekivane greške.",
+    ...invoiceTranslations.hr,
   },
-  it,
-  de,
+  it: { ...it, ...invoiceTranslations.it },
+  de: { ...de, ...invoiceTranslations.de },
 };

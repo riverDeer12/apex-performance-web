@@ -1,0 +1,87 @@
+<p-table [value]="products" dataKey="id" [loading]="loading" [rows]="20" [paginator]="products.length > 20"
+         [rowHover]="true" [showGridlines]="true" responsiveLayout="scroll">
+    <ng-template #caption>
+        <div class="flex justify-between items-center flex-wrap gap-2">
+            <p-button icon="pi pi-plus" iconPos="right" [label]="'membershipProducts.new' | translate" (click)="openCreate()" />
+            <span class="text-sm text-muted-color">{{ "membershipProducts.hint" | translate }}</span>
+        </div>
+    </ng-template>
+    <ng-template #header>
+        <tr>
+            <th>{{ "common.name" | translate }}</th>
+            <th style="width: 14rem">{{ "membershipProducts.contents" | translate }}</th>
+            <th style="width: 9rem">{{ "membershipProducts.duration" | translate }}</th>
+            <th style="width: 9rem" class="text-right">{{ "membershipProducts.price" | translate }}</th>
+            <th style="width: 9rem">{{ "common.status" | translate }}</th>
+            <th style="width: 5rem"></th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-product>
+        <tr>
+            <td class="font-semibold">{{ product.name }}
+                <div *ngIf="product.description" class="text-xs text-muted-color font-normal">{{ product.description }}</div></td>
+            <td class="text-sm">{{ contents(product) }}</td>
+            <td class="text-sm">
+                <span *ngIf="product.durationWeeks; else noLimit">{{ product.durationWeeks }} {{ "membershipProducts.weeks" | translate }}</span>
+                <ng-template #noLimit><span class="text-muted-color">{{ "membershipProducts.noLimit" | translate }}</span></ng-template>
+            </td>
+            <td class="text-right">{{ formatPrice(product.price) }}</td>
+            <td><p-tag [value]="(product.isActive ? 'membershipProducts.active' : 'membershipProducts.inactive') | translate"
+                       [severity]="product.isActive ? 'success' : 'secondary'" /></td>
+            <td>
+                <p-button icon="pi pi-pencil" severity="secondary" [outlined]="true" (click)="openEdit(product)"
+                          [ariaLabel]="'membershipProducts.edit' | translate" />
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template #emptymessage>
+        <tr><td colspan="6">{{ "membershipProducts.none" | translate }}</td></tr>
+    </ng-template>
+</p-table>
+
+<p-dialog [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '40rem' }" [breakpoints]="{ '768px': '95vw' }"
+          [header]="(editing ? 'membershipProducts.edit' : 'membershipProducts.new') | translate">
+    <form class="flex flex-col gap-4" (ngSubmit)="save()">
+        <div class="flex flex-col gap-2">
+            <label for="productName">{{ "common.name" | translate }}</label>
+            <input pInputText id="productName" name="name" [(ngModel)]="form.name" maxlength="200" />
+        </div>
+        <div class="flex flex-col gap-2">
+            <label for="productDescription">{{ "membershipProducts.description" | translate }}</label>
+            <textarea pTextarea id="productDescription" name="description" [(ngModel)]="form.description"
+                      maxlength="2000" rows="3"></textarea>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-2">
+                <label for="productPrice">{{ "membershipProducts.price" | translate }}</label>
+                <p-inputnumber inputId="productPrice" name="price" [(ngModel)]="form.price" mode="currency"
+                               currency="EUR" locale="hr-HR" [min]="0" styleClass="w-full" [inputStyle]="{ width: '100%' }" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="productWeeks">{{ "membershipProducts.durationWeeks" | translate }}</label>
+                <p-inputnumber inputId="productWeeks" name="durationWeeks" [(ngModel)]="form.durationWeeks" [min]="1"
+                               [max]="520" styleClass="w-full" [inputStyle]="{ width: '100%' }"
+                               [placeholder]="'membershipProducts.noLimit' | translate" />
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+                <p-checkbox inputId="productTraining" name="includesTrainingPlan" [(ngModel)]="form.includesTrainingPlan" [binary]="true" />
+                <label for="productTraining">{{ "membershipProducts.trainingPlan" | translate }}</label>
+            </div>
+            <div class="flex items-center gap-2">
+                <p-checkbox inputId="productNutrition" name="includesNutritionPlan" [(ngModel)]="form.includesNutritionPlan" [binary]="true" />
+                <label for="productNutrition">{{ "membershipProducts.nutritionPlan" | translate }}</label>
+            </div>
+            <small class="text-muted-color">{{ "membershipProducts.contentsHint" | translate }}</small>
+        </div>
+        <div class="flex items-center gap-2">
+            <p-checkbox inputId="productActive" name="isActive" [(ngModel)]="form.isActive" [binary]="true" />
+            <label for="productActive">{{ "membershipProducts.isActive" | translate }}</label>
+        </div>
+        <div>
+            <p-button type="submit" icon="pi pi-save" [label]="'common.save' | translate"
+                      [disabled]="!formValid || saving" [loading]="saving" />
+        </div>
+    </form>
+</p-dialog>

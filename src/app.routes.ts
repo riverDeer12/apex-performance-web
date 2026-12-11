@@ -77,6 +77,13 @@ export const appRoutes: Routes = [
           ),
       },
       {
+        path: "invoices",
+        loadChildren: () =>
+          import("./app/features/invoices/invoices.routes").then(
+            (m) => m.InvoicesRoutes,
+          ),
+      },
+      {
         path: "profile",
         loadComponent: () =>
           import("./app/features/profile/profile.component").then(

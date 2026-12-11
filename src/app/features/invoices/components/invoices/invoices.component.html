@@ -1,0 +1,144 @@
+<p-table [value]="invoices" dataKey="id" [loading]="loading" [rows]="20" [paginator]="invoices.length > 20"
+         [rowHover]="true" [showGridlines]="true" responsiveLayout="scroll">
+    <ng-template #caption>
+        <div class="flex justify-between items-center flex-wrap gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+                <p-button icon="pi pi-plus" iconPos="right" [label]="'invoices.new' | translate" (click)="openCreate()" />
+                <p-select [options]="plans" [(ngModel)]="planFilter" optionLabel="label" optionValue="value"
+                          [showClear]="true" [placeholder]="'invoices.allPlans' | translate"
+                          (onChange)="onFilterChange()" styleClass="w-56" />
+                <p-select [options]="clients" [(ngModel)]="clientFilter" optionLabel="fullName" optionValue="id"
+                          [filter]="true" [showClear]="true" [placeholder]="'invoices.allClients' | translate"
+                          (onChange)="onFilterChange()" styleClass="w-64" />
+            </div>
+            <span class="text-sm text-muted-color">{{ "invoices.hint" | translate }}</span>
+        </div>
+    </ng-template>
+    <ng-template #header>
+        <tr>
+            <th style="width: 8rem">{{ "invoices.number" | translate }}</th>
+            <th>{{ "invoices.client" | translate }}</th>
+            <th style="width: 10rem">{{ "invoices.plan" | translate }}</th>
+            <th style="width: 10rem">{{ "invoices.issuedAt" | translate }}</th>
+            <th style="width: 9rem" class="text-right">{{ "invoices.total" | translate }}</th>
+            <th style="width: 11rem">{{ "common.status" | translate }}</th>
+            <th style="width: 14rem"></th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-invoice>
+        <tr>
+            <td class="font-semibold font-mono">{{ invoice.number }}</td>
+            <td>
+                {{ invoice.customerName }}
+                <div class="text-xs text-muted-color">{{ invoice.customerEmail }}</div>
+            </td>
+            <td class="text-sm">{{ planLabel(invoice.plan) }}</td>
+            <td class="text-sm">
+                {{ invoice.issuedAt | date: "dd.MM.yyyy." }}
+                <div class="text-xs text-muted-color">{{ "invoices.due" | translate }} {{ invoice.dueDate | date: "dd.MM.yyyy." }}</div>
+            </td>
+            <td class="text-right">{{ formatPrice(invoice.total) }}</td>
+            <td>
+                <p-tag [value]="'invoices.status.' + invoice.status | translate" [severity]="statusSeverity(invoice.status)" />
+                <div *ngIf="invoice.sentAt" class="text-xs text-muted-color mt-1">
+                    {{ "invoices.sentOn" | translate }} {{ invoice.sentAt | date: "dd.MM.yyyy. HH:mm" }}
+                </div>
+            </td>
+            <td>
+                <div class="flex gap-2">
+                    <p-button icon="pi pi-file-pdf" severity="secondary" [outlined]="true" (click)="downloadPdf(invoice)"
+                              [disabled]="busyId === invoice.id" [pTooltip]="'invoices.downloadPdf' | translate"
+                              tooltipPosition="top" [ariaLabel]="'invoices.downloadPdf' | translate" />
+                    <p-button icon="pi pi-envelope" [outlined]="true" (click)="confirmSend(invoice)"
+                              [disabled]="busyId === invoice.id || invoice.status === 'Canceled'"
+                              [loading]="busyId === invoice.id" [pTooltip]="'invoices.send' | translate"
+                              tooltipPosition="top" [ariaLabel]="'invoices.send' | translate" />
+                    <p-button icon="pi pi-check" severity="success" [outlined]="true" (click)="confirmPaid(invoice)"
+                              [disabled]="busyId === invoice.id || invoice.status === 'Canceled' || invoice.status === 'Paid'"
+                              [pTooltip]="'invoices.markPaid' | translate" tooltipPosition="top"
+                              [ariaLabel]="'invoices.markPaid' | translate" />
+                    <p-button icon="pi pi-times" severity="danger" [outlined]="true" (click)="confirmCancel(invoice)"
+                              [disabled]="busyId === invoice.id || invoice.status === 'Canceled' || invoice.status === 'Paid'"
+                              [pTooltip]="'invoices.cancel' | translate" tooltipPosition="top"
+                              [ariaLabel]="'invoices.cancel' | translate" />
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template #emptymessage>
+        <tr><td colspan="7">{{ "invoices.none" | translate }}</td></tr>
+    </ng-template>
+</p-table>
+
+<p-dialog [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '52rem' }" [breakpoints]="{ '768px': '95vw' }"
+          [header]="'invoices.new' | translate">
+    <form class="flex flex-col gap-4" (ngSubmit)="save()">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-2">
+                <label for="invoiceClient">{{ "invoices.client" | translate }}</label>
+                <p-select inputId="invoiceClient" name="clientId" [(ngModel)]="form.clientId" [options]="clients"
+                          optionLabel="fullName" optionValue="id" [filter]="true" appendTo="body"
+                          [placeholder]="'invoices.pickClient' | translate" (onChange)="onClientChange()" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="invoicePlan">{{ "invoices.plan" | translate }}</label>
+                <p-select inputId="invoicePlan" name="plan" [(ngModel)]="form.plan" [options]="plans" optionLabel="label"
+                          optionValue="value" appendTo="body" (onChange)="onPlanChange()" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="invoiceAddress">{{ "invoices.address" | translate }}</label>
+                <input pInputText id="invoiceAddress" name="customerAddress" [(ngModel)]="form.customerAddress"
+                       maxlength="500" [placeholder]="'invoices.addressHint' | translate" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <label for="invoiceDueDays">{{ "invoices.dueDays" | translate }}</label>
+                <p-inputnumber inputId="invoiceDueDays" name="dueDays" [(ngModel)]="form.dueDays" [min]="0" [max]="365"
+                               styleClass="w-full" [inputStyle]="{ width: '100%' }" />
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label>{{ "invoices.items" | translate }}</label>
+            <small *ngIf="isMembership" class="text-muted-color">{{ "invoices.membershipHint" | translate }}</small>
+
+            <div *ngFor="let item of form.items; let i = index" class="flex gap-2 items-start flex-wrap md:flex-nowrap">
+                <ng-container *ngIf="isMembership; else coachingItem">
+                    <p-select [name]="'product' + i" [(ngModel)]="item.membershipProductId" [options]="activeProducts"
+                              optionLabel="name" optionValue="id" appendTo="body" class="flex-1 min-w-64"
+                              [placeholder]="'invoices.pickProduct' | translate" />
+                </ng-container>
+                <ng-template #coachingItem>
+                    <input pInputText [name]="'description' + i" [(ngModel)]="item.description" maxlength="500"
+                           class="flex-1 min-w-64" [placeholder]="'invoices.description' | translate" />
+                </ng-template>
+                <p-inputnumber [name]="'quantity' + i" [(ngModel)]="item.quantity" [min]="0.01" [max]="1000"
+                               [maxFractionDigits]="2" [inputStyle]="{ width: '5.5rem' }"
+                               [placeholder]="'invoices.quantity' | translate" />
+                <p-inputnumber *ngIf="!isMembership" [name]="'unitPrice' + i" [(ngModel)]="item.unitPrice" mode="currency"
+                               currency="EUR" locale="hr-HR" [min]="0" [inputStyle]="{ width: '9rem' }"
+                               [placeholder]="'invoices.unitPrice' | translate" />
+                <span class="w-28 text-right pt-2">{{ formatPrice(itemAmount(item)) }}</span>
+                <p-button icon="pi pi-trash" severity="danger" [text]="true" (click)="removeItem(i)"
+                          [disabled]="form.items.length === 1" [ariaLabel]="'invoices.removeItem' | translate" />
+            </div>
+
+            <div class="flex justify-between items-center">
+                <p-button icon="pi pi-plus" [text]="true" [label]="'invoices.addItem' | translate" (click)="addItem()"
+                          [disabled]="form.items.length >= 50" />
+                <span class="font-semibold">{{ "invoices.total" | translate }}: {{ formatPrice(formTotal) }}</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <label for="invoiceNote">{{ "invoices.note" | translate }}</label>
+            <textarea pTextarea id="invoiceNote" name="note" [(ngModel)]="form.note" maxlength="1000" rows="2"></textarea>
+        </div>
+
+        <small class="text-muted-color">{{ "invoices.proFormaHint" | translate }}</small>
+
+        <div>
+            <p-button type="submit" icon="pi pi-save" [label]="'invoices.create' | translate"
+                      [disabled]="!formValid || saving" [loading]="saving" />
+        </div>
+    </form>
+</p-dialog>

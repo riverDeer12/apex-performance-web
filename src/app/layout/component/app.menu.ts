@@ -253,6 +253,24 @@ export class AppMenu implements OnInit, OnDestroy {
         ],
       },
       {
+        // Pro forma invoices: coaches for their clients, administrators for all (same roles as the API).
+        label: t("menu.invoicesSection"),
+        visible: this.authenticationService.validateUserRole(Roles.Coach) || isAdministrator,
+        items: [
+          {
+            label: t("menu.invoices"),
+            icon: "pi pi-fw pi-file",
+            routerLink: ["/admin/invoices"],
+          },
+          {
+            label: t("menu.membershipProducts"),
+            icon: "pi pi-fw pi-box",
+            visible: isAdministrator,
+            routerLink: ["/admin/invoices/membership-products"],
+          },
+        ],
+      },
+      {
         label: t("menu.coaches"),
         visible: this.authenticationService.validateUserRole(),
         items: [
