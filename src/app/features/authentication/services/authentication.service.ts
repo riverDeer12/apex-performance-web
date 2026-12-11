@@ -35,8 +35,15 @@ export class AuthenticationService {
       request,
     );
 
-  notifyMailConfirmation = () =>
-    this.http.post(environment.apiUrl + "/authentication/mail-confirmation", {});
+  /**
+   * Confirms the email with the token from the confirmation link. The token is
+   * only sent with this request and never saved, so a link with someone else's
+   * token can't sign the visitor in to that account.
+   */
+  notifyMailConfirmation = (token: string) =>
+    this.http.post(environment.apiUrl + "/authentication/mail-confirmation", {}, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
 
   changeUsername = (request: DefaultPostRequest) =>
     this.http.post<AuthResponse>(

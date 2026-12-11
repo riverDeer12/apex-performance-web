@@ -22,8 +22,12 @@ export const DefaultInterceptor: HttpInterceptorFn = (request, next) => {
     const loadingRef = request.context.get(SKIP_LOADER) ? null : loadingService.open();
     const start = performance.now();
 
+    // A request that brings its own token (mail confirmation link) is not
+    // the logged in session: its header is kept and its errors don't end the session.
+    const ownToken = request.headers.has('Authorization');
+
     // Add auth header if logged in
-    const req = authService.isUserLogged()
+    const req = !ownToken && authService.isUserLogged()
         ? request.clone({
             setHeaders: {
                 Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -34,6 +38,10 @@ export const DefaultInterceptor: HttpInterceptorFn = (request, next) => {
     return next(req).pipe(
         // Navigate on errors as before
         catchError((error) => {
+            if (ownToken) {
+                return throwError(() => error);
+            }
+
             if (error.status === 401) {
                 // Session ended on the server (login on another device,
                 // revoked by administrator), login page tells the user why.

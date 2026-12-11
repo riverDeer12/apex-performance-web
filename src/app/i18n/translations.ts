@@ -182,6 +182,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "mailConfirmation.title": "Your email has been successfully confirmed!",
     "mailConfirmation.button": "Login to Apex Performance",
     "mailConfirmation.successDetail": "Your email has been confirmed!",
+    "mailConfirmation.pending": "Confirming your email…",
+    "mailConfirmation.failed": "The email could not be confirmed. The link may have expired.",
 
     "topbar.changeUsername": "Change Username",
     "topbar.changePassword": "Change Password",
@@ -1364,6 +1366,8 @@ export const translations: Record<Language, Record<string, string>> = {
     "mailConfirmation.title": "Vaš email je uspješno potvrđen!",
     "mailConfirmation.button": "Prijava u Apex Performance",
     "mailConfirmation.successDetail": "Vaš email je potvrđen!",
+    "mailConfirmation.pending": "Potvrđujemo vaš email…",
+    "mailConfirmation.failed": "Email nije potvrđen. Poveznica je možda istekla.",
 
     "topbar.changeUsername": "Promijeni korisničko ime",
     "topbar.changePassword": "Promijeni lozinku",

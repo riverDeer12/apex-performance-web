@@ -107,6 +107,17 @@ describe("DefaultInterceptor", () => {
     expect(localStorage.getItem("token")).toBe("fake-token");
   }));
 
+  it("keeps a request's own token and does not end the session on its errors", fakeAsync(() => {
+    http.post(url, {}, { headers: { Authorization: "Bearer link-token" } }).subscribe({ error: () => {} });
+    const request = backend.expectOne(url);
+    expect(request.request.headers.get("Authorization")).toBe("Bearer link-token");
+    request.flush(null, { status: 401, statusText: "Unauthorized" });
+    flush();
+    expect(localStorage.getItem("token")).toBe("fake-token");
+    expect(sessionStorage.getItem("sessionEnded")).toBeNull();
+    expect(router.navigateByUrl).not.toHaveBeenCalled();
+  }));
+
   it("leaves other errors to the caller", fakeAsync(() => {
     let status = 0;
     http.get(url).subscribe({ error: (error) => (status = error.status) });

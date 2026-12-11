@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, signal } from "@angular/core";
 import { AuthenticationService } from "../../services/authentication.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Button } from "primeng/button";
@@ -24,29 +24,42 @@ export class MailConfirmationComponent implements OnInit {
     private route: ActivatedRoute,
   ) {}
 
+  state = signal<"pending" | "confirmed" | "failed">("pending");
+
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       const token = params["token"];
 
-      if (token && this.authenticationService.validateToken(token)) {
-        localStorage.setItem("token", token);
-
-        this.authenticationService.notifyMailConfirmation().subscribe({
-          next: () => {
-            this.messageService.add({
-              severity: "success",
-              summary: this.translationService.t("common.success"),
-              detail: this.translationService.t("mailConfirmation.successDetail"),
-            });
-          },
-        });
-      } else {
+      if (!token || !this.isValid(token)) {
         this.router.navigateByUrl("/authentication/login").then();
+        return;
       }
+
+      // The token only confirms the email, it is not saved as a login:
+      // the user signs in with their own username and password afterwards.
+      this.authenticationService.notifyMailConfirmation(token).subscribe({
+        next: () => {
+          this.state.set("confirmed");
+          this.messageService.add({
+            severity: "success",
+            summary: this.translationService.t("common.success"),
+            detail: this.translationService.t("mailConfirmation.successDetail"),
+          });
+        },
+        error: () => this.state.set("failed"),
+      });
     });
   }
 
   login(): void {
-    this.router.navigateByUrl("admin/dashboard").then();
+    this.router.navigateByUrl("/authentication/login").then();
+  }
+
+  private isValid(token: string): boolean {
+    try {
+      return this.authenticationService.validateToken(token);
+    } catch {
+      return false;
+    }
   }
 }

@@ -177,6 +177,8 @@ export const de: Record<string, string> = {
     "mailConfirmation.title": "Deine E-Mail wurde erfolgreich bestätigt!",
     "mailConfirmation.button": "Bei Apex Performance anmelden",
     "mailConfirmation.successDetail": "Deine E-Mail wurde bestätigt!",
+    "mailConfirmation.pending": "Deine E-Mail wird bestätigt…",
+    "mailConfirmation.failed": "Die E-Mail konnte nicht bestätigt werden. Der Link ist möglicherweise abgelaufen.",
 
     "topbar.changeUsername": "Benutzername ändern",
     "topbar.changePassword": "Passwort ändern",

@@ -5,7 +5,11 @@
         <div>
             <div class="w-full max-w-[40rem] mx-auto py-20 px-8 sm:px-20" style="border-radius: 53px; text-align: center">
                 <h5>
-                    {{ "mailConfirmation.title" | translate }}
+                    @switch (state()) {
+                        @case ("confirmed") { {{ "mailConfirmation.title" | translate }} }
+                        @case ("failed") { {{ "mailConfirmation.failed" | translate }} }
+                        @default { {{ "mailConfirmation.pending" | translate }} }
+                    }
                 </h5>
                 <div class="text-center mb-4">
                     <img class="login-header-image logo-for-light" src="../../../../../assets/images/logo_light.svg" alt="Apex Performance">

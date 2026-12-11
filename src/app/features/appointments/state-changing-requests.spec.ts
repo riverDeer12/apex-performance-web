@@ -31,7 +31,7 @@ describe("requests that change data", () => {
     ["generate next week", () => TestBed.inject(RecurringAppointmentService).generateNextWeekRecurringAppointments(), "/recurring-appointments/generate-next-week"],
     ["switch a recurring appointment", () => TestBed.inject(RecurringAppointmentService).changeClientRecurringAppointmentActivity("ra1"), "/recurring-appointments/ra1/activity"],
     ["switch a coach's time slot", () => TestBed.inject(TimeSlotService).changeCoachTimeSlotActivity("t1", "c1"), "/time-slots/t1/coach/c1/activity"],
-    ["confirm the email", () => TestBed.inject(AuthenticationService).notifyMailConfirmation(), "/authentication/mail-confirmation"],
+    ["confirm the email", () => TestBed.inject(AuthenticationService).notifyMailConfirmation("link-token"), "/authentication/mail-confirmation"],
   ];
 
   for (const [name, call, path] of cases) {
