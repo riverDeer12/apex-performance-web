@@ -36,7 +36,7 @@ export class AuthenticationService {
     );
 
   notifyMailConfirmation = () =>
-    this.http.get(environment.apiUrl + "/authentication/mail-confirmation");
+    this.http.post(environment.apiUrl + "/authentication/mail-confirmation", {});
 
   changeUsername = (request: DefaultPostRequest) =>
     this.http.post<AuthResponse>(

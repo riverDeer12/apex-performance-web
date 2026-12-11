@@ -44,7 +44,8 @@ export class TimeSlotService {
     );
 
   changeCoachTimeSlotActivity = (timeSlotId: string, coachId: string) =>
-    this.http.get<TimeSlot>(
+    this.http.post<TimeSlot>(
       environment.apiUrl + "/time-slots/" + timeSlotId + "/coach/" + coachId + "/activity",
+      {},
     );
 }

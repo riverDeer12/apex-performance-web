@@ -6,15 +6,15 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** production = test
-- **Zadnje ažurirano:** 2026-12-10
+- **Zadnje ažurirano:** 2026-12-11
 
 ## Zadnje isporučeno
+- 2026-12-11 Radnje koje mijenjaju podatke (odobri, odbij, otkaži, pridruži, raspored, aktivnost) idu POST-om, ne GET-om
 - 2026-12-10 Webshop skladište: broj komada u plaćanju (rezervacija zalihe); otkazivanje poslane narudžbe više ne tvrdi da se komadi vraćaju na zalihu
 - 2026-12-10 Poruke grešaka API-ja na hrvatskom, engleskom, talijanskom i njemačkom; lozinka najmanje 8 znakova
 - 2026-12-10 Naslovna stranica na produkciji: online i private coaching s cijenama, upit na e-mail, česta pitanja, animacije, tamna tema
 - 2026-12-09 Tehnička dokumentacija, korisnički priručnik i unit testovi
 - 2026-12-09 Zaštita ruta po ulogama (iste kao na API-ju): bez pristupa stranica 403; Klijenti u izborniku i za administratore
-- 2026-12-03 Registracija: mail studiju za svaku novu registraciju, poruka klijentu bez trenera na nadzornoj ploči
 
 ## Čeka
 - Prave izjave klijenata za naslovnu (na vlasniku); primjeri se prikazuju samo na testu.

@@ -17,8 +17,9 @@ export class RecurringAppointmentService {
     );
 
   changeClientRecurringAppointmentActivity = (recurringAppointmentId: string) =>
-      this.http.get<RecurringAppointment>(
+      this.http.post<RecurringAppointment>(
           environment.apiUrl + "/recurring-appointments/" + recurringAppointmentId + "/activity",
+          {},
       );
 
   createRecurringAppointment = (request: DefaultPostRequest) =>
@@ -37,7 +38,8 @@ export class RecurringAppointmentService {
     );
 
   generateNextWeekRecurringAppointments = () =>
-      this.http.get<boolean>(
-          environment.apiUrl + "/recurring-appointments/generate-next-week"
+      this.http.post<boolean>(
+          environment.apiUrl + "/recurring-appointments/generate-next-week",
+          {},
       );
 }

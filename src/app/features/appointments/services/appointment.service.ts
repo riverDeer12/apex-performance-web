@@ -25,17 +25,20 @@ export class AppointmentService {
     this.http.post<Appointment>(environment.apiUrl + "/appointments/", request);
 
   approveAppointment = (appointmentId: string) =>
-    this.http.get<Appointment>(
+    this.http.post<Appointment>(
       environment.apiUrl + "/appointments/approve/" + appointmentId,
+      {},
     );
 
   declineAppointment = (appointmentId: string) =>
-    this.http.get<Appointment>(
+    this.http.post<Appointment>(
       environment.apiUrl + "/appointments/decline/" + appointmentId,
+      {},
     );
 
   cancelAppointment = (appointmentId: string) =>
-    this.http.get<Appointment>(
+    this.http.post<Appointment>(
       environment.apiUrl + "/appointments/cancel/" + appointmentId,
+      {},
     );
 }

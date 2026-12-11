@@ -31,21 +31,24 @@ export class AppointmentRequestService {
     );
 
   approveAppointmentRequest = (appointmentRequestId: string) =>
-    this.http.get<AppointmentRequest[]>(
+    this.http.post<AppointmentRequest[]>(
       environment.apiUrl +
         "/appointment-requests/approve/" +
         appointmentRequestId,
+      {},
     );
 
   declineAppointmentRequest = (appointmentRequestId: string) =>
-    this.http.get<AppointmentRequest[]>(
+    this.http.post<AppointmentRequest[]>(
       environment.apiUrl +
         "/appointment-requests/decline/" +
         appointmentRequestId,
+      {},
     );
 
   sendJoinRequest = (appointmentId: string) =>
-    this.http.get<string>(
+    this.http.post<string>(
       environment.apiUrl + "/appointment-requests/join/" + appointmentId,
+      {},
     );
 }
