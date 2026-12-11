@@ -73,7 +73,7 @@ export class AppMenu implements OnInit, OnDestroy {
 
     this.userService.getJobsDashboardToken().subscribe({
       next: (response) => {
-        const url = new URL("/jobs", new URL(environment.apiUrl).origin);
+        const url = new URL("/jobs", new URL(environment.apiUrl, location.origin).origin);
         url.searchParams.set("token", response.token);
 
         if (dashboardWindow) dashboardWindow.location.href = url.toString();

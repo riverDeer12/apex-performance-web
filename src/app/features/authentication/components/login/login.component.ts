@@ -146,7 +146,8 @@ export class LoginComponent implements OnInit {
           detail: this.translationService.t("login.successDetail"),
         });
 
-        localStorage.setItem("token", this.authResponse.token);
+        // The API keeps the login in an HttpOnly cookie, only the claims are saved.
+        this.authenticationService.saveSession(this.authResponse.token);
 
         // loadingData stays true so nothing is submitted
         // again while navigating away from login page.

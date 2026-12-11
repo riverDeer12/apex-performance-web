@@ -22,7 +22,7 @@ describe("LandingComponent", () => {
   const element = () => fixture.nativeElement as HTMLElement;
 
   beforeEach(() => {
-    localStorage.removeItem("token");
+    localStorage.removeItem("session");
     localStorage.setItem("lang", "hr");
 
     TestBed.configureTestingModule({

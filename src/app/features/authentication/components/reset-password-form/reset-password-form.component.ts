@@ -36,6 +36,8 @@ export class ResetPasswordFormComponent {
     @Input() redirectType!: RedirectType;
     @Input() dialogId!: string;
     @Input() returnUrl!: string;
+    // Token from the password link; without it the logged in session is used (profile page).
+    @Input() linkToken?: string;
 
     // Emitted after password is changed, used by profile page.
     @Output() saved = new EventEmitter<void>();
@@ -96,7 +98,7 @@ export class ResetPasswordFormComponent {
     }
 
     private resetPassword() {
-        this.userService.resetPassword(this.form.value).subscribe(
+        this.userService.resetPassword(this.form.value, this.linkToken).subscribe(
             (response: AuthResponse) => {
                 this.authResponse = Object.assign(response as AuthResponse);
                 this.messageService.add({

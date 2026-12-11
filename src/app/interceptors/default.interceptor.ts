@@ -22,20 +22,14 @@ export const DefaultInterceptor: HttpInterceptorFn = (request, next) => {
     const loadingRef = request.context.get(SKIP_LOADER) ? null : loadingService.open();
     const start = performance.now();
 
-    // A request that brings its own token (mail confirmation link) is not
-    // the logged in session: its header is kept and its errors don't end the session.
+    // The login goes in the HttpOnly session cookie, which the browser adds to
+    // requests to the API (same origin) on its own, so no header is added here.
+    // A request that brings its own token (mail confirmation or password link)
+    // is not the logged in session: its errors don't end the session.
     const ownToken = request.headers.has('Authorization');
+    const loggedIn = authService.isUserLogged();
 
-    // Add auth header if logged in
-    const req = !ownToken && authService.isUserLogged()
-        ? request.clone({
-            setHeaders: {
-                Authorization: `Bearer ${localStorage.getItem('token')}`,
-            },
-        })
-        : request;
-
-    return next(req).pipe(
+    return next(request).pipe(
         // Navigate on errors as before
         catchError((error) => {
             if (ownToken) {
@@ -45,13 +39,13 @@ export const DefaultInterceptor: HttpInterceptorFn = (request, next) => {
             if (error.status === 401) {
                 // Session ended on the server (login on another device,
                 // revoked by administrator), login page tells the user why.
-                if (req.headers.has('Authorization') && !req.url.endsWith('/authentication/logout')) {
+                if (loggedIn && !request.url.endsWith('/authentication/logout')) {
                     try {
                         sessionStorage.setItem('sessionEnded', '1');
                     } catch {
                     }
                 }
-                localStorage.removeItem('token');
+                authService.clearSession();
                 router.navigateByUrl('authentication/login');
             } else if (error.status === 403) {
                 router.navigateByUrl('forbidden');

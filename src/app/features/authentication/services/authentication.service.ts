@@ -8,6 +8,11 @@ import { Router } from "@angular/router";
 import { jwtDecode } from "jwt-decode";
 import { Roles } from "../../../constants/roles";
 
+// Claims of the logged in user, see saveSession.
+export const SESSION_KEY = "session";
+// Full login token kept by versions before the session cookie, removed on start.
+const LEGACY_TOKEN_KEY = "token";
+
 @Injectable({
   providedIn: "root",
 })
@@ -15,7 +20,9 @@ export class AuthenticationService {
   constructor(
     private http: HttpClient,
     private router: Router,
-  ) {}
+  ) {
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
+  }
 
   login = (request: DefaultPostRequest) =>
     this.http.post<AuthResponse>(
@@ -94,13 +101,13 @@ export class AuthenticationService {
    * @param redirectUrl preferred redirect url.
    */
   logOut(redirectUrl: string): void {
-    // Ends the session on the server, token is removed right away
-    // since the request already carries it in Authorization header.
+    // Ends the session on the server and removes the session cookie,
+    // the request carries the cookie on its own.
     if (this.isUserLogged()) {
       this.http.post(environment.apiUrl + "/authentication/logout", {}).subscribe({ error: () => {} });
     }
 
-    localStorage.removeItem("token");
+    this.clearSession();
     this.router.navigateByUrl(redirectUrl).then();
   }
 
@@ -124,13 +131,33 @@ export class AuthenticationService {
     return token.name;
   }
 
+  /**
+   * Remembers who logged in. The login token itself is in an HttpOnly cookie
+   * set by the API, out of reach of scripts; only its claims are kept here
+   * (header and payload without the signature), so this can't be used to log in.
+   */
+  saveSession(token: string): void {
+    const [header, payload] = token.split(".");
+    localStorage.setItem(SESSION_KEY, `${header}.${payload}.`);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
+  }
+
+  clearSession(): void {
+    localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
+  }
+
   private getAuthTokenFromLocalStorage(): AuthResponse {
-    const tokenStorageValue = localStorage.getItem("token");
+    const tokenStorageValue = localStorage.getItem(SESSION_KEY);
 
     if (!tokenStorageValue) {
       return new AuthResponse();
-    } else {
+    }
+
+    try {
       return jwtDecode(tokenStorageValue) as AuthResponse;
+    } catch {
+      return new AuthResponse();
     }
   }
 

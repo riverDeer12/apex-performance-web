@@ -6,6 +6,7 @@ import { HubConnection, HubConnectionBuilder, HubConnectionState, LogLevel } fro
 import { environment } from "../../../../environments/environment";
 import { ChatContact, ChatConversation, ChatMessage, MessagesReadEvent } from "../models/chat";
 import { SKIP_LOADER } from "../../../interceptors/default.interceptor";
+import { SESSION_KEY } from "../../authentication/services/authentication.service";
 
 // Chat has its own loading indicators and updates in the background,
 // the full page loading overlay would flash on every incoming message.
@@ -115,9 +116,9 @@ export class ChatService {
         });
     }
 
-    // User id from the "sub" claim of the login token, the hub and messages use it.
+    // User id from the "sub" claim of the login, the hub and messages use it.
     currentUserId(): string {
-        const token = localStorage.getItem("token");
+        const token = localStorage.getItem(SESSION_KEY);
         if (!token) return "";
 
         try {
@@ -128,16 +129,15 @@ export class ChatService {
     }
 
     /**
-     * Connects to the hub once per login, later calls do nothing. The token
-     * goes in the query string since browsers can't set headers on WebSockets.
+     * Connects to the hub once per login, later calls do nothing. The hub is on
+     * the same origin, so the browser sends the session cookie with it.
      */
     start(): void {
         if (this.connection) return;
 
         this.connection = new HubConnectionBuilder()
             .withUrl(environment.apiUrl + "/hubs/chat", {
-                accessTokenFactory: () => localStorage.getItem("token") ?? "",
-                // API allows any origin without cookies, the token is enough.
+                // Same origin only: the API allows other origins without cookies.
                 withCredentials: false,
             })
             .withAutomaticReconnect()

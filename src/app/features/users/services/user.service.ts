@@ -28,9 +28,11 @@ export class UserService {
     this.http.put<User>(environment.apiUrl + "/users/" + userId, request);
   deleteUser = (userId: string) =>
     this.http.delete<User>(environment.apiUrl + "/users/" + userId);
-  resetPassword = (request: DefaultPostRequest) =>
+  // linkToken: token from the password link, sent with this request only.
+  resetPassword = (request: DefaultPostRequest, linkToken?: string) =>
     this.http.post<AuthResponse>(
       environment.apiUrl + "/users/reset-password",
       request,
+      linkToken ? { headers: { Authorization: `Bearer ${linkToken}` } } : {},
     );
 }

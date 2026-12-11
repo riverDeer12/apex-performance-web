@@ -38,9 +38,13 @@ Never push straight to `production` without going through `test` first:
 - The Claude Browser pane can serve a stale cached bundle/HTML for a URL it already visited. Force a
   fresh load by appending a unique `?cb=<random>` query string when navigating after a deploy or rebuild.
 - Local `ng build` configurations: `production` points at the real production API
-  (`https://apex-performance.fit/api`) and `test` points at the test API
-  (`https://test.apex-performance.fit/api`) — use `--configuration test` for local verification builds
-  so you don't exercise the production backend by accident.
+  (`https://apex-performance.fit/api`); `development` (deployed to test) and `test` use the same-origin
+  `/api`, and `ng serve` proxies `/api` to the test API (`proxy.conf.json`) — use `ng serve` or
+  `--configuration test` for local verification so you don't exercise the production backend by accident.
+- The login is an HttpOnly cookie (`__Host-apex_session`) set by the API, not a token in JS: the web only
+  keeps the token's claims without signature in `localStorage['session']` (`AuthenticationService.saveSession`).
+  The API must stay on the same origin as the page. Link tokens (password reset, mail confirmation) are sent
+  as an explicit `Authorization` header on that one request and never saved.
 - Active/inactive semantics differ by model: `Client`/`Coach`/`Administrator`/`User`/`Role` use
   `isDeleted: boolean` (true = inactive); `TimeSlot`/`RecurringAppointment` use `status: boolean`
   (true = active). `GET /api/time-slots/all` (admin-scoped) does not return a `status` field at all,

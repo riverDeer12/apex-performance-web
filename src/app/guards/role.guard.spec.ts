@@ -11,10 +11,10 @@ describe("roleGuard", () => {
     TestBed.configureTestingModule({ providers: [provideRouter([]), provideHttpClient()] });
   });
 
-  afterEach(() => localStorage.removeItem("token"));
+  afterEach(() => localStorage.removeItem("session"));
 
   const logIn = (role: string | string[]) =>
-    localStorage.setItem("token", fakeJwt({ exp: inSeconds(3600), role, permissions: [] }));
+    localStorage.setItem("session", fakeJwt({ exp: inSeconds(3600), role, permissions: [] }));
 
   const check = (roles?: string[]) =>
     TestBed.runInInjectionContext(() =>

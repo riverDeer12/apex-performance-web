@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://test.apex-performance.fit",
+    "secure": true,
+    "changeOrigin": true,
+    "ws": true
+  }
+}

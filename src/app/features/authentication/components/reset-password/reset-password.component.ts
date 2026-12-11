@@ -37,22 +37,28 @@ export class ResetPasswordComponent implements OnInit {
   ) {}
 
   /**
-   * The link token only allows setting the password,
-   * so it is removed and the user logs in with the new one.
+   * Token from the password link. It only allows setting the password, so it is
+   * sent with that request alone and never saved; the user then logs in with the new one.
    */
-  onSaved(): void {
-    localStorage.removeItem("token");
-  }
+  linkToken = "";
 
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       const token = params["token"];
 
-      if (token && this.authenticationService.validateToken(token)) {
-        localStorage.setItem("token", token);
+      if (token && this.isValid(token)) {
+        this.linkToken = token;
       } else {
         this.router.navigateByUrl("/authentication/login").then();
       }
     });
+  }
+
+  private isValid(token: string): boolean {
+    try {
+      return this.authenticationService.validateToken(token);
+    } catch {
+      return false;
+    }
   }
 }

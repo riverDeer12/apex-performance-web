@@ -18,7 +18,7 @@ describe("DefaultInterceptor", () => {
 
   beforeEach(() => {
     logged = true;
-    localStorage.setItem("token", "fake-token");
+    localStorage.setItem("session", "claims");
     sessionStorage.removeItem("sessionEnded");
 
     router = jasmine.createSpyObj<Router>("Router", ["navigateByUrl"]);
@@ -33,7 +33,7 @@ describe("DefaultInterceptor", () => {
         provideHttpClientTesting(),
         { provide: Router, useValue: router },
         { provide: LoaderService, useValue: loader },
-        { provide: AuthenticationService, useValue: { isUserLogged: () => logged } },
+        { provide: AuthenticationService, useValue: { isUserLogged: () => logged, clearSession: () => localStorage.removeItem("session") } },
       ],
     });
 
@@ -43,7 +43,7 @@ describe("DefaultInterceptor", () => {
 
   afterEach(() => {
     backend.verify();
-    localStorage.removeItem("token");
+    localStorage.removeItem("session");
     sessionStorage.removeItem("sessionEnded");
   });
 
@@ -52,10 +52,10 @@ describe("DefaultInterceptor", () => {
     backend.expectOne(requestUrl).flush(null, { status, statusText: "Error" });
   };
 
-  it("adds the saved token when the user is logged in", () => {
+  it("adds no Authorization header when logged in, the browser sends the session cookie", () => {
     http.get(url).subscribe();
     const request = backend.expectOne(url);
-    expect(request.request.headers.get("Authorization")).toBe("Bearer fake-token");
+    expect(request.request.headers.has("Authorization")).toBeFalse();
     request.flush({});
   });
 
@@ -82,10 +82,10 @@ describe("DefaultInterceptor", () => {
     expect(loader.open).not.toHaveBeenCalled();
   }));
 
-  it("on 401 removes the token, remembers the ended session and opens the login page", fakeAsync(() => {
+  it("on 401 removes the session, remembers the ended session and opens the login page", fakeAsync(() => {
     fail(401);
     flush();
-    expect(localStorage.getItem("token")).toBeNull();
+    expect(localStorage.getItem("session")).toBeNull();
     expect(sessionStorage.getItem("sessionEnded")).toBe("1");
     expect(router.navigateByUrl).toHaveBeenCalledWith("authentication/login");
   }));
@@ -104,7 +104,7 @@ describe("DefaultInterceptor", () => {
     fail(500);
     flush();
     expect(router.navigateByUrl.calls.allArgs()).toEqual([["forbidden"], ["error"]]);
-    expect(localStorage.getItem("token")).toBe("fake-token");
+    expect(localStorage.getItem("session")).toBe("claims");
   }));
 
   it("keeps a request's own token and does not end the session on its errors", fakeAsync(() => {
@@ -113,7 +113,7 @@ describe("DefaultInterceptor", () => {
     expect(request.request.headers.get("Authorization")).toBe("Bearer link-token");
     request.flush(null, { status: 401, statusText: "Unauthorized" });
     flush();
-    expect(localStorage.getItem("token")).toBe("fake-token");
+    expect(localStorage.getItem("session")).toBe("claims");
     expect(sessionStorage.getItem("sessionEnded")).toBeNull();
     expect(router.navigateByUrl).not.toHaveBeenCalled();
   }));

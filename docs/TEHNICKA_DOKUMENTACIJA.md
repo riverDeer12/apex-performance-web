@@ -256,9 +256,12 @@ Vidljivost u izborniku (`app.menu.ts`) je zasebna i može biti uža od dopušten
 
 ### 3.3 Uloge i dozvole iz JWT-a (`AuthenticationService`)
 
-`features/authentication/services/authentication.service.ts`. Token se nakon prijave sprema u
-`localStorage['token']` i dekodira se pomoću `jwt-decode` u `AuthResponse`
-(`exp`, `nameid`, `name`, `role`, `permissions`, `nbf`, `iat`).
+`features/authentication/services/authentication.service.ts`. Prijava je u HttpOnly kolačiću
+`__Host-apex_session` koji postavlja API (JavaScript ga ne vidi, preglednik ga sam šalje na `/api`
+jer je API na istom originu). Web nakon prijave sprema samo claimove tokena, bez potpisa
+(`saveSession`, `localStorage['session']` = `header.payload.`), i dekodira ih pomoću `jwt-decode` u
+`AuthResponse` (`exp`, `nameid`, `name`, `role`, `permissions`, `nbf`, `iat`). Time se ne može
+prijaviti. Stari ključ `localStorage['token']` briše se pri pokretanju.
 
 | Metoda | Ponašanje |
 |---|---|
@@ -270,19 +273,21 @@ Vidljivost u izborniku (`app.menu.ts`) je zasebna i može biti uža od dopušten
 | `getUserRole()` | svodi uloge na jednu: `Administrator` ili `SuperAdmin` → `Administrator`; zatim `Client`; zatim `Coach`; zadano `Client` |
 | `getLoggedUserUsername()` | claim `name` |
 | `validateToken(t)` | provjera isteka tokena iz URL-a (reset lozinke, potvrda maila) |
-| `logOut(url)` | `POST /authentication/logout` (ako je prijavljen), briše token, navigira na `url` |
+| `saveSession(t)` / `clearSession()` | sprema claimove tokena bez potpisa / briše ih |
+| `logOut(url)` | `POST /authentication/logout` (ako je prijavljen; API briše kolačić), briše sesiju, navigira na `url` |
 
 HTTP pozivi servisa: `POST /authentication/login`, `POST /users/register`,
-`POST /authentication/forgot-password`, `GET /authentication/mail-confirmation`,
+`POST /authentication/forgot-password`, `POST /authentication/mail-confirmation`,
 `POST /authentication/change-username`, `POST /authentication/logout`.
 
 Tokovi:
 
 - **Login** – ako je korisnik već prijavljen, preusmjerava na `/admin/dashboard`. Nakon uspjeha
-  sprema `token` i ide na `admin/dashboard`. Ako je u `sessionStorage` zapisano `sessionEnded=1`,
+  sprema sesiju (`saveSession`) i ide na `admin/dashboard`. Ako je u `sessionStorage` zapisano `sessionEnded=1`,
   prikazuje poruku da je sesija završila (npr. prijava na drugom uređaju ili opoziv).
-- **Reset lozinke / potvrda maila** – token iz `?token=` se provjeri (`validateToken`) i privremeno
-  spremi u `localStorage['token']`; nevaljan token → `/authentication/login`.
+- **Reset lozinke / potvrda maila** – token iz `?token=` se provjeri (`validateToken`) i šalje se
+  samo uz taj jedan zahtjev kao `Authorization: Bearer` (header ima prednost pred kolačićem); nikad se
+  ne sprema. Nevaljan token → `/authentication/login`. Nakon potvrde maila korisnik se prijavljuje sam.
 
 ### 3.4 Interceptor (`interceptors/default.interceptor.ts`)
 
@@ -291,10 +296,11 @@ Jedan funkcijski interceptor, `DefaultInterceptor`:
 1. **Loader** – za svaki zahtjev otvara overlay (`LoaderService.open()`) i drži ga najmanje
    `MIN_OVERLAY_MS = 500` ms. Zahtjevi u pozadini to preskaču postavljanjem
    `HttpContextToken` `SKIP_LOADER` na `true` (chat, obavijesti).
-2. **Autorizacija** – ako je korisnik prijavljen, dodaje `Authorization: Bearer <localStorage.token>`.
+2. **Autorizacija** – ne dodaje header: preglednik sam šalje kolačić sesije. Zahtjev koji nosi vlastiti
+   `Authorization` (link token) ostaje takav, a njegove greške ne diraju sesiju niti navigiraju.
 3. **Greške**:
-   - `401` – ako je zahtjev nosio `Authorization` i nije `/authentication/logout`, zapisuje
-     `sessionStorage['sessionEnded'] = '1'`; briše token i navigira na `authentication/login`.
+   - `401` – ako je korisnik bio prijavljen i zahtjev nije `/authentication/logout`, zapisuje
+     `sessionStorage['sessionEnded'] = '1'`; briše sesiju (`clearSession`) i navigira na `authentication/login`.
    - `403` – navigira na `forbidden`.
    - `500` – navigira na `error`.
    - Greška se uvijek prosljeđuje dalje (`throwError`) da je komponenta može prikazati
@@ -471,8 +477,8 @@ klijent vidi samo uključene razgovore.
   `POST /chat/conversations/{id}/block`, `POST /chat/conversations/{id}/report`,
   `GET /chat/conversations/{id}/attachments/{attachmentId}`, `POST /chat/conversations/{id}/read`,
   `GET /chat/unread-count`.
-- SignalR: hub `environment.apiUrl + "/hubs/chat"`, token kroz `accessTokenFactory` (query string,
-  jer WebSocket ne može slati headere), `withCredentials: false`, automatski reconnect. Događaji:
+- SignalR: hub `environment.apiUrl + "/hubs/chat"`, prijava kroz kolačić sesije (isti origin, preglednik
+  ga šalje sam), `withCredentials: false`, automatski reconnect. Događaji:
   `MessageReceived`, `MessagesRead`, `ConversationUpdated`; nakon reconnecta osvježava broj
   nepročitanih. Poruke se šalju i učitavaju preko REST-a, hub samo gura događaje.
 - `unreadCount` je signal koji prikazuje izbornik.
@@ -744,11 +750,13 @@ komentarima navode „same keys as English and Croatian".)
 | Datoteka | `production` | `apiUrl` | Koristi ga konfiguracija |
 |---|---|---|---|
 | `environment.ts` | `false` | `https://localhost:7173/api` | osnovna (bez zamjene datoteke) |
-| `environment.development.ts` | `false` | `https://test.apex-performance.fit/api` | `development` |
-| `environment.test.ts` | `false` | `https://test.apex-performance.fit/api` | `test` |
+| `environment.development.ts` | `false` | `/api` (isti origin; deploy na test) | `development` |
+| `environment.test.ts` | `false` | `/api` (isti origin) | `test` |
 | `environment.production.ts` | `true` | `https://apex-performance.fit/api` | `production` |
 
-Zamjena se radi kroz `fileReplacements` u `angular.json`.
+Zamjena se radi kroz `fileReplacements` u `angular.json`. API mora biti na istom originu kao web jer
+je prijava u kolačiću (`SameSite=Strict`, CORS bez credentialsa); zato `ng serve` kroz `proxy.conf.json`
+prosljeđuje `/api` (i WebSocket) na `https://test.apex-performance.fit`.
 
 ### 8.2 Build konfiguracije (`angular.json`)
 
@@ -757,7 +765,7 @@ Zamjena se radi kroz `fileReplacements` u `angular.json`.
 - Zadana build konfiguracija: **`production`** (budgeti: initial 2 MB upozorenje / 5 MB greška,
   stil komponente 4 kB / 10 kB; `outputHashing: all`).
 - `development` i `test`: bez optimizacije, sa source mapama, `outputHashing: all`.
-- `ng serve` zadano koristi `development` (dakle testni API).
+- `ng serve` zadano koristi `development` i proxy na testni API (`proxy.conf.json`).
 
 ### 8.3 Naredbe
 

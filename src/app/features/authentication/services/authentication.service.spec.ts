@@ -13,10 +13,10 @@ describe("AuthenticationService", () => {
   let router: jasmine.SpyObj<Router>;
 
   const logIn = (payload: Record<string, unknown>) =>
-    localStorage.setItem("token", fakeJwt({ exp: inSeconds(3600), name: "ana", permissions: [], ...payload }));
+    localStorage.setItem("session", fakeJwt({ exp: inSeconds(3600), name: "ana", permissions: [], ...payload }));
 
   beforeEach(() => {
-    localStorage.removeItem("token");
+    localStorage.removeItem("session");
     router = jasmine.createSpyObj<Router>("Router", ["navigateByUrl"]);
     router.navigateByUrl.and.resolveTo(true);
 
@@ -30,7 +30,7 @@ describe("AuthenticationService", () => {
 
   afterEach(() => {
     http.verify();
-    localStorage.removeItem("token");
+    localStorage.removeItem("session");
   });
 
   it("is logged out without a token", () => {
@@ -100,13 +100,43 @@ describe("AuthenticationService", () => {
     request.flush({});
   });
 
-  it("logs out on the server, removes the token and leaves", () => {
+  it("keeps only the claims of the login token, never the signed token", () => {
+    const token = fakeJwt({ exp: inSeconds(3600), name: "ana", role: Roles.Coach, permissions: [] });
+
+    service.saveSession(token);
+
+    const saved = localStorage.getItem("session")!;
+    expect(saved).not.toContain("signature");
+    expect(saved).toBe(token.split(".").slice(0, 2).join(".") + ".");
+    expect(service.isUserLogged()).toBeTrue();
+    expect(service.getLoggedUserUsername()).toBe("ana");
+  });
+
+  it("removes the full token saved by older versions", () => {
+    localStorage.setItem("token", "old-login-token");
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: Router, useValue: router }],
+    });
+    http = TestBed.inject(HttpTestingController);
+
+    TestBed.inject(AuthenticationService);
+
+    expect(localStorage.getItem("token")).toBeNull();
+  });
+
+  it("is logged out when the saved session can't be read", () => {
+    localStorage.setItem("session", "not-a-jwt");
+    expect(service.isUserLogged()).toBeFalse();
+  });
+
+  it("logs out on the server, removes the session and leaves", () => {
     logIn({ role: Roles.Client });
 
     service.logOut("/authentication/login");
 
     http.expectOne(`${environment.apiUrl}/authentication/logout`).flush({});
-    expect(localStorage.getItem("token")).toBeNull();
+    expect(localStorage.getItem("session")).toBeNull();
     expect(router.navigateByUrl).toHaveBeenCalledWith("/authentication/login");
   });
 

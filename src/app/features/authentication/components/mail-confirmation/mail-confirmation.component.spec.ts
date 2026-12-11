@@ -24,13 +24,13 @@ describe("MailConfirmationComponent", () => {
   };
 
   beforeEach(() => {
-    localStorage.removeItem("token");
+    localStorage.removeItem("session");
     auth = jasmine.createSpyObj<AuthenticationService>("AuthenticationService", ["validateToken", "notifyMailConfirmation"]);
     router = jasmine.createSpyObj<Router>("Router", ["navigateByUrl"]);
     router.navigateByUrl.and.resolveTo(true);
   });
 
-  afterEach(() => localStorage.removeItem("token"));
+  afterEach(() => localStorage.removeItem("session"));
 
   it("confirms the email with the link token without signing the visitor in", () => {
     auth.validateToken.and.returnValue(true);
@@ -39,18 +39,18 @@ describe("MailConfirmationComponent", () => {
     const component = create("link-token");
 
     expect(auth.notifyMailConfirmation).toHaveBeenCalledWith("link-token");
-    expect(localStorage.getItem("token")).toBeNull();
+    expect(localStorage.getItem("session")).toBeNull();
     expect(component.state()).toBe("confirmed");
   });
 
   it("keeps the visitor's own login", () => {
-    localStorage.setItem("token", "own-token");
+    localStorage.setItem("session", "own-token");
     auth.validateToken.and.returnValue(true);
     auth.notifyMailConfirmation.and.returnValue(of({}));
 
     create("link-token");
 
-    expect(localStorage.getItem("token")).toBe("own-token");
+    expect(localStorage.getItem("session")).toBe("own-token");
   });
 
   it("says so when the confirmation fails", () => {
