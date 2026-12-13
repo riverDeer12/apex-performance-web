@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-13
 
 ## Zadnje isporučeno
+- 2026-12-13 Radni tijek: prije svakog rada uvijek se povlači zadnji `production`
 - 2026-12-13 Korisnički priručnik: poglavlja o predračunima (5.16) i Membership proizvodima (6.13)
 - 2026-12-11 Predračuni za Private i Online coaching (PDF, ručno slanje klijentu e-mailom, plaćeno/storno) i Membership proizvodi (gotovi planovi treninga i prehrane) kao priprema za online prodaju
 - 2026-12-11 Prijava u HttpOnly kolačiću umjesto tokena u localStorageu (zaštita od krađe tokena kroz XSS); svi se jednom moraju ponovno prijaviti
 - 2026-12-11 Potvrda maila više ne prijavljuje posjetitelja tokenom iz poveznice (zaštita od login CSRF-a); nakon potvrde ide se na prijavu
 - 2026-12-11 Radnje koje mijenjaju podatke (odobri, odbij, otkaži, pridruži, raspored, aktivnost) idu POST-om, ne GET-om
-- 2026-12-10 Webshop skladište: broj komada u plaćanju (rezervacija zalihe); otkazivanje poslane narudžbe više ne tvrdi da se komadi vraćaju na zalihu
 
 ## Čeka
 - IBAN za predračune treba upisati u postavke API-ja (Invoices:Iban) na serveru (na vlasniku); bez njega predračun nema IBAN.
