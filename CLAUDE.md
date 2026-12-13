@@ -7,8 +7,8 @@ Production: https://apex-performance.fit — Test: https://test.apex-performance
 
 - `production` — the working branch. Make changes here.
 - `test` — deploys to test.apex-performance.fit via the "Deploy to Test" GitHub Action, no approval needed.
-- Pushing to `production` triggers "Deploy to Production", which requires a manual approval on the
-  `production` GitHub Environment before it runs (the repo owner approves it in GitHub's UI).
+- Pushing to `production` triggers "Deploy to Production". The `production` GitHub Environment only
+  limits which branch may deploy; it has no required reviewer, so the deploy starts right after the push.
 
 ## Required workflow for any change
 
@@ -23,13 +23,15 @@ Never push straight to `production` without going through `test` first:
 7. Verify the change on https://test.apex-performance.fit before going further — actually load the page and
    check the change is real (logged-in views need a real login; do not fabricate verification).
 8. `git checkout production && git pull origin production --ff-only && git merge test --no-edit`
-9. `git push origin production`. If this is blocked by a permission prompt, stop and ask the user how
-   they'd like to proceed rather than retrying it yourself.
-10. Tell the user the deploy is waiting on their manual approval of the GitHub Environment gate.
-11. Wait for the user to say they approved it, then re-verify with `gh run view <id> --json status,conclusion`
-    — do not assume the approval took effect just because the user said so; if the run is still `waiting`,
-    say so and wait for them to actually approve it in GitHub.
-12. Once the run is `completed`/`success`, verify the live change on https://apex-performance.fit.
+9. `git push origin production`. The repo owner has given standing permission to push to `production`
+   without asking first, once steps 1–7 are done (the change went through `test`, deployed and was
+   verified there). If the push is still denied by a permission check, say so and stop; don't work
+   around it.
+10. Wait for the "Deploy to Production" GitHub Action (`gh run list --branch production`, then
+    `gh run view <id> --json status,conclusion`). If the run is `waiting`, a required reviewer has been
+    added to the `production` Environment since: tell the user it waits for their approval in GitHub,
+    and don't take their word that they approved it; check the run's status again.
+11. Once the run is `completed`/`success`, verify the live change on https://apex-performance.fit.
 
 ## Known gotchas
 
