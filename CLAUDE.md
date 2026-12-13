@@ -62,3 +62,13 @@ Never push straight to `production` without going through `test` first:
 - **Status** je jedno od: Aktivan, Čeka, Miruje, Gotov.
 - **Klijent** mijenjaj samo kad znaš da se promijenio dogovor ili komunikacija. Ne izmišljaj; ako nešto ne znaš, ostavi kako je.
 - Piši kratko i na hrvatskom, jedna stavka u jednom retku. Bez tajni, ključeva, lozinki i osobnih podataka (osim imena kontakt osobe).
+
+## Dokumentacija
+
+Dokumentaciju drži u koraku s kodom: ažuriraj je u istom commitu kao i promjenu, ne naknadno.
+
+- `docs/KORISNICKI_PRIRUCNIK.md` za sve što korisnik vidi ili radi: nove ili promijenjene stranice, gumbe, tokove
+  i prava uloga. Prati postojeću strukturu (poglavlje po ulozi), nazive gumba i polja uzmi iz hrvatskih prijevoda,
+  a ono što još ne radi opiši kao „još nije dostupno“.
+- `docs/TEHNICKA_DOKUMENTACIJA.md` za rute, servise, pozive API-ja, konfiguraciju i sve što treba developeru.
+- Ako promjena ne traži izmjenu dokumentacije, reci to kad je prijavljuješ, umjesto da to prešutiš.
