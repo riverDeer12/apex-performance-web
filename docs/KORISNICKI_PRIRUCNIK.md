@@ -342,7 +342,7 @@ Napomene:
 
 ## 5. Za trenere
 
-Trener u izborniku vidi: **Početna**, **Chat**, **Termini** (Povijest termina, Ponavljajući termini – prema dozvolama), **Zahtjevi**, **Treninzi** (Treninzi, Napredak, Predlošci treninga, Osobni rekordi), **Tjelesna mjerenja**, **Klijenti** (Klijenti, FMS), **Vremenski termini**, **Korisnici → Sesije** i **Vježbe** (Vježbe, Vrste vježbi).
+Trener u izborniku vidi: **Početna**, **Chat**, **Termini** (Povijest termina, Ponavljajući termini – prema dozvolama), **Zahtjevi**, **Treninzi** (Treninzi, Napredak, Predlošci treninga, Osobni rekordi), **Tjelesna mjerenja**, **Klijenti** (Klijenti, FMS), **Vremenski termini**, **Korisnici → Sesije**, **Vježbe** (Vježbe, Vrste vježbi) i **Računi** (Predračuni).
 
 ### 5.1 Nadzorna ploča – Pregled dana
 
@@ -572,11 +572,45 @@ Rad je isti kao kod klijenta (vidi 4.10), uz razlike:
 
 Trener vidi prijave svojih klijenata: **Zadnja prijava**, **Uređaj** (web ili mobilna aplikacija), **Broj prijava**. Klik otvara **Povijest prijava** (vrijeme, IP adresa, „Zapamti me“, status). Gumb **Ukini sesiju** odjavljuje uređaj korisnika pri sljedećem zahtjevu – korisno npr. kod izgubljenog mobitela.
 
+### 5.16 Predračuni
+
+**Gdje:** **Računi → Predračuni**.
+
+Predračun je ponuda za plaćanje Private ili Online coachinga koju klijentu šaljete kao PDF. **Predračun nije fiskalizirani račun** – to piše i na vrhu stranice („Predračuni nisu fiskalizirani: fiskalizirani račun izdaje se nakon uplate.“). Nakon uplate fiskalizirani račun izdajete izvan aplikacije; izdavanje fiskaliziranih računa u aplikaciji **još nije dostupno**.
+
+Trener vidi i izrađuje predračune **samo za svoje klijente**.
+
+> Slika: popis predračuna s gumbom Novi predračun i filterima.
+
+**Popis predračuna** – tablica prikazuje **Broj**, **Klijent** (s e-mailom), **Plan**, **Izdan** (s rokom plaćanja), **Ukupno** i status: **Nije poslan**, **Poslan** (uz datum i vrijeme slanja), **Plaćen** ili **Storniran**. Popis sužavate filterima **Svi planovi** i **Svi klijenti**.
+
+Broj predračuna ima oblik *redni broj/poslovni prostor/naplatni uređaj* (npr. 12/1/1). Redni broj kreće od 1 svake godine, a dodjeljuje se tek pri spremanju. Broj storniranog predračuna ne koristi se ponovno.
+
+**Novi predračun:**
+
+1. Kliknite **Novi predračun**.
+2. Odaberite klijenta (**Odaberi klijenta**). **Plan** se postavlja prema planu klijenta; po potrebi ga promijenite (**Private coaching** ili **Online coaching**). Za **Membership plan** stavke se biraju iz gotovih proizvoda (vidi 6.13, „Membership predračun“).
+3. Po želji upišite **Adresa klijenta (neobavezno)** i promijenite **Rok plaćanja (dana)** (zadano 8).
+4. Pod **Stavke** upišite opis (npr. „Online coaching, siječanj“), **Kol.** i **Cijena**. **Dodaj stavku** dodaje novi red, a kanta (**Ukloni stavku**) ga briše. Iznos svake stavke i **Ukupno** računaju se sami.
+5. Po želji upišite **Napomena (neobavezno)** – ispisuje se na PDF-u.
+6. Kliknite **Izradi**. Pojavljuje se poruka „Predračun … je izrađen.“
+
+Izrađeni predračun klijent još nije dobio – PDF dobiva tek kad ga pošaljete.
+
+**Radnje na predračunu** (gumbi u zadnjem stupcu):
+
+- **Preuzmi PDF** – preuzima predračun kao PDF (s podacima obrta, stavkama, rokom i podacima za plaćanje).
+- **Pošalji klijentu** – aplikacija pita „Poslati predračun … kao PDF na *e-mail klijenta*?“. Provjerite adresu i potvrdite; klijent dobiva e-mail s PDF-om u privitku, a status postaje **Poslan**. Ako je predračun već poslan, aplikacija pita želite li ga poslati ponovno. Ako slanje ne uspije, status se ne mijenja – pokušajte ponovno kasnije.
+- **Označi plaćenim** – kad klijent uplati. Nakon toga izdajte fiskalizirani račun (izvan aplikacije).
+- **Storniraj** – poništava predračun (npr. pogrešan iznos); njegov broj se više ne koristi. Umjesto njega izradite novi predračun.
+
+Plaćeni predračun više se ne može stornirati ni ponovno označiti plaćenim, a stornirani se ne može poslati ni označiti plaćenim. PDF se može preuzeti uvijek; stornirani PDF ima oznaku **STORNIRANO**.
+
 ---
 
 ## 6. Za administratore
 
-Administrator studija (super administrator) vidi sve stavke izbornika, uključujući **Administratori**, **Treneri**, **Termini → Vrste termina / Lokacije termina**, **Korisnici** i **Webshop**. Na **Nadzornoj ploči** također vidi **Pregled dana** (vidi 5.1). Neke stavke ovise o dozvolama uloge (vidi 6.5).
+Administrator studija (super administrator) vidi sve stavke izbornika, uključujući **Administratori**, **Treneri**, **Termini → Vrste termina / Lokacije termina**, **Korisnici**, **Računi → Membership proizvodi** i **Webshop**. Na **Nadzornoj ploči** također vidi **Pregled dana** (vidi 5.1). Neke stavke ovise o dozvolama uloge (vidi 6.5).
 
 ### 6.1 Administratori
 
@@ -759,6 +793,39 @@ Za odabrano razdoblje: **Pregledi stranica**, **Pregledi proizvoda**, **Pregledi
 
 Prazna polja koriste zadanu vrijednost prikazanu sivo. Kliknite **Spremi**.
 
+### 6.13 Predračuni i Membership proizvodi
+
+#### Predračuni (administrator)
+
+**Gdje:** **Računi → Predračuni**.
+
+Administrator radi s predračunima kao trener (vidi 5.16), ali vidi i izrađuje predračune **za sve klijente**. Samo administrator uređuje Membership proizvode (vidi dolje); predračun za **Membership plan** iz njih može izraditi i trener za svoje klijente.
+
+#### Membership proizvodi
+
+**Gdje:** **Računi → Membership proizvodi** (vidljivo samo administratorima).
+
+Membership proizvodi su gotovi planovi treninga i/ili prehrane koje će Membership klijenti kupovati kao online proizvod. Za sada ih administrator samo priprema i naplaćuje predračunom; **online kupnja (plaćanje karticom) još nije dostupna**.
+
+Tablica prikazuje **Ime**, **Sadržaj** (**Plan treninga**, **Plan prehrane**), **Trajanje**, **Cijena** i status **U prodaji** ili **Nije u prodaji**.
+
+**Novi proizvod:**
+
+1. Kliknite **Novi proizvod**.
+2. Upišite **Ime**, po želji **Opis**, te **Cijena**.
+3. Po želji upišite **Trajanje u tjednima** (prazno = **Neograničeno**).
+4. Označite kućicu **Plan treninga**, **Plan prehrane** ili obje – proizvod mora imati barem jedno. Kliknite na samu kućicu (klik na tekst pored nje je ne označava).
+5. Ostavite označeno **U prodaji** i kliknite **Spremi**.
+
+**Uređivanje** – olovka (**Uredi proizvod**) otvara isti obrazac. Proizvod koji više ne prodajete ne brišete, nego mu isključite **U prodaji**; tada ga više nema u izboru za nove predračune, a postojeći predračuni ostaju nepromijenjeni. Promjena cijene vrijedi samo za nove predračune.
+
+**Membership predračun:**
+
+1. U **Računi → Predračuni** kliknite **Novi predračun** i odaberite klijenta.
+2. Pod **Plan** odaberite **Membership plan**.
+3. U svakoj stavci odaberite proizvod (**Odaberi Membership proizvod**) i po potrebi **Kol.**. Naziv i cijena stavke preuzimaju se iz proizvoda i ne mogu se mijenjati („Membership se naplaćuje kao gotov proizvod, s njegovim nazivom i cijenom.“). U izboru su samo proizvodi koji su **U prodaji**.
+4. Kliknite **Izradi**. Dalje se predračun šalje, označava plaćenim i stornira kao i ostali (vidi 5.16).
+
 ---
 
 ## 7. Česta pitanja i rješavanje problema
@@ -795,6 +862,9 @@ Provjerite ima li klijent kredita i je li njegov ponavljajući termin aktivan.
 
 **Stranica izgleda staro nakon nadogradnje.**
 Osvježite stranicu (Ctrl+F5 / Cmd+Shift+R) ili očistite predmemoriju preglednika.
+
+**Kako klijentu izdati fiskalizirani račun?**
+Aplikacija za sada izdaje samo **predračune** (poglavlje 5.16), koji nisu fiskalizirani. Nakon uplate označite predračun plaćenim i fiskalizirani račun izdajte u programu za fiskalizaciju koji studio koristi. Fiskalizacija u aplikaciji još nije dostupna.
 
 **Kome se obratiti?**
 Klijenti se obraćaju svom treneru (chat) ili studiju; treneri i administratori tehničke greške prijavljuju uz opis koraka i, po mogućnosti, detalje iz **Korisnici → Zapisnici** (gumb **Kopiraj**).
