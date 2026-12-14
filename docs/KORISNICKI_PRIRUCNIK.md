@@ -616,7 +616,7 @@ Trener vidi i izrađuje predračune **samo za svoje klijente**.
 
 **Popis predračuna** – tablica prikazuje **Broj**, **Klijent** (s e-mailom), **Plan**, **Izdan** (s rokom plaćanja), **Ukupno** i status: **Nije poslan**, **Poslan** (uz datum i vrijeme slanja), **Plaćen** ili **Storniran**. Popis sužavate filterima **Svi planovi** i **Svi klijenti**.
 
-Broj predračuna ima oblik *redni broj/poslovni prostor/naplatni uređaj* (npr. 12/1/1). Redni broj kreće od 1 svake godine, a dodjeljuje se tek pri spremanju. Broj storniranog predračuna ne koristi se ponovno.
+Broj predračuna ima oblik *redni broj/poslovni prostor/naplatni uređaj* (npr. 12/PP1/1). Oznaka PP1 razlikuje predračune od fiskaliziranih računa, koji se izdaju u programu za fiskalizaciju s oznakama 1/1. Redni broj kreće od 1 svake godine, a dodjeljuje se tek pri spremanju. Broj storniranog predračuna ne koristi se ponovno.
 
 **Novi predračun:**
 
@@ -856,7 +856,7 @@ Tablica prikazuje **Ime**, **Sadržaj** (**Plan treninga**, **Plan prehrane**), 
 1. Kliknite **Novi proizvod**.
 2. Upišite **Ime**, po želji **Opis**, te **Cijena**.
 3. Po želji upišite **Trajanje u tjednima** (prazno = **Neograničeno**).
-4. Označite kućicu **Plan treninga**, **Plan prehrane** ili obje – proizvod mora imati barem jedno. Kliknite na samu kućicu (klik na tekst pored nje je ne označava).
+4. Označite kućicu **Plan treninga**, **Plan prehrane** ili obje – proizvod mora imati barem jedno.
 5. Ostavite označeno **U prodaji** i kliknite **Spremi**.
 
 ![Prozor Novi proizvod s poljima Ime, Opis, Cijena i Trajanje u tjednima te kućicama Plan treninga, Plan prehrane i U prodaji](images/admin-novi-membership-proizvod.webp)
