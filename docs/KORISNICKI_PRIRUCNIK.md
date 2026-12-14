@@ -35,7 +35,7 @@ Apex Performance je aplikacija fitness studija za online i private coaching. Na 
 
 > Napomena: na testnoj adresi slobodno isprobavajte nove mogućnosti. Sve što se tamo upiše ne utječe na prave klijente ni termine.
 
-> Slike zaslona u ovom priručniku snimljene su na testnoj verziji (svijetla tema, hrvatski jezik). Imena, e-mailovi, telefoni i profilne slike na njima namjerno su zamagljeni. Ondje gdje slika još nema stoji opis „Slika: …“.
+> Slike zaslona u ovom priručniku snimljene su na testnoj verziji (svijetla tema, hrvatski jezik). Imena, e-mailovi, telefoni i profilne slike na njima namjerno su zamagljeni. Slike chata, otkazivanja termina, kartice „čeka dodjelu trenera“ i prozora Pravila suradnje prikazuju izmišljene primjere (Ana Horvat, Marko Kovač).
 
 ### Mobilne aplikacije
 
@@ -133,7 +133,7 @@ Novi klijent može sam otvoriti račun na webu.
 - Samostalno registrirani klijent **još nema trenera**. Dok mu studio ne dodijeli trenera, na **Nadzornoj ploči** vidi karticu **Tvoj račun čeka dodjelu trenera** s porukom da će mu se studio uskoro javiti. Do tada treninzi, termini i poruke nisu dostupni.
 - Trenera dodjeljuje administrator (vidi [6.3 Treneri](#63-treneri) i [5.2 Klijenti](#52-klijenti)).
 
-> Slika: kartica „Tvoj račun čeka dodjelu trenera“ na nadzornoj ploči klijenta.
+![Nadzorna ploča klijenta s karticom „Tvoj račun čeka dodjelu trenera“ i porukom da treninzi, termini i poruke još nisu dostupni](images/klijent-ceka-trenera.webp)
 
 ### 2.5 Profil
 
@@ -233,7 +233,7 @@ Klijenti **private coachinga** pri prvoj prijavi (i kad studio objavi novu verzi
 
 Bez prihvaćanja nije moguće nastaviti rad u aplikaciji (možete se samo odjaviti gumbom **Odjava**). Prihvaćena pravila kasnije su vidljiva na **Profilu**.
 
-> Slika: prozor „Pravila suradnje“ s potvrdnim okvirima.
+![Prozor Pravila suradnje s poveznicom na PDF verzije 1.2, potvrdnim okvirima za prihvaćanje i za roditelja ili skrbnika te gumbima Odjava i Prihvaćam](images/pravila-suradnje.webp)
 
 ### 4.2 Nadzorna ploča
 
@@ -279,6 +279,10 @@ Klijent ne otkazuje termin izravno, nego šalje **zahtjev za otkazivanje** trene
 2. Kliknite **Otkaži** na tom terminu.
 3. U prozoru napišite objašnjenje („Molimo napišite svoje objašnjenje ovdje...“) – polje je obavezno.
 4. Kliknite **Spremi**.
+
+![Tjedni raspored termina s odobrenim terminom u srijedu i gumbom Otkaži (izmišljeni primjer)](images/klijent-otkazi-termin.webp)
+
+![Prozor Kreiraj zahtjev za otkazivanje s upisanim objašnjenjem i gumbom Spremi](images/klijent-zahtjev-otkazivanje.webp)
 
 Kad trener odobri otkazivanje, termin dobiva status **Otkazan** i kredit vam se vraća. Status pratite pod **Zahtjevi → Zahtjevi za otkazivanje**.
 
@@ -356,7 +360,7 @@ Napomene:
 - Ako trener isključi chat, vidjet ćete „Trener je isključio ovaj chat, nove poruke se ne mogu slati.“
 - Trener vam u chatu može poslati vježbu s videom – kliknite **Pogledaj video**.
 
-> Slika: chat s popisom razgovora lijevo i porukama desno.
+![Stranica Poruke: lijevo popis razgovora s gumbom Novi razgovor, desno poruke s trenerom grupirane po danu i polje Napiši poruku (izmišljeni primjer)](images/chat.webp)
 
 ---
 
