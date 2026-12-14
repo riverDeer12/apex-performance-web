@@ -850,7 +850,7 @@ Tablica prikazuje **Ime**, **Sadržaj** (**Plan treninga**, **Plan prehrane**), 
 1. Kliknite **Novi proizvod**.
 2. Upišite **Ime**, po želji **Opis**, te **Cijena**.
 3. Po želji upišite **Trajanje u tjednima** (prazno = **Neograničeno**).
-4. Označite kućicu **Plan treninga**, **Plan prehrane** ili obje – proizvod mora imati barem jedno. Kliknite na samu kućicu (klik na tekst pored nje je ne označava).
+4. Označite kućicu **Plan treninga**, **Plan prehrane** ili obje – proizvod mora imati barem jedno.
 5. Ostavite označeno **U prodaji** i kliknite **Spremi**.
 
 ![Prozor Novi proizvod s poljima Ime, Opis, Cijena i Trajanje u tjednima te kućicama Plan treninga, Plan prehrane i U prodaji](images/admin-novi-membership-proizvod.webp)
