@@ -15,7 +15,6 @@
 - 2026-12-13 Radni tijek: prije svakog rada uvijek se povlači zadnji `production`
 - 2026-12-13 Korisnički priručnik: poglavlja o predračunima (5.16) i Membership proizvodima (6.13)
 - 2026-12-11 Predračuni za Private i Online coaching (PDF, ručno slanje klijentu e-mailom, plaćeno/storno) i Membership proizvodi (gotovi planovi treninga i prehrane) kao priprema za online prodaju
-- 2026-12-11 Prijava u HttpOnly kolačiću umjesto tokena u localStorageu (zaštita od krađe tokena kroz XSS); svi se jednom moraju ponovno prijaviti
 
 ## Čeka
 - Izbor profila pri prijavi trenera: objaviti zajedno s API-jem (prijava s `profile`), na vlasniku.
