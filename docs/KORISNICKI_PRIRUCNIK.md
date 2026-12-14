@@ -608,7 +608,7 @@ Trener vidi prijave svojih klijenata: **Zadnja prijava**, **Uređaj** (web ili m
 
 **Gdje:** **Računi → Predračuni**.
 
-Predračun je ponuda za plaćanje Private ili Online coachinga koju klijentu šaljete kao PDF. **Predračun nije fiskalizirani račun** – to piše i na vrhu stranice („Predračuni nisu fiskalizirani: fiskalizirani račun izdaje se nakon uplate.“). Nakon uplate fiskalizirani račun izdajete izvan aplikacije; izdavanje fiskaliziranih računa u aplikaciji **još nije dostupno**.
+Predračun je ponuda za plaćanje Private ili Online coachinga koju klijentu šaljete kao PDF. **Predračun nije fiskalizirani račun** – to piše i na vrhu stranice („Predračuni nisu fiskalizirani: fiskalizirani račun izdaje se nakon uplate.“). Nakon uplate fiskalizirani račun izdajete izvan aplikacije, u programu e-računi (vidi 6.14); izdavanje fiskaliziranih računa u aplikaciji **još nije dostupno**.
 
 Trener vidi i izrađuje predračune **samo za svoje klijente**.
 
@@ -616,7 +616,7 @@ Trener vidi i izrađuje predračune **samo za svoje klijente**.
 
 **Popis predračuna** – tablica prikazuje **Broj**, **Klijent** (s e-mailom), **Plan**, **Izdan** (s rokom plaćanja), **Ukupno** i status: **Nije poslan**, **Poslan** (uz datum i vrijeme slanja), **Plaćen** ili **Storniran**. Popis sužavate filterima **Svi planovi** i **Svi klijenti**.
 
-Broj predračuna ima oblik *redni broj/poslovni prostor/naplatni uređaj* (npr. 12/PP1/1). Oznaka PP1 razlikuje predračune od fiskaliziranih računa, koji se izdaju u programu za fiskalizaciju s oznakama 1/1. Redni broj kreće od 1 svake godine, a dodjeljuje se tek pri spremanju. Broj storniranog predračuna ne koristi se ponovno.
+Broj predračuna ima oblik *redni broj/poslovni prostor/naplatni uređaj* (npr. 12/PP1/1). Oznaka PP1 razlikuje predračune od fiskaliziranih računa, koji se izdaju u programu e-računi s oznakama 1/1 (vidi 6.14). Redni broj kreće od 1 svake godine, a dodjeljuje se tek pri spremanju. Broj storniranog predračuna ne koristi se ponovno.
 
 **Novi predračun:**
 
@@ -635,7 +635,7 @@ Izrađeni predračun klijent još nije dobio – PDF dobiva tek kad ga pošaljet
 
 - **Preuzmi PDF** – preuzima predračun kao PDF (s podacima obrta, stavkama, rokom i podacima za plaćanje).
 - **Pošalji klijentu** – aplikacija pita „Poslati predračun … kao PDF na *e-mail klijenta*?“. Provjerite adresu i potvrdite; klijent dobiva e-mail s PDF-om u privitku, a status postaje **Poslan**. Ako je predračun već poslan, aplikacija pita želite li ga poslati ponovno. Ako slanje ne uspije, status se ne mijenja – pokušajte ponovno kasnije.
-- **Označi plaćenim** – kad klijent uplati. Nakon toga izdajte fiskalizirani račun (izvan aplikacije).
+- **Označi plaćenim** – kad klijent uplati. Nakon toga izdajte fiskalizirani račun u e-računima (vidi 6.14).
 - **Storniraj** – poništava predračun (npr. pogrešan iznos); njegov broj se više ne koristi. Umjesto njega izradite novi predračun.
 
 Plaćeni predračun više se ne može stornirati ni ponovno označiti plaćenim, a stornirani se ne može poslati ni označiti plaćenim. PDF se može preuzeti uvijek; stornirani PDF ima oznaku **STORNIRANO**.
@@ -870,6 +870,39 @@ Tablica prikazuje **Ime**, **Sadržaj** (**Plan treninga**, **Plan prehrane**), 
 3. U svakoj stavci odaberite proizvod (**Odaberi Membership proizvod**) i po potrebi **Kol.**. Naziv i cijena stavke preuzimaju se iz proizvoda i ne mogu se mijenjati („Membership se naplaćuje kao gotov proizvod, s njegovim nazivom i cijenom.“). U izboru su samo proizvodi koji su **U prodaji**.
 4. Kliknite **Izradi**. Dalje se predračun šalje, označava plaćenim i stornira kao i ostali (vidi 5.16).
 
+### 6.14 Fiskalizirani račun u e-računima
+
+Aplikacija Apex ne fiskalizira račune. Nakon uplate fiskalizirani račun izdaje se u programu **e-računi** (e-racuni.hr), u web pregledniku. U njemu se vodi i brojač fiskaliziranih računa. Ovo poglavlje opisuje osnovni postupak; nazivi izbornika i gumba navedeni su prema uputama e-računa i mogu se razlikovati ako e-računi promijene sučelje. Detaljne upute su u pomoći programa (help.e-racuni.com).
+
+Fiskalizirani računi imaju oznake **poslovni prostor 1, naplatni uređaj 1** (npr. 5/1/1), a predračuni u Apexu oznaku **PP1** (npr. 12/PP1/1, vidi 5.16). Dva niza brojeva su odvojena i ne miješaju se.
+
+#### Jednokratno postavljanje
+
+Prije prvog fiskaliziranog računa u e-računima jednom postavite:
+
+1. **Certifikat za fiskalizaciju** (FINA ili Certilia): **Postavke | Postavke tvrtke | Procesi i integracija | Certifikati za fiskalizaciju** → **Dodaj novi dig. cerfitikat**, odaberite datoteku certifikata i kliknite **Prenesi datoteku**. Certifikat mora imati status **aktivan**.
+2. **Poslovni prostor**: **Postavke | Postavke tvrtke | Šifrarnici tvrtke | Poslovne jedinice** → **Dodaj novu poslovnu jedinicu**. **Oznaka poslovnog prostora** mora biti ista kao u internom aktu i u ePorezni, dakle **1**. Upišite adresu i radno vrijeme, postavite **Status PJ** na **fiskalno registrirana (verificirana)** i kliknite **U redu**.
+3. **Brojač računa i naplatni uređaj**: **Postavke | Postavke tvrtke | Opće postavke | Postavke brojača** → **Novi brojač**. Za **Vrsta dokumenta** odaberite račun, za **Poslovna jedinica** poslovni prostor 1, a u **Formula za ispis broja** formulu s naplatnim uređajem **1** (broj se tada ispisuje kao *redni broj/1/1*). Spremite s **U redu**.
+4. **Način plaćanja**: u **Postavke | Postavke tvrtke | Načini plaćanja** uključite **transakcijski račun**. Od 1. 1. 2026. fiskaliziraju se i računi koje klijent plaća uplatom na račun.
+5. **Napomena o PDV-u**: obrt koji nije u sustavu PDV-a mora na računu imati napomenu da PDV nije obračunat (prema čl. 90. Zakona o PDV-u). Unesite je u **Postavke | Postavke tvrtke | Završni tekstovi za dokumente** → **Novi završni tekst** i označite **je preuzeti tekst**, da se sama dodaje na svaki račun. Točan tekst napomene provjerite s knjigovođom.
+
+#### Izdavanje računa nakon uplate
+
+1. U Apexu provjerite da je klijent platio i predračun označite plaćenim (**Označi plaćenim**, vidi 5.16).
+2. U e-računima otvorite **Prodaja | Računi** i kliknite **Novi račun**.
+3. Odaberite kupca u polju **kliknite ovdje za brzi izbor kupca**. Novog klijenta dodajte s **Novi unos** → **Krajnji potrošač** (ime, prezime i adresa iz predračuna).
+4. Kliknite **Izmijeni** i u zaglavlju provjerite **Mjesto** i **Datum računa**, a za **Način plaćanja** odaberite **transakcijski račun**. U tekst na dnu dokumenta (**Upišite tekst, koji će se ispisati na dnu dokumenta**) po želji upišite broj plaćenog predračuna, npr. „Plaćeno po predračunu 12/PP1/1“.
+5. Kliknite **Dodaj stavku** i prepišite stavke iz predračuna: opis (npr. „Online coaching, siječanj“), **Količina** i **Cijena**. Potvrdite s **U redu**. Ukupni iznos mora biti jednak iznosu predračuna.
+6. Kliknite **Spremi**.
+7. Kliknite **Izdaj račun**. Program tada fiskalizira račun: dobiva **JIR** i **ZKI**, koji se zajedno s QR kodom sami ispisuju na računu. Bez JIR-a račun nije fiskaliziran.
+8. Izdani račun pošaljite klijentu e-poštom izravno iz e-računa ili ga preuzmite kao PDF i pošaljite sami.
+
+Isti račun ne izdajte dvaput: predračun je jedan, a fiskalizirani račun izdaje se jednom, nakon uplate.
+
+#### Pogreška na izdanom računu
+
+Izdani fiskalizirani račun ne smije se brisati ni mijenjati. Pogreška se ispravlja novim dokumentom koji poništava izvorni račun (storno ili knjižno odobrenje: **Izdane OK odobrenja-pregled i pretraživanje** → **Nova OK odobrenja**), a zatim se po potrebi izdaje novi, ispravan račun. Kod prvog ispravka postupak provjerite u pomoći e-računa ili s knjigovođom.
+
 ---
 
 ## 7. Česta pitanja i rješavanje problema
@@ -908,7 +941,7 @@ Provjerite ima li klijent kredita i je li njegov ponavljajući termin aktivan.
 Osvježite stranicu (Ctrl+F5 / Cmd+Shift+R) ili očistite predmemoriju preglednika.
 
 **Kako klijentu izdati fiskalizirani račun?**
-Aplikacija za sada izdaje samo **predračune** (poglavlje 5.16), koji nisu fiskalizirani. Nakon uplate označite predračun plaćenim i fiskalizirani račun izdajte u programu za fiskalizaciju koji studio koristi. Fiskalizacija u aplikaciji još nije dostupna.
+Aplikacija za sada izdaje samo **predračune** (poglavlje 5.16), koji nisu fiskalizirani. Nakon uplate označite predračun plaćenim i fiskalizirani račun izdajte u programu e-računi (poglavlje 6.14). Fiskalizacija u aplikaciji još nije dostupna.
 
 **Kome se obratiti?**
 Klijenti se obraćaju svom treneru (chat) ili studiju; treneri i administratori tehničke greške prijavljuju uz opis koraka i, po mogućnosti, detalje iz **Korisnici → Zapisnici** (gumb **Kopiraj**).
