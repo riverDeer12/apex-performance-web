@@ -143,9 +143,7 @@ export class TimeSlotsComponent implements OnInit {
   }
 
   private loadAdminTimeSlots() {
-    // Note: GET /time-slots/all does not return a `status` field (unlike the
-    // coach-scoped endpoint below), so active/inactive filtering can't be
-    // applied here without a backend change.
+    // GET /time-slots/all: status is true while at least one coach offers the slot.
     this.timeSlotService.getAllTimeSlots().subscribe((response: TimeSlot[]) => {
       this.timeSlots = response.map((x: TimeSlot) =>
         Object.assign(new TimeSlot(), x),

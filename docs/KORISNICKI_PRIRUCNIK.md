@@ -715,6 +715,8 @@ U tablici su poveznice **Otvori u Google Mapsu** i **Navigacija**.
 
 Administrator na stranicama **Ponavljajući termini** i **Vremenski termini** radi isto što i trener (5.6 i 5.7), ali u obrascu dodatno bira trenera (**Trener** / **Treneri**). U kalendaru ponavljajućih termina prikazuje se i ime trenera.
 
+U popisu **Vremenski termini** administrator vidi sve termine studija. Status **Aktivno** znači da termin nudi barem jedan trener, a **Neaktivno** da ga nijedan trener ne nudi. Aktivnost uključuje i isključuje svaki trener za sebe, pa administrator u tom popisu nema gumb s ikonom oka.
+
 ### 6.8 Sesije i tokeni uređaja
 
 - **Korisnici → Sesije** – prijave svih korisnika (kao u 5.15), s mogućnošću **Ukini sesiju**.
