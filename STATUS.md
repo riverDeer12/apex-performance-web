@@ -6,17 +6,18 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** production = test
-- **Zadnje ažurirano:** 2026-12-13
+- **Zadnje ažurirano:** 2026-12-14
 
 ## Zadnje isporučeno
+- 2026-12-14 Korisnički priručnik: 28 snimki zaslona s testa za glavne tokove klijenta, trenera i administratora (osobni podaci zamagljeni)
 - 2026-12-13 Radni tijek: prije svakog rada uvijek se povlači zadnji `production`
 - 2026-12-13 Korisnički priručnik: poglavlja o predračunima (5.16) i Membership proizvodima (6.13)
 - 2026-12-11 Predračuni za Private i Online coaching (PDF, ručno slanje klijentu e-mailom, plaćeno/storno) i Membership proizvodi (gotovi planovi treninga i prehrane) kao priprema za online prodaju
 - 2026-12-11 Prijava u HttpOnly kolačiću umjesto tokena u localStorageu (zaštita od krađe tokena kroz XSS); svi se jednom moraju ponovno prijaviti
 - 2026-12-11 Potvrda maila više ne prijavljuje posjetitelja tokenom iz poveznice (zaštita od login CSRF-a); nakon potvrde ide se na prijavu
-- 2026-12-11 Radnje koje mijenjaju podatke (odobri, odbij, otkaži, pridruži, raspored, aktivnost) idu POST-om, ne GET-om
 
 ## Čeka
+- Priručniku fale slike: kartica „čeka dodjelu trenera“, prozor Pravila suradnje, chat i dijalog otkazivanja (treba testni klijent s takvim stanjem; chat se ne snima zbog privatnosti).
 - IBAN za predračune treba upisati u postavke API-ja (Invoices:Iban) na serveru (na vlasniku); bez njega predračun nema IBAN.
 - Fiskalizacija (CIS) i online kupnja Membership proizvoda (Stripe) još nisu napravljene; predračun nije fiskalizirani račun.
 - Prave izjave klijenata za naslovnu (na vlasniku); primjeri se prikazuju samo na testu.

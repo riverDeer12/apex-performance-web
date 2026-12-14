@@ -35,6 +35,8 @@ Apex Performance je aplikacija fitness studija za online i private coaching. Na 
 
 > Napomena: na testnoj adresi slobodno isprobavajte nove mogućnosti. Sve što se tamo upiše ne utječe na prave klijente ni termine.
 
+> Slike zaslona u ovom priručniku snimljene su na testnoj verziji (svijetla tema, hrvatski jezik). Imena, e-mailovi, telefoni i profilne slike na njima namjerno su zamagljeni. Ondje gdje slika još nema stoji opis „Slika: …“.
+
 ### Mobilne aplikacije
 
 Apex aplikacija postoji i za mobitele:
@@ -52,7 +54,7 @@ Nakon prijave ekran ima tri dijela:
 - **Lijevi izbornik** – stavke ovise o vašoj ulozi (klijent, trener, administrator). Na mobitelu i manjim ekranima izbornik se otvara ikonom s tri crtice (☰).
 - **Glavni dio** – sadržaj odabrane stranice.
 
-> Slika: gornja traka i lijevi izbornik nakon prijave, s označenim dijelovima.
+![Izgled aplikacije nakon prijave: gornja traka s jezikom, temom, zvonom, profilom i Odjavom, lijevi izbornik administratora i glavni dio s tablicom Korisničke uloge](images/admin-korisnicke-uloge.webp)
 
 Većina popisa u aplikaciji su tablice s ovim zajedničkim mogućnostima:
 
@@ -79,7 +81,7 @@ Napomene:
 - Korisničko ime je u pravilu vaša e-mail adresa (tako je postavljeno pri otvaranju računa). Možete ga kasnije promijeniti na profilu.
 - Ako se pojavi poruka **Sesija je završena** („Prijavljeni ste na drugom uređaju ili je vaša sesija ukinuta“), prijavite se ponovno. To se događa kad se prijavite na drugom uređaju ili kad administrator/trener ukine vašu sesiju.
 
-> Slika: stranica za prijavu s poljima Korisničko ime i Lozinka.
+![Stranica za prijavu s poljima Korisničko ime i Lozinka, kućicom Zapamti me, poveznicom Zaboravljena lozinka? te gumbima Prijava i Registracija](images/prijava.webp)
 
 ### 2.2 Prvo postavljanje lozinke
 
@@ -101,6 +103,8 @@ Ako poveznica istekne, upotrijebite **Zaboravljena lozinka?** (sljedeći odjelja
 5. Upišite **Nova lozinka** i **Potvrdi lozinku**, zatim **Resetiraj lozinku**.
 6. Prijavite se novom lozinkom.
 
+![Prozor „Molimo unesite svoj email u polje ispod:“ s poljem za e-mail i gumbom Pošalji](images/zaboravljena-lozinka.webp)
+
 > Napomena: iz sigurnosnih razloga aplikacija ne otkriva postoji li račun s upisanim e-mailom. Ako e-mail ne stigne, provjerite mapu neželjene pošte i jeste li upisali isti e-mail koji je naveden na računu.
 
 ### 2.4 Registracija novog klijenta („Kreiraj račun“)
@@ -112,6 +116,8 @@ Novi klijent može sam otvoriti račun na webu.
 3. Kliknite **Registriraj se**.
 4. Prikazat će se poruka „Vaše korisničko ime je …“ i uputa da na e-mailu potražite poveznicu za postavljanje lozinke.
 5. Postavite lozinku preko poveznice iz e-maila (kao u 2.2) i prijavite se.
+
+![Obrazac za registraciju s poljima Ime, Prezime, Email i Telefon te gumbom Registriraj se](images/registracija.webp)
 
 Što se događa nakon registracije:
 
@@ -133,7 +139,7 @@ Na stranici **Profil** možete:
 - **Promijeniti lozinku** – u kartici **Promijeni lozinku** upišite novu lozinku dvaput i potvrdite.
 - **Pogledati Pravila suradnje** – klijenti private coachinga ovdje vide poveznicu na PDF **Pravila suradnje za individualne treninge** i datum kad su ih prihvatili (vidi [4.1](#41-pravila-suradnje)).
 
-> Slika: stranica Profil s profilnom slikom, osobnim podacima i karticama za promjenu korisničkog imena i lozinke.
+![Stranica Profil s profilnom slikom, karticom Osobni podaci te karticama Promijeni korisničko ime i Promijeni lozinku (osobni podaci su zamagljeni)](images/profil.webp)
 
 ### 2.6 Jezik
 
@@ -166,7 +172,7 @@ Kliknite **Odjava** u gornjoj traci (na mobitelu je u izborniku iza ikone s tri 
 
 Javna stranica na adresi https://apex-performance.fit (bez prijave) predstavlja programe studija. Prijavljeni korisnici do nje dolaze i preko izbornika **Početna → Naslovna stranica**.
 
-> Slika: vrh naslovne stranice s naslovom „Trening po mjeri vašeg cilja“ i gumbima Online coaching / Private coaching.
+![Vrh naslovne stranice s naslovom „Trening po mjeri vašeg cilja“, gumbima Online coaching i Private coaching te gumbom Prijava u zaglavlju](images/naslovna.webp)
 
 ### 3.1 Dijelovi stranice
 
@@ -200,7 +206,7 @@ Napomene:
 - Upit stiže **e-mailom u studio**; studio odgovara na e-mail koji je posjetitelj upisao.
 - Ako se pojavi „Poslano je previše upita…“, pokušajte ponovno za sat vremena (zaštita od zloupotrebe).
 
-> Slika: obrazac „Pošaljite upit“ s odabranim programom.
+![Obrazac „Pošaljite upit“ s odabranim programom Private coaching, poljima za ime, e-mail, telefon i poruku te kućicom privole](images/naslovna-upit.webp)
 
 ---
 
@@ -236,7 +242,7 @@ Na ploči klijent vidi:
 
 Ako vam još nije dodijeljen trener, umjesto kredita vidite karticu **Tvoj račun čeka dodjelu trenera**.
 
-> Slika: nadzorna ploča klijenta s karticom kredita, ciljem i planom te tjednim kalendarom.
+![Nadzorna ploča klijenta: zelena kartica Status kredita, Moj cilj i plan, gumb Novi termin, Tjedni raspored termina, Zahtjevi na čekanju i Mjesečni review](images/klijent-nadzorna-ploca.webp)
 
 ### 4.3 Rezervacija termina
 
@@ -248,6 +254,8 @@ Ako vam još nije dodijeljen trener, umjesto kredita vidite karticu **Tvoj raču
 4. Pod **Vremenski termin** odaberite jedan od slobodnih termina trenera za taj dan.
 5. Pod **Vrsta** odaberite vrstu termina.
 6. Kliknite **Spremi**.
+
+![Prozor Dodaj novi termin s poljima Treneri, Dan, Vremenski termin i Vrsta te gumbom Spremi](images/klijent-novi-termin.webp)
 
 Što se događa dalje:
 
@@ -278,6 +286,8 @@ Kad trener odobri otkazivanje, termin dobiva status **Otkazan** i kredit vam se 
 
 U tablicama vidite **Status zahtjeva** (**Na čekanju**, **U obradi**, **Odobren**, **Odbijen**, **Otkazan**), vrijeme slanja, komentar i povezani termin. Gumb **Termin** prikazuje detalje termina, a gumb **Zahtjev** detalje zahtjeva.
 
+![Klijentova tablica Zahtjevi za otkazivanje sa statusom, vremenom slanja, komentarom te gumbima Termin i Zahtjev (komentari su zamagljeni)](images/klijent-zahtjevi-otkazivanje.webp)
+
 ### 4.6 Treninzi
 
 **Gdje:** **Treninzi → Treninzi**.
@@ -286,6 +296,8 @@ Ovdje su vaši **odrađeni** treninzi koje je trener upisao (planirani treninzi 
 
 - Klik na ikonu detalja otvara trening: vježbe, serije (ponavljanja, težina, trajanje ili udaljenost), superserije i drop setove, napomenu trenera, **Vrijeme treninga** i **Puls** (najniži / prosjek / najviši).
 - Puls se šalje iz mobilne aplikacije (Apple Health ili Health Connect) nakon treninga. Ako ga nema, stoji „Još nije poslan…“.
+
+![Klijentov popis treninga sa stupcima Datum, Naziv, Vježbe i Puls te ikonom za detalje](images/klijent-treninzi.webp)
 
 ### 4.7 Napredak
 
@@ -302,7 +314,7 @@ Grafovi vašeg napretka za odabrano razdoblje (**4 tjedna**, **3 mjeseca**, **6 
 
 Ako u razdoblju nema odrađenih treninga, stoji „U ovom razdoblju nema odrađenih treninga.“; za graf su potrebna barem dva podatka.
 
-> Slika: stranica Napredak s grafom napretka snage i izborom razdoblja.
+![Stranica Napredak s izborom razdoblja (4 tjedna, 3 mjeseca, 6 mjeseci, 1 godina) i grafovima Napredak snage, Najveća težina, Treninga tjedno i Raspodjela po mišićnim skupinama (snimljeno u prikazu trenera; klijent vidi iste grafove bez izbora klijenta)](images/napredak.webp)
 
 ### 4.8 Tjelesna mjerenja
 
@@ -363,7 +375,7 @@ Ispod pregleda su:
 - **Tjedni raspored termina** – kalendar tjedna s vašim terminima (vrijeme, vrsta, klijenti). Na budućem odobrenom terminu gumb **Otkaži** otkazuje termin odmah (klijentima se vraća kredit).
 - **Zahtjevi na čekanju** – tablica s gumbima **Odobri** i **Odbij**.
 
-> Slika: Pregled dana s pločicama i karticama današnjih termina, kredita i mjesečnih pregleda.
+![Nadzorna ploča trenera: Pregled dana s pločicama, kartice Današnji termini, Zahtjevi na čekanju, Krediti pri kraju, Neaktivni klijenti i Mjesečni pregledi te Tjedni raspored termina (imena klijenata su zamagljena)](images/trener-nadzorna-ploca.webp)
 
 ### 5.2 Klijenti
 
@@ -390,7 +402,7 @@ Klijent dobiva e-mail s poveznicom za postavljanje lozinke (vrijedi 72 sata); ko
 - **olovka** – uređivanje podataka,
 - **kanta** – deaktivacija klijenta (uz potvrdu). Deaktivirani klijent se više ne može koristiti aplikacijom.
 
-> Slika: tablica klijenata s gumbima radnji i oznakom Pravila.
+![Tablica Klijenti s gumbom Novi klijent, filtrom planova, stupcima Ime, Plan s oznakom „Pravila nisu prihvaćena“, Krediti i Status te gumbima radnji (imena su zamagljena)](images/trener-klijenti.webp)
 
 ### 5.3 Cilj i plan te mjesečni review
 
@@ -422,6 +434,8 @@ Trener piše review na kraju svakog mjeseca; napredak pisanja pratite na **Pregl
 
 Termin koji kreira trener odmah je **odobren**, a svakom klijentu skida se jedan kredit. Klijent bez kredita ne može se dodati. Ako u tom vremenskom terminu već postoji termin, novi klijenti se dodaju u postojeći (bez dvostrukog naplaćivanja).
 
+![Povijest termina s gumbom Novi termin i stupcima Vrijeme početka, Vrijeme završetka, Klijenti, Vrsta i Status (imena su zamagljena)](images/trener-povijest-termina.webp)
+
 ### 5.5 Zahtjevi klijenata
 
 **Gdje:** izbornik **Zahtjevi**.
@@ -432,7 +446,7 @@ Termin koji kreira trener odmah je **odobren**, a svakom klijentu skida se jedan
 
 Gumbi **Termin** i **Zahtjev** otvaraju detalje, a stupac **Komentar** prikazuje objašnjenje klijenta. Klijenti o odluci dobivaju obavijest/e-mail.
 
-> Slika: tablica Zahtjeva za otkazivanje s gumbima Odobri i Odbij.
+![Tablica Zahtjevi za otkazivanje sa statusima Odobren i Odbijen te gumbima Termin i Zahtjev; gumbi Odobri i Odbij prikazuju se samo kod zahtjeva na čekanju (pošiljatelji i komentari su zamagljeni)](images/trener-zahtjevi-otkazivanje.webp)
 
 ### 5.6 Vremenski termini
 
@@ -447,6 +461,8 @@ Vremenski termini su vaši stalni „prozori“ u tjednu (npr. utorak 17:00–18
 3. Kliknite **Spremi**.
 
 **Aktivnost:** ikonom **oka** u retku termin uključujete ili isključujete (**Aktivno** / **Neaktivno**), uz potvrdu. Neaktivni termini se ne nude pri rezervaciji. Termine ne brišete, nego ih deaktivirate.
+
+![Popis vremenskih termina s gumbom Novi vremenski termin i stupcima vrijeme, Dan i Status](images/trener-vremenski-termini.webp)
 
 ### 5.7 Ponavljajući termini i tjedni raspored
 
@@ -472,7 +488,7 @@ Uređivanje: klik na termin u kalendaru ili olovka u tablici. Gumb za aktivnost 
 
 > Napomena: raspored se ne generira sam – kliknite gumb jednom tjedno. Prije toga provjerite kredite klijenata (pločica **Krediti pri kraju**), jer klijent bez kredita ne može dobiti termin.
 
-> Slika: ponavljajući termini u prikazu Kalendar.
+![Ponavljajući termini u prikazu Kalendar: stupci od ponedjeljka do nedjelje s fiksnim terminima, gumb Novi ponavljajući termin i prekidač Kalendar / Tablica (imena su zamagljena)](images/trener-ponavljajuci-termini.webp)
 
 ### 5.8 Treninzi
 
@@ -498,7 +514,9 @@ Tablica treninga s **Datum**, **Klijent**, **Naziv**, **Vježbe**, **Puls** i **
 
 **Ostale radnje u retku:** prekidač **Odrađen** (klijent vidi trening tek kad je odrađen), detalji, uređivanje, **Kopiraj trening** (novi trening s istim vježbama), **Spremi kao predložak** i brisanje.
 
-> Slika: obrazac novog treninga s vježbama, serijama i superserijom.
+![Trenerov popis treninga s gumbom Novi trening, filtrom, stupcima Datum, Klijent, Naziv, Vježbe, Puls i Odrađen te gumbima radnji (klijenti i datumi su zamagljeni)](images/trener-treninzi.webp)
+
+![Prozor Dodaj novi trening s izborom predloška, klijenta, datuma i naziva te jednom vježbom sa serijom, gumbima Dodaj superseriju, Drop set, Dodaj seriju i Dodaj vježbu](images/trener-novi-trening.webp)
 
 ### 5.9 Predlošci treninga
 
@@ -529,6 +547,8 @@ Predloške može uređivati i brisati njihov autor (stupac **Autor**).
 3. Po želji **Pošalji obavijest klijentu**, zatim **Spremi**.
 
 Mjerenja možete pregledati, urediti i deaktivirati; graf **Napredak u težini** prikazuje se iznad tablice.
+
+![Tjelesna mjerenja: graf Napredak u težini sa zadnjom težinom, promjenom i brojem mjerenja te tablica mjerenja po klijentima (imena su zamagljena)](images/tjelesna-mjerenja.webp)
 
 ### 5.12 FMS (funkcionalni pokretni pregled)
 
@@ -580,7 +600,7 @@ Predračun je ponuda za plaćanje Private ili Online coachinga koju klijentu ša
 
 Trener vidi i izrađuje predračune **samo za svoje klijente**.
 
-> Slika: popis predračuna s gumbom Novi predračun i filterima.
+![Popis predračuna s gumbom Novi predračun, filterima Svi planovi i Svi klijenti te predračunima sa statusom Storniran i Plaćen (klijenti su zamagljeni)](images/trener-predracuni.webp)
 
 **Popis predračuna** – tablica prikazuje **Broj**, **Klijent** (s e-mailom), **Plan**, **Izdan** (s rokom plaćanja), **Ukupno** i status: **Nije poslan**, **Poslan** (uz datum i vrijeme slanja), **Plaćen** ili **Storniran**. Popis sužavate filterima **Svi planovi** i **Svi klijenti**.
 
@@ -594,6 +614,8 @@ Broj predračuna ima oblik *redni broj/poslovni prostor/naplatni uređaj* (npr. 
 4. Pod **Stavke** upišite opis (npr. „Online coaching, siječanj“), **Kol.** i **Cijena**. **Dodaj stavku** dodaje novi red, a kanta (**Ukloni stavku**) ga briše. Iznos svake stavke i **Ukupno** računaju se sami.
 5. Po želji upišite **Napomena (neobavezno)** – ispisuje se na PDF-u.
 6. Kliknite **Izradi**. Pojavljuje se poruka „Predračun … je izrađen.“
+
+![Prozor Novi predračun s izborom klijenta i plana, adresom, rokom plaćanja, stavkama, napomenom i gumbom Izradi](images/trener-novi-predracun.webp)
 
 Izrađeni predračun klijent još nije dobio – PDF dobiva tek kad ga pošaljete.
 
@@ -640,6 +662,8 @@ Administrator upravlja klijentima kao trener (vidi 5.2), a pri dodavanju i uređ
 3. Kliknite **Spremi**.
 
 Trener dobiva e-mail s poveznicom za postavljanje lozinke (72 sata). Uređivanjem trenera mijenjate i popis njegovih klijenata. Kantom trenera deaktivirate.
+
+![Tablica Treneri s gumbom Novi trener i stupcima Ime, Kreirano, Zadnje promjene i Status (ime je zamagljeno)](images/admin-treneri.webp)
 
 ### 6.4 Korisnici
 
@@ -715,7 +739,7 @@ Tehnički zapisi rada poslužitelja, namijenjeni rješavanju grešaka. Odaberite
 
 Webshop (shop.apex-performance.fit) vodi se iz izbornika **Webshop**, vidljivog samo administratorima.
 
-> Slika: popis proizvoda u webshopu s gumbom Novi proizvod.
+![Popis proizvoda u webshopu s gumbom Novi proizvod, tražilicom te stupcima Ime, Kategorija, Cijena, Zaliha i U shopu](images/admin-webshop-proizvodi.webp)
 
 #### Proizvodi
 
@@ -793,6 +817,8 @@ Za odabrano razdoblje: **Pregledi stranica**, **Pregledi proizvoda**, **Pregledi
 
 Prazna polja koriste zadanu vrijednost prikazanu sivo. Kliknite **Spremi**.
 
+![Postavke shopa s poljima Dostava BoxNow, Besplatna dostava od, Popust za klijente i E-mail za narudžbe te gumbom Spremi](images/admin-postavke-shopa.webp)
+
 ### 6.13 Predračuni i Membership proizvodi
 
 #### Predračuni (administrator)
@@ -809,6 +835,8 @@ Membership proizvodi su gotovi planovi treninga i/ili prehrane koje će Membersh
 
 Tablica prikazuje **Ime**, **Sadržaj** (**Plan treninga**, **Plan prehrane**), **Trajanje**, **Cijena** i status **U prodaji** ili **Nije u prodaji**.
 
+![Popis Membership proizvoda s gumbom Novi proizvod i testnim proizvodom „TEST 8-tjedni plan“ sa statusom U prodaji](images/admin-membership-proizvodi.webp)
+
 **Novi proizvod:**
 
 1. Kliknite **Novi proizvod**.
@@ -816,6 +844,8 @@ Tablica prikazuje **Ime**, **Sadržaj** (**Plan treninga**, **Plan prehrane**), 
 3. Po želji upišite **Trajanje u tjednima** (prazno = **Neograničeno**).
 4. Označite kućicu **Plan treninga**, **Plan prehrane** ili obje – proizvod mora imati barem jedno. Kliknite na samu kućicu (klik na tekst pored nje je ne označava).
 5. Ostavite označeno **U prodaji** i kliknite **Spremi**.
+
+![Prozor Novi proizvod s poljima Ime, Opis, Cijena i Trajanje u tjednima te kućicama Plan treninga, Plan prehrane i U prodaji](images/admin-novi-membership-proizvod.webp)
 
 **Uređivanje** – olovka (**Uredi proizvod**) otvara isti obrazac. Proizvod koji više ne prodajete ne brišete, nego mu isključite **U prodaji**; tada ga više nema u izboru za nove predračune, a postojeći predračuni ostaju nepromijenjeni. Promjena cijene vrijedi samo za nove predračune.
 
