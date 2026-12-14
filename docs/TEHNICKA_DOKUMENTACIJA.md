@@ -746,6 +746,17 @@ i `translations.de.ts`. Fallback na engleski sprječava prikaz sirovog ključa, 
 na engleskom za hr/it/de korisnike. (`CLAUDE.md` spominje `en` i `hr`; datoteke `it` i `de` u
 komentarima navode „same keys as English and Croatian".)
 
+### 7.5 Statusi i dani iz podataka
+
+Vrijednosti koje dolaze kao engleski nazivi prevode se u predlošku, ne u modelu:
+
+- aktivno/neaktivno (`isDeleted` kod `Client`, `Coach`, `Administrator`, `User`, `Role`):
+  `(x.isDeleted ? 'common.inactive' : 'common.active') | translate`. Getter `status` na modelima
+  i dalje vraća `Active`/`Inactive` i koristi se samo za sortiranje stupca.
+- status termina (`appointment.status.name`, npr. `Approved`): `('businessStatuses.' + name) | translate`.
+- dan u tjednu (`TimeSlot.dayName`, `Appointment.getWeekDay()`, enum `DayOfWeek`):
+  `('calendar.' + dan.toLowerCase()) | translate`.
+
 ---
 
 ## 8. Okruženja i build

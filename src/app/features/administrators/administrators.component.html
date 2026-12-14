@@ -67,7 +67,7 @@
                 {{ administrator.updatedAt | date : 'dd.MM.yyyy. HH:mm:ss' }}
             </td>
             <td>
-                {{ administrator.status }}
+                {{ (administrator.isDeleted ? 'common.inactive' : 'common.active') | translate }}
             </td>
             <td class="flex">
                 <p-button (click)="openInfoDialog(administrator)" class="mr-2" icon="pi pi-info-circle" severity="secondary"
