@@ -285,6 +285,11 @@ Tokovi:
 - **Login** – ako je korisnik već prijavljen, preusmjerava na `/admin/dashboard`. Nakon uspjeha
   sprema sesiju (`saveSession`) i ide na `admin/dashboard`. Ako je u `sessionStorage` zapisano `sessionEnded=1`,
   prikazuje poruku da je sesija završila (npr. prijava na drugom uređaju ili opoziv).
+  Ako odgovor ima `profiles` s više od jednog profila (trener: `["Coach","Client"]`), umjesto preusmjeravanja
+  prikazuje izbor profila (`profileChoice`). „Kao trener” (isti profil kao `profile` iz odgovora) završava prijavu
+  prvim odgovorom; „Kao klijent” ponavlja `POST /authentication/login` s `profile: "Client"` (API tada vraća token
+  samo s ulogom `Client`, nova sesija zamjenjuje prvu). „Natrag” odjavljuje prvu sesiju (`logOut`) i vraća obrazac.
+  Prijevodi: `login.chooseProfile`, `login.profileCoach`, `login.profileClient`, `login.chooseProfileBack`.
 - **Reset lozinke / potvrda maila** – token iz `?token=` se provjeri (`validateToken`) i šalje se
   samo uz taj jedan zahtjev kao `Authorization: Bearer` (header ima prednost pred kolačićem); nikad se
   ne sprema. Nevaljan token → `/authentication/login`. Nakon potvrde maila korisnik se prijavljuje sam.

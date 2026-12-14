@@ -153,6 +153,10 @@ export const it: Record<string, string> = {
     "login.forgotDialogHeader": "Inserisci la tua email nel campo qui sotto:",
     "login.sessionEndedSummary": "Sessione terminata",
     "login.sessionEndedDetail": "Hai effettuato l'accesso su un altro dispositivo oppure la tua sessione è stata terminata. Accedi di nuovo.",
+    "login.chooseProfile": "Come vuoi accedere?",
+    "login.profileCoach": "Come allenatore",
+    "login.profileClient": "Come cliente (i miei allenamenti)",
+    "login.chooseProfileBack": "Indietro",
 
     "registration.firstName": "Nome",
     "registration.lastName": "Cognome",

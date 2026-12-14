@@ -47,6 +47,10 @@ export class LoginComponent implements OnInit {
 
   authResponse!: AuthResponse;
 
+  // Profiles a coach chooses from after the password was accepted ("Coach", "Client");
+  // empty while the form is shown and for users who have no choice.
+  profileChoice: string[] = [];
+
   constructor(
     public layoutService: LayoutService,
     public validationService: ValidationService,
@@ -136,22 +140,22 @@ export class LoginComponent implements OnInit {
     });
   }
 
-  private login() {
-    this.authenticationService.login(this.form.value).subscribe(
+  private login(profile?: string) {
+    const request = profile ? { ...this.form.value, profile } : this.form.value;
+
+    this.authenticationService.login(request).subscribe(
       (response: AuthResponse) => {
         this.authResponse = Object.assign(response as AuthResponse);
-        this.messageService.add({
-          severity: "success",
-          summary: this.translationService.t("common.success"),
-          detail: this.translationService.t("login.successDetail"),
-        });
 
-        // The API keeps the login in an HttpOnly cookie, only the claims are saved.
-        this.authenticationService.saveSession(this.authResponse.token);
+        // A coach chooses whether to log in as a coach or as a client. The first login
+        // is already the coach; choosing the client logs in again with that profile.
+        if (!profile && (this.authResponse.profiles?.length ?? 0) > 1) {
+          this.profileChoice = this.authResponse.profiles!;
+          this.loadingData = false;
+          return;
+        }
 
-        // loadingData stays true so nothing is submitted
-        // again while navigating away from login page.
-        this.router.navigateByUrl("admin/dashboard").then();
+        this.completeLogin();
       },
       (error) => {
         this.messageService.add({
@@ -162,5 +166,41 @@ export class LoginComponent implements OnInit {
         this.loadingData = false;
       },
     );
+  }
+
+  chooseProfile(profile: string): void {
+    if (this.loadingData) return;
+
+    this.loadingData = true;
+
+    if (profile === this.authResponse.profile) {
+      this.completeLogin();
+      return;
+    }
+
+    this.login(profile);
+  }
+
+  cancelProfileChoice(): void {
+    // The coach login from the first step is ended, nothing stays logged in.
+    this.authenticationService.saveSession(this.authResponse.token);
+    this.authenticationService.logOut("/authentication/login");
+    this.profileChoice = [];
+    this.form.patchValue({ password: "" });
+  }
+
+  private completeLogin(): void {
+    this.messageService.add({
+      severity: "success",
+      summary: this.translationService.t("common.success"),
+      detail: this.translationService.t("login.successDetail"),
+    });
+
+    // The API keeps the login in an HttpOnly cookie, only the claims are saved.
+    this.authenticationService.saveSession(this.authResponse.token);
+
+    // loadingData stays true so nothing is submitted
+    // again while navigating away from login page.
+    this.router.navigateByUrl("admin/dashboard").then();
   }
 }

@@ -153,6 +153,10 @@ export const de: Record<string, string> = {
     "login.forgotDialogHeader": "Bitte gib deine E-Mail in das Feld unten ein:",
     "login.sessionEndedSummary": "Sitzung beendet",
     "login.sessionEndedDetail": "Du hast dich auf einem anderen Gerät angemeldet oder deine Sitzung wurde beendet. Bitte melde dich erneut an.",
+    "login.chooseProfile": "Wie möchtest du dich anmelden?",
+    "login.profileCoach": "Als Trainer",
+    "login.profileClient": "Als Kunde (meine Trainings)",
+    "login.chooseProfileBack": "Zurück",
 
     "registration.firstName": "Vorname",
     "registration.lastName": "Nachname",

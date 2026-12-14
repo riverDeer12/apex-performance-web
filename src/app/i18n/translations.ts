@@ -159,6 +159,10 @@ export const translations: Record<Language, Record<string, string>> = {
     "login.forgotDialogHeader": "Please, enter your email in field below:",
     "login.sessionEndedSummary": "Session ended",
     "login.sessionEndedDetail": "You were logged in on another device or your session was ended. Please log in again.",
+    "login.chooseProfile": "How do you want to sign in?",
+    "login.profileCoach": "As a coach",
+    "login.profileClient": "As a client (my trainings)",
+    "login.chooseProfileBack": "Back",
 
     "registration.firstName": "First Name",
     "registration.lastName": "Last Name",
@@ -1344,6 +1348,10 @@ export const translations: Record<Language, Record<string, string>> = {
     "login.forgotDialogHeader": "Molimo unesite svoj email u polje ispod:",
     "login.sessionEndedSummary": "Sesija je završena",
     "login.sessionEndedDetail": "Prijavljeni ste na drugom uređaju ili je vaša sesija ukinuta. Prijavite se ponovno.",
+    "login.chooseProfile": "Kako se želite prijaviti?",
+    "login.profileCoach": "Kao trener",
+    "login.profileClient": "Kao klijent (moji treninzi)",
+    "login.chooseProfileBack": "Natrag",
 
     "registration.firstName": "Ime",
     "registration.lastName": "Prezime",

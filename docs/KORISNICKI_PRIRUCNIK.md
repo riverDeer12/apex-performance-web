@@ -76,6 +76,14 @@ Većina popisa u aplikaciji su tablice s ovim zajedničkim mogućnostima:
 
 Nakon uspješne prijave otvara se **Nadzorna ploča**.
 
+**Treneri: prijava kao trener ili kao klijent.** Nakon klika na **Prijava** trener dobiva pitanje **Kako se želite prijaviti?**:
+
+- **Kao trener** – uobičajeni rad s klijentima, terminima i treninzima.
+- **Kao klijent (moji treninzi)** – trener vidi aplikaciju kao klijent: svoje treninge, napredak i treninge s drugih uređaja. Pri prvoj takvoj prijavi automatski mu se otvara vlastiti klijentski profil na istom računu. Taj profil vide samo on i administratori.
+- **Natrag** vraća na obrazac za prijavu.
+
+U profilu trenera vlastiti klijentski profil nalazi se među njegovim klijentima, pa sebi planira i završava treninge kao svakom klijentu. Klijenti nemaju ovaj izbor i odmah su prijavljeni kao klijenti. U mobilnim aplikacijama izbor još nije dostupan.
+
 Napomene:
 
 - Korisničko ime je u pravilu vaša e-mail adresa (tako je postavljeno pri otvaranju računa). Možete ga kasnije promijeniti na profilu.

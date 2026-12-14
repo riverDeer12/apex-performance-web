@@ -15,6 +15,21 @@
                          alt="menu-logo"
                     />
                 </div>
+                @if (profileChoice.length > 1) {
+                    <div class="flex flex-col gap-4 w-full md:w-[30rem]">
+                        <div class="text-surface-900 dark:text-surface-0 text-xl font-medium text-center mb-2">
+                            {{ "login.chooseProfile" | translate }}
+                        </div>
+                        @for (profile of profileChoice; track profile) {
+                            <p-button [label]="('login.profile' + profile) | translate"
+                                      [icon]="profile === 'Coach' ? 'pi pi-briefcase' : 'pi pi-user'"
+                                      styleClass="w-full" [outlined]="profile !== 'Coach'"
+                                      [disabled]="loadingData" (onClick)="chooseProfile(profile)"></p-button>
+                        }
+                        <p-button [link]="true" [label]="'login.chooseProfileBack' | translate" styleClass="w-full"
+                                  [disabled]="loadingData" (onClick)="cancelProfileChoice()"></p-button>
+                    </div>
+                } @else {
                 <form [formGroup]="form" (submit)="submit()">
                     <div>
                         <label for="username"
@@ -44,6 +59,7 @@
                         <p-button [link]="true" routerLink="/authentication/registration" [label]="'login.createAccount' | translate" styleClass="w-full"></p-button>
                     </div>
                 </form>
+                }
             </div>
         </div>
     </div>
