@@ -612,7 +612,7 @@ Trener vidi i izrađuje predračune **samo za svoje klijente**.
 
 **Popis predračuna** – tablica prikazuje **Broj**, **Klijent** (s e-mailom), **Plan**, **Izdan** (s rokom plaćanja), **Ukupno** i status: **Nije poslan**, **Poslan** (uz datum i vrijeme slanja), **Plaćen** ili **Storniran**. Popis sužavate filterima **Svi planovi** i **Svi klijenti**.
 
-Broj predračuna ima oblik *redni broj/poslovni prostor/naplatni uređaj* (npr. 12/1/1). Redni broj kreće od 1 svake godine, a dodjeljuje se tek pri spremanju. Broj storniranog predračuna ne koristi se ponovno.
+Broj predračuna ima oblik *redni broj/poslovni prostor/naplatni uređaj* (npr. 12/PP1/1). Oznaka PP1 razlikuje predračune od fiskaliziranih računa, koji se izdaju u programu za fiskalizaciju s oznakama 1/1. Redni broj kreće od 1 svake godine, a dodjeljuje se tek pri spremanju. Broj storniranog predračuna ne koristi se ponovno.
 
 **Novi predračun:**
 

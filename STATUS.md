@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-14
 
 ## Zadnje isporučeno
+- 2026-12-14 Predračuni imaju oznaku prostora PP1 (npr. 12/PP1/1) da se ne miješaju s fiskaliziranim računima iz e-računa (1/1)
 - 2026-12-14 Vremenski termini kod administratora: status Aktivno dok termin nudi barem jedan trener (prije uvijek Neaktivno); gumb aktivnosti samo za trenera
 - 2026-12-14 Statusi (Aktivno/Neaktivno, Odobren…) i dani u tjednu prikazuju se na odabranom jeziku umjesto na engleskom
 - 2026-12-14 Trener pri prijavi bira „Kao trener” ili „Kao klijent (moji treninzi)”; čeka API, test i deploy
 - 2026-12-14 Membership proizvodi: test da klik na tekst uz kućicu (plan treninga, prehrane, u prodaji) označava kućicu; iz priručnika maknuta netočna napomena
 - 2026-12-14 Korisnički priručnik: 28 snimki zaslona s testa za glavne tokove klijenta, trenera i administratora (osobni podaci zamagljeni)
-- 2026-12-13 Radni tijek: prije svakog rada uvijek se povlači zadnji `production`
 
 ## Čeka
 - Izbor profila pri prijavi trenera: objaviti zajedno s API-jem (prijava s `profile`), na vlasniku.
