@@ -67,7 +67,7 @@
                 {{ coach.updatedAt | date : 'dd.MM.yyyy. HH:mm:ss' }}
             </td>
             <td>
-                {{ coach.status }}
+                {{ (coach.isDeleted ? 'common.inactive' : 'common.active') | translate }}
             </td>
             <td class="flex">
                 <p-button (click)="openInfoDialog(coach)" class="mr-2" icon="pi pi-info-circle" severity="secondary"

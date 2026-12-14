@@ -9,6 +9,7 @@
 - **Zadnje ažurirano:** 2026-12-14
 
 ## Zadnje isporučeno
+- 2026-12-14 Statusi (Aktivno/Neaktivno, Odobren…) i dani u tjednu prikazuju se na odabranom jeziku umjesto na engleskom
 - 2026-12-14 Trener pri prijavi bira „Kao trener” ili „Kao klijent (moji treninzi)”; čeka API, test i deploy
 - 2026-12-14 Korisnički priručnik: 28 snimki zaslona s testa za glavne tokove klijenta, trenera i administratora (osobni podaci zamagljeni)
 - 2026-12-13 Radni tijek: prije svakog rada uvijek se povlači zadnji `production`

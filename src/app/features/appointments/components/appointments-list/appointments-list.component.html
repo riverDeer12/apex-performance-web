@@ -12,7 +12,7 @@
         </ng-template>
         <ng-template #body let-appointment>
             <tr [ngStyle]="isAppointmentCompleted(appointment) ? {'background': '#0034c42b'} : {}">
-                <td>{{ appointment.startTime | date: 'dd.MM.yyyy' }} ({{ appointment.getWeekDay() }}) <br>
+                <td>{{ appointment.startTime | date: 'dd.MM.yyyy' }} ({{ ('calendar.' + appointment.getWeekDay().toLowerCase()) | translate }}) <br>
                     <span class="py-3">{{ appointment.timeSlot.description }}</span>
                 </td>
                 <td *ngIf="userRole != userRoles.Client">

@@ -54,7 +54,7 @@
                 {{ timeSlot.startTime }} - {{ timeSlot.endTime }}
             </td>
             <td>
-                {{ timeSlot.dayName }}
+                {{ ('calendar.' + timeSlot.dayName.toLowerCase()) | translate }}
             </td>
             <td>
                 {{ timeSlot.status ? ('common.active' | translate) : ('common.inactive' | translate) }}

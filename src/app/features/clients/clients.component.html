@@ -86,7 +86,7 @@
                 {{ client.lastCreditsIncrease | date : 'dd.MM.yyyy.' }}
             </td>
             <td>
-                {{ client.status }}
+                {{ (client.isDeleted ? 'common.inactive' : 'common.active') | translate }}
             </td>
             <td class="flex">
                 <p-button (click)="openInfoDialog(client)" class="mr-2" icon="pi pi-info-circle" severity="secondary"

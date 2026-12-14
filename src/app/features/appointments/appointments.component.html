@@ -68,7 +68,7 @@
                 {{ appointment.type.name }}
             </td>
             <td>
-                {{ appointment.status.name }}
+                {{ ('businessStatuses.' + appointment.status.name) | translate }}
             </td>
         </tr>
     </ng-template>

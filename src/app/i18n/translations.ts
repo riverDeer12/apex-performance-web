@@ -58,7 +58,7 @@ export const translations: Record<Language, Record<string, string>> = {
     "common.user": "User",
     "common.minValueZero": "Minimum value is 0.",
     "common.active": "Active",
-    "common.inactive": "InActive",
+    "common.inactive": "Inactive",
     "common.day": "Day",
     "common.startTime": "Start Time",
     "common.endTime": "End Time",
