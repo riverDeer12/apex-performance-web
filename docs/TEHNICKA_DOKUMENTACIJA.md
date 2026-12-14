@@ -755,7 +755,9 @@ Vrijednosti koje dolaze kao engleski nazivi prevode se u predlošku, ne u modelu
   i dalje vraća `Active`/`Inactive` i koristi se samo za sortiranje stupca.
 - status termina (`appointment.status.name`, npr. `Approved`): `('businessStatuses.' + name) | translate`.
 - dan u tjednu (`TimeSlot.dayName`, `Appointment.getWeekDay()`, enum `DayOfWeek`):
-  `('calendar.' + dan.toLowerCase()) | translate`.
+  `('calendar.' + dan.toLowerCase()) | translate`. `TimeSlot.day` stiže kao broj s trenerskog
+  `GET /api/time-slots`, a kao naziv dana s administratorskog `GET /api/time-slots/all`; `dayName`
+  vraća engleski naziv u oba slučaja.
 
 ---
 
