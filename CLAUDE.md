@@ -50,8 +50,8 @@ Never push straight to `production` without going through `test` first:
   as an explicit `Authorization` header on that one request and never saved.
 - Active/inactive semantics differ by model: `Client`/`Coach`/`Administrator`/`User`/`Role` use
   `isDeleted: boolean` (true = inactive); `TimeSlot`/`RecurringAppointment` use `status: boolean`
-  (true = active). `GET /api/time-slots/all` (admin-scoped) does not return a `status` field at all,
-  unlike the coach-scoped `GET /api/time-slots` — don't filter the admin endpoint's data on `.status`.
+  (true = active). `GET /api/time-slots/all` (admin-scoped) returns `status` = true while at least one
+  coach offers the slot (activity is per coach); its `day` is the day's name, the coach endpoint's a number.
 - i18n is hand-rolled: `TranslationService` (signal-based, `localStorage['lang']`, default `'hr'`),
   `TranslatePipe` (`"translate"`), keys live in `src/app/i18n/translations.ts` as dot-namespaced strings
   for both `en` and `hr` — add both when adding a new key.

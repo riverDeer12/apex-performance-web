@@ -583,8 +583,8 @@ Administracija webshopa (izbornik: Admin). Sve pod `environment.apiUrl + "/shop/
 `TimeSlotService`: `GET /time-slots/all` (admin), `GET /time-slots` (trener), `POST /time-slots/available`,
 `GET /time-slots/recurring/available/{coachId}`, `POST /time-slots/coach`, `POST /time-slots/`,
 `PUT /time-slots/{id}`, `GET /time-slots/{id}/coach/{coachId}/activity`.
-Napomena iz `CLAUDE.md`: `GET /api/time-slots/all` ne vraća polje `status` (za razliku od
-`GET /api/time-slots`), pa podatke admin endpointa ne filtrirati po `.status`.
+`GET /api/time-slots/all` vraća `status` = `true` dok barem jedan trener nudi slot (aktivnost je po
+treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nema svoj `coachId`.
 
 ### trainings
 - `TrainingsComponent` (popis; prikaz ovisi o ulozi), `TrainingFormComponent` (Admin/Coach),

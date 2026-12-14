@@ -60,7 +60,8 @@
                 {{ timeSlot.status ? ('common.active' | translate) : ('common.inactive' | translate) }}
             </td>
             <td class="flex">
-                <p-button (click)="changeActivity(timeSlot)" [icon]=" timeSlot.status ? 'pi pi-eye' : 'pi pi-eye-slash'"
+                <!-- Activity is per coach: only a coach switches their own slot (coachId is set for coaches only). -->
+                <p-button *ngIf="coachId" (click)="changeActivity(timeSlot)" [icon]=" timeSlot.status ? 'pi pi-eye' : 'pi pi-eye-slash'"
                           severity="primary"
                           [outlined]="true" />
             </td>
