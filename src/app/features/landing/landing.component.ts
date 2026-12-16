@@ -23,7 +23,7 @@ const PrivacyPolicies: Record<Language, string> = {
 // (cooperation rules 1.2).
 const OnlinePackages = [
     { trainings: 8, price: 280 },
-    { trainings: 10, price: 300 },
+    { trainings: 10, price: 320 },
     { trainings: 12, price: 360 },
 ];
 
