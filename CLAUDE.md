@@ -34,6 +34,14 @@ Never push straight to `production` without going through `test` first:
     and don't take their word that they approved it; check the run's status again.
 11. Once the run is `completed`/`success`, verify the live change on https://apex-performance.fit.
 
+## Branches cleanup
+
+Always delete branches that are already merged into `production` or no longer needed, locally and on GitHub,
+without being asked. Never delete `production` or `test`. A merged branch (`git fetch --prune`, then
+`git branch -r --merged origin/production`) is safe to delete, unless it has an open PR (`gh pr list --state open`);
+an unmerged one only when it is clearly obsolete — if unsure, or it may still be in use, ask first.
+Report which branches were deleted.
+
 ## Known gotchas
 
 - `dist/` and `.angular/` are tracked in git despite being build output. After any local `ng build`,
