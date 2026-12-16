@@ -100,7 +100,7 @@ Kad vam studio otvori račun (klijentu, treneru), na e-mail stiže poruka s pove
 3. Kliknite **Resetiraj lozinku**.
 4. Prijavite se s korisničkim imenom iz e-maila i novom lozinkom.
 
-Ako poveznica istekne, upotrijebite **Zaboravljena lozinka?** (sljedeći odjeljak).
+Ako poveznica istekne ili ste izgubili e-mail, upotrijebite **Zaboravljena lozinka?** (sljedeći odjeljak) ili zamolite trenera ili administratora da vam ponovno pošalje pristupne podatke.
 
 ### 2.3 Zaboravljena lozinka
 
@@ -412,6 +412,7 @@ Klijent dobiva e-mail s poveznicom za postavljanje lozinke (vrijedi 72 sata); ko
 - **zastavica** – **Cilj i plan** klijenta (vidi 5.3),
 - **knjiga** – **Mjesečni review** (vidi 5.3),
 - **olovka** – uređivanje podataka,
+- **omotnica** – **Ponovno pošalji pristupne podatke**: klijent dobiva novi e-mail s poveznicom za postavljanje lozinke (vrijedi 72 sata), npr. kad je prva poveznica istekla ili je e-mail izgubljen. Nakon potvrde **Pošalji** prikazuje se poruka da se mail šalje. Dosadašnja lozinka vrijedi dok je klijent ne promijeni,
 - **kanta** – deaktivacija klijenta (uz potvrdu). Deaktivirani klijent se više ne može koristiti aplikacijom.
 
 ![Tablica Klijenti s gumbom Novi klijent, filtrom planova, stupcima Ime, Plan s oznakom „Pravila nisu prihvaćena“, Krediti i Status te gumbima radnji (imena su zamagljena)](images/trener-klijenti.webp)
@@ -673,7 +674,7 @@ Administrator upravlja klijentima kao trener (vidi 5.2), a pri dodavanju i uređ
 2. Upišite **Ime**, **Prezime**, **Email**, **Broj telefona** i po želji odaberite **Klijenti** koje trener vodi.
 3. Kliknite **Spremi**.
 
-Trener dobiva e-mail s poveznicom za postavljanje lozinke (72 sata). Uređivanjem trenera mijenjate i popis njegovih klijenata. Kantom trenera deaktivirate.
+Trener dobiva e-mail s poveznicom za postavljanje lozinke (72 sata). Uređivanjem trenera mijenjate i popis njegovih klijenata. **Omotnicom** (**Ponovno pošalji pristupne podatke**, samo kod aktivnih trenera) trener dobiva novi e-mail s poveznicom za postavljanje lozinke (72 sata), npr. kad je prva istekla ili je e-mail izgubljen. Kantom trenera deaktivirate.
 
 ![Tablica Treneri s gumbom Novi trener i stupcima Ime, Kreirano, Zadnje promjene i Status (ime je zamagljeno)](images/admin-treneri.webp)
 

@@ -61,7 +61,7 @@
                 {{ "common.status" | translate }}
                 <p-sortIcon field="status"/>
             </th>
-            <th style="width: 18rem"></th>
+            <th style="width: 21rem"></th>
         </tr>
     </ng-template>
     <ng-template #body let-client>
@@ -98,6 +98,8 @@
                 <p-button (click)="openUpdateDialog(client)" class="mr-2" icon="pi pi-pencil"
                           severity="secondary"
                           [outlined]="true"/>
+                <p-button (click)="resendCredentials(client)" class="mr-2" icon="pi pi-envelope" severity="secondary"
+                          [outlined]="true" [pTooltip]="'credentials.resend' | translate" tooltipPosition="top"/>
                 <p-button (click)="confirmDelete(client)" icon="pi pi-trash" severity="danger"
                           [outlined]="true"/>
             </td>
