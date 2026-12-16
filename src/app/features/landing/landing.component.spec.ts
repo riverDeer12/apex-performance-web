@@ -48,7 +48,7 @@ describe("LandingComponent", () => {
 
     expect(text).toContain("Online coaching");
     expect(text).toContain("Private coaching");
-    expect(component.packages.map((x) => `${x.trainings}:${x.price}`)).toEqual(["8:280", "10:300", "12:360"]);
+    expect(component.packages.map((x) => `${x.trainings}:${x.price}`)).toEqual(["8:280", "10:320", "12:360"]);
     expect(element().querySelectorAll(".price-list li").length).toBe(3);
     expect(element().querySelector(".price-agreement")?.textContent).toContain("Cijena po dogovoru");
   });

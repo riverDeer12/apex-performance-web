@@ -646,7 +646,7 @@ treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nem
 |---|---|---|
 | 1 | Zaglavlje (`header.topbar`) | Logo, izbor jezika, prekidač teme, prijava / otvori aplikaciju |
 | 2 | Hero | Fotografija `assets/images/landing/trener.jpg`, naslov, gumbi „Online coaching" i „Private coaching" (`ask(program)`) |
-| 3 | Programi | Online coaching s cijenama paketa (8 treninga 280 €, 10 → 300 €, 12 → 360 €, konstanta `OnlinePackages`); Private coaching „po dogovoru" |
+| 3 | Programi | Online coaching s cijenama paketa (8 treninga 280 €, 10 → 320 €, 12 → 360 €, konstanta `OnlinePackages`); Private coaching „po dogovoru" |
 | 4 | Koraci | Tri koraka (`landing.step1..3`) |
 | 5 | Izjave klijenata | Samo ako `showTestimonials` (vidi 6.3) |
 | 6 | Česta pitanja | 6 pitanja (`landing.faq.q1..6` / `a1..6`) kao `<details>` |
@@ -884,7 +884,7 @@ workflowi iz 9.2.
 |---|---|
 | Pravila privatnosti (HTML) | `privacy_policy.html` (en), `privacy_policy_hr.html`, `privacy_policy_it.html`, `privacy_policy_de.html` |
 | Pravila privatnosti (PDF) | `privacy_policy.pdf`, `privacy_policy_hr.pdf`, `privacy_policy_it.pdf`, `privacy_policy_de.pdf` |
-| Pravila suradnje za individualne treninge | `pravila-individualni-treninzi-v1.1[-en|-it|-de].pdf`, `pravila-individualni-treninzi-v1.2[-en|-it|-de].pdf` (bez sufiksa = hrvatski) |
+| Pravila suradnje za individualne treninge | `pravila-individualni-treninzi-v1.1[-en|-it|-de].pdf`, `pravila-individualni-treninzi-v1.2[-en|-it|-de].pdf`, `pravila-individualni-treninzi-v1.3[-en|-it|-de].pdf` (bez sufiksa = hrvatski) |
 
 HTML pravila privatnosti otvara naslovna stranica (6.2); PDF pravila suradnje dolaze preko API-ja
 (`Rules.documentUrl` / `documentUrls`) u dijalogu za prihvaćanje i na profilu.

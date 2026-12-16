@@ -189,7 +189,7 @@ Javna stranica na adresi https://apex-performance.fit (bez prijave) predstavlja 
 - **Programi** („Odaberite kako želite trenirati“):
   - **Online coaching** („Gdje god trenirate“) – plan treninga u Apex aplikaciji, zapis treninga, osobni rekordi i mjere tijela, chat s trenerom, videozapisi vježbi te mobilnosti i fleksibilnosti. Cijene paketa (**Paketi**):
     - 8 treninga – 280 €
-    - 10 treninga – 300 €
+    - 10 treninga – 320 €
     - 12 treninga – 360 €
     - „Cijene su u eurima; nismo u sustavu PDV-a.“
   - **Private coaching** („Jedan na jedan s trenerom“) – individualni treninzi uživo, 60 do 75 minuta, broj treninga i raspored po dogovoru. Cijena: **Cijena po dogovoru**.
