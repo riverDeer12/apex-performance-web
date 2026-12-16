@@ -28,6 +28,10 @@ export class ClientService {
   updateClient = (clientId: string, request: DefaultUpdateRequest) =>
     this.http.put<Client>(environment.apiUrl + "/clients/" + clientId, request);
 
+  // A new email with a link for setting the password (the link in the first one expired or the email was lost).
+  sendCredentials = (clientId: string) =>
+    this.http.post<void>(environment.apiUrl + "/clients/" + clientId + "/send-credentials", {});
+
   deleteClient = (clientId: string) =>
     this.http.delete<Client>(environment.apiUrl + "/clients/" + clientId);
 }

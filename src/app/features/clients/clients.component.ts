@@ -190,6 +190,38 @@ export class ClientsComponent {
         });
     }
 
+    resendCredentials(client: Client) {
+        this.confirmationService.confirm({
+            message: this.translationService.t("credentials.confirmResend") + " " + client.email,
+            header: this.translationService.t("credentials.resend") + ": " + client.fullName,
+            closable: true,
+            closeOnEscape: true,
+            icon: "pi pi-envelope",
+            rejectButtonProps: {
+                label: this.translationService.t("common.no"),
+                severity: "secondary",
+                outlined: true,
+            },
+            acceptButtonProps: {
+                label: this.translationService.t("credentials.send"),
+            },
+            accept: () => {
+                this.clientService.sendCredentials(client.id).subscribe({
+                    next: () => this.messageService.add({
+                        severity: "success",
+                        summary: this.translationService.t("common.success"),
+                        detail: this.translationService.t("credentials.sentDetail"),
+                    }),
+                    error: () => this.messageService.add({
+                        severity: "error",
+                        summary: this.translationService.t("common.error"),
+                        detail: this.translationService.t("credentials.sendErrorDetail"),
+                    }),
+                });
+            },
+        });
+    }
+
     confirmDelete(client: Client) {
         this.confirmationService.confirm({
             message: this.translationService.t("clients.confirmDeactivate"),

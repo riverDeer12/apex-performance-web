@@ -498,7 +498,8 @@ Cilj i plan klijenta koje piše trener (jedan po klijentu).
 - `ClientsComponent`, `ClientFormComponent`; u popisu se koristi i `MonthlyReviewsManagerComponent`
   te prihvaćanja pravila (`RulesService.getAcceptances`).
 - `ClientService`: `GET /clients`, `GET /clients/coach/{coachId}`, `POST /clients/coaches`,
-  `GET /clients/current-client`, `POST /clients/`, `PUT|DELETE /clients/{id}`.
+  `GET /clients/current-client`, `POST /clients/`, `PUT|DELETE /clients/{id}`,
+  `POST /clients/{id}/send-credentials` (`sendCredentials`, gumb s omotnicom: ponovno slanje pristupnih podataka).
 - **functional-movement-screens** – `FunctionalMovementScreensComponent`,
   `FunctionalMovementScreenFormComponent`; `GET /functional-movement-screens`,
   `POST /functional-movement-screens/`, `PUT|DELETE /functional-movement-screens/{id}`.
@@ -506,7 +507,8 @@ Cilj i plan klijenta koje piše trener (jedan po klijentu).
 ### coaches
 - `CoachesComponent`, `CoachFormComponent`.
 - `CoachService`: `GET /coaches/all`, `GET /coaches/{id}`, `GET /coaches/client`, `POST /coaches/`,
-  `PUT|DELETE /coaches/{id}`, `GET /coaches/current-coach` (preko `getCurrentCoachId()`).
+  `PUT|DELETE /coaches/{id}`, `GET /coaches/current-coach` (preko `getCurrentCoachId()`),
+  `POST /coaches/{id}/send-credentials` (`sendCredentials`, gumb s omotnicom samo za aktivne trenere).
 
 ### dashboard
 `DashboardComponent` (`/admin/dashboard`), sadržaj ovisi o ulozi:

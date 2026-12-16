@@ -16,6 +16,7 @@ import {InputIcon} from "primeng/inputicon";
 import {InputText} from "primeng/inputtext";
 import {TranslationService} from "../../i18n/translation.service";
 import {TranslatePipe} from "../../i18n/translate.pipe";
+import {Tooltip} from "primeng/tooltip";
 import { UserAvatarComponent } from "../../shared/components/user-avatar/user-avatar.component";
 
 @Component({
@@ -29,6 +30,7 @@ import { UserAvatarComponent } from "../../shared/components/user-avatar/user-av
         InputIcon,
         InputText,
         TableModule,
+        Tooltip,
         TranslatePipe
     ],
     providers: [DialogService],
@@ -102,6 +104,38 @@ export class CoachesComponent implements OnInit {
 
         dialogRef.onClose.subscribe((response: any) => {
             this.loadData();
+        });
+    }
+
+    resendCredentials(coach: Coach) {
+        this.confirmationService.confirm({
+            message: this.translationService.t("credentials.confirmResend") + " " + coach.email,
+            header: this.translationService.t("credentials.resend") + ": " + coach.fullName,
+            closable: true,
+            closeOnEscape: true,
+            icon: "pi pi-envelope",
+            rejectButtonProps: {
+                label: this.translationService.t("common.no"),
+                severity: "secondary",
+                outlined: true,
+            },
+            acceptButtonProps: {
+                label: this.translationService.t("credentials.send"),
+            },
+            accept: () => {
+                this.coachService.sendCredentials(coach.id).subscribe({
+                    next: () => this.messageService.add({
+                        severity: "success",
+                        summary: this.translationService.t("common.success"),
+                        detail: this.translationService.t("credentials.sentDetail"),
+                    }),
+                    error: () => this.messageService.add({
+                        severity: "error",
+                        summary: this.translationService.t("common.error"),
+                        detail: this.translationService.t("credentials.sendErrorDetail"),
+                    }),
+                });
+            },
         });
     }
 

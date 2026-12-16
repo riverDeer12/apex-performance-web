@@ -28,6 +28,10 @@ export class CoachService {
     updateCoach = (coachId: string, request: DefaultUpdateRequest) =>
         this.http.put<Coach>(environment.apiUrl + '/coaches/' + coachId, request);
 
+    // A new email with a link for setting the password (the link in the first one expired or the email was lost).
+    sendCredentials = (coachId: string) =>
+        this.http.post<void>(environment.apiUrl + '/coaches/' + coachId + '/send-credentials', {});
+
     deleteCoach = (coachId: string) =>
         this.http.delete<Coach>(environment.apiUrl + '/coaches/' + coachId);
 
