@@ -20,6 +20,9 @@ export class Client {
   lastCreditsIncrease!: Date;
   // Only from current-client: false until a coach is assigned (web registration).
   hasCoach?: boolean;
+  // Only from current-client: package used up (individual trainings, no credits
+  // and no approved training to come), everything but the profile is locked.
+  isLocked?: boolean;
 
   get status(): string {
     return this.isDeleted ? "Inactive" : "Active";

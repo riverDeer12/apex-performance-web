@@ -340,6 +340,13 @@ Okvir za sve rute pod `/admin`:
   prikazuje naslov i sekciju (sekcija se skriva ako je jednaka naslovu) i postavlja
   `document.title` na `"<naslov> | Apex Performance"`. Reagira na promjenu jezika.
 - **`RulesAcceptanceDialogComponent`** – vidi [rules](#rules) u poglavlju 5.
+- **Zaključan klijent** (`ClientLockService`, `features/clients/services/client-lock.service.ts`):
+  `AdminLayout` pri svakom stvaranju (svaka prijava) zove `load()`, koji za ulogu Client čita
+  `isLocked` iz `GET /clients/current-client` (individualni treninzi, nema kredita ni odobrenog
+  termina koji dolazi; pravilo je u API-ju, `ClientLock`). Dok je `locked()` true, na svim rutama
+  osim `/admin/profile` umjesto `app-page-header` i `router-outlet` stoji kartica
+  `clientLock.title` / `clientLock.text` s gumbom na profil, a `AppMenu` gradi izbornik samo s
+  Profilom i Naslovnom stranicom. Greška ili stariji API (bez `isLocked`) ostavljaju aplikaciju otvorenom.
 
 ### 4.2 Izbornik (`layout/component/app.menu.ts`)
 
@@ -500,6 +507,7 @@ Cilj i plan klijenta koje piše trener (jedan po klijentu).
 - `ClientService`: `GET /clients`, `GET /clients/coach/{coachId}`, `POST /clients/coaches`,
   `GET /clients/current-client`, `POST /clients/`, `PUT|DELETE /clients/{id}`,
   `POST /clients/{id}/send-credentials` (`sendCredentials`, gumb s omotnicom: ponovno slanje pristupnih podataka).
+- `ClientLockService` – zaključavanje klijenta s potrošenim paketom (`isLocked`), vidi 4.1.
 - **functional-movement-screens** – `FunctionalMovementScreensComponent`,
   `FunctionalMovementScreenFormComponent`; `GET /functional-movement-screens`,
   `POST /functional-movement-screens/`, `PUT|DELETE /functional-movement-screens/{id}`.

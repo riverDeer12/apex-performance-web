@@ -10,6 +10,7 @@ import { TranslationService } from "../../i18n/translation.service";
 import { UserService } from "../../features/users/services/user.service";
 import { environment } from "../../../environments/environment";
 import { ChatService } from "../../features/chat/services/chat.service";
+import { ClientLockService } from "../../features/clients/services/client-lock.service";
 
 @Component({
   selector: "app-menu",
@@ -38,10 +39,12 @@ export class AppMenu implements OnInit, OnDestroy {
     private translationService: TranslationService,
     private userService: UserService,
     private chatService: ChatService,
+    private clientLockService: ClientLockService,
   ) {
     effect(() => {
       this.translationService.language();
       this.chatService.unreadCount();
+      this.clientLockService.locked();
       this.buildMenu();
     });
   }
@@ -92,6 +95,28 @@ export class AppMenu implements OnInit, OnDestroy {
     const canManageTrainings = userRole === Roles.Administrator || userRole === Roles.Coach;
     const isAdministrator = userRole === Roles.Administrator;
     const unreadCount = this.chatService.unreadCount();
+
+    // Package used up: only the profile is open, see ClientLockService.
+    if (this.clientLockService.locked()) {
+      this.model = [
+        {
+          label: t("menu.home"),
+          items: [
+            {
+              label: t("topbar.profile"),
+              icon: "pi pi-fw pi-user",
+              routerLink: ["/admin/profile"],
+            },
+            {
+              label: t("menu.landingPage"),
+              icon: "pi pi-fw pi-globe",
+              routerLink: ["/"],
+            },
+          ],
+        },
+      ];
+      return;
+    }
 
     this.model = [
       {
