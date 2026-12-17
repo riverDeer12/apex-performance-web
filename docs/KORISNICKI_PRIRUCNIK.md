@@ -235,6 +235,12 @@ Bez prihvaćanja nije moguće nastaviti rad u aplikaciji (možete se samo odjavi
 
 ![Prozor Pravila suradnje s poveznicom na PDF verzije 1.2, potvrdnim okvirima za prihvaćanje i za roditelja ili skrbnika te gumbima Odjava i Prihvaćam](images/pravila-suradnje.webp)
 
+### 4.1a Potrošen paket – aplikacija zaključana
+
+Klijent **private coachinga** koji je potrošio sve kredite i nema nijedan odobreni termin koji tek dolazi vidi samo svoj **Profil**. Umjesto ostalih stranica prikazuje se poruka **Tvoj paket je potrošen**: „Svi treninzi iz tvog paketa su iskorišteni. Ostatak aplikacije bit će ponovno dostupan nakon nadoplate kredita. Do tada možeš pregledati i urediti svoj profil.“ i gumb **Moj profil**. U lijevom izborniku ostaju samo **Profil** i **Naslovna stranica**.
+
+Kad trener ili administrator klijentu nadoplati kredite (poglavlje 6.2), sve je ponovno dostupno nakon sljedećeg otvaranja ili osvježavanja stranice. Klijenti online coachinga i membershipa ne koriste kredite i nikad nisu zaključani. Mobilne aplikacije zaključavanje dobivaju u sljedećim izdanjima.
+
 ### 4.2 Nadzorna ploča
 
 **Gdje:** **Početna → Nadzorna ploča** (otvara se odmah nakon prijave).
@@ -919,6 +925,9 @@ Prijavili ste se na drugom uređaju ili je sesija ukinuta. Prijavite se ponovno.
 
 **Registrirao/la sam se, ali ne mogu rezervirati termin ni pisati treneru.**
 Račun čeka dodjelu trenera. Studio je dobio obavijest i javit će vam se; nakon dodjele sve postaje dostupno.
+
+**Vidim samo profil i poruku „Tvoj paket je potrošen“.**
+Iskorišteni su svi treninzi iz paketa. Javite se treneru ili studiju za nadoplatu kredita; nakon nadoplate osvježite stranicu i sve je ponovno dostupno (poglavlje 4.1a).
 
 **Ne mogu rezervirati termin.**
 Za rezervaciju je potreban barem jedan kredit, a termin se rezervira najranije za sutra (nedjeljom nema termina). Ako nema ponuđenih vremenskih termina, trener za taj dan nema slobodnih termina – javite se treneru.
