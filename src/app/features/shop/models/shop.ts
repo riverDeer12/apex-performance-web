@@ -24,18 +24,6 @@ export interface ShopProduct {
     relatedProductIds: string[];
     // ShopGender, null for products for everyone (accessories).
     gender?: ShopGender | null;
-    // Daily price list: product code, barcode, brand and the anchor price ("bazna cijena").
-    code?: string | null;
-    barcode?: string | null;
-    brand?: string | null;
-    anchorPrice?: number | null;
-}
-
-export interface ShopPriceListFile {
-    fileName: string;
-    publishedAt: string;
-    reason: string;
-    url: string;
 }
 
 export type ShopGender = "women" | "men" | "unisex";
@@ -55,11 +43,6 @@ export interface SaveShopProductRequest {
     keywords: string[];
     relatedProductIds: string[];
     gender: ShopGender | null;
-    // "" (or 0 for the anchor price) clears the value.
-    code: string;
-    barcode: string;
-    brand: string;
-    anchorPrice: number;
 }
 
 export type ShopOrderStatus = "Pending" | "Paid" | "Shipped" | "Cancelled" | "Refunded";

@@ -186,6 +186,7 @@ Korijenske rute su u `src/app.routes.ts`. Moduli pod `/admin` učitavaju se lije
 | Putanja | Komponenta | Guard |
 |---|---|---|
 | `/` | `LandingComponent` (`features/landing`) | – |
+| `/cjenici` | `PriceListsComponent` (`features/price-lists`, lazy) – cjenici paketa treninga zadnjih 30 dana (`GET api/price-lists/trainings`) | – |
 | `/authentication/login` | `LoginComponent` | – |
 | `/authentication/registration` | `RegistrationComponent` | – |
 | `/authentication/reset-password` | `ResetPasswordComponent` (čita `?token=`) | – |
@@ -592,9 +593,6 @@ Administracija webshopa (izbornik: Admin). Sve pod `environment.apiUrl + "/shop/
 - `ShopProductsComponent` – proizvodi s varijantama (veličina, boja) i vlastitim stanjem; slike se
   dodaju nakon spremanja. `GET|POST /products`, `PUT|DELETE /products/{id}`,
   `POST|PUT /products/{id}/images`, `DELETE /products/{id}/images/{imageId}`.
-  Odjeljak **Cjenik** u formi sprema `code`, `barcode`, `brand` i `anchorPrice` (bazna cijena; prazno
-  šalje `0`/`""`, što ih briše), a gumb **Objavi cjenik** zove `POST /price-lists/publish` (dnevni CSV
-  cjenik se inače objavljuje sam u 7:30 i pri promjeni cijene; vidi `SHOP_API.md` u API repou).
 - `ShopOrdersComponent` – narudžbe; plaćene idu u BoxNow paketomat i ovdje se označavaju poslanima.
   `GET /orders`, `PUT /orders/{id}/status`.
 - `ShopStockComponent` – skladište po varijanti, primke/otpisi/inventura i povijest.
@@ -675,13 +673,13 @@ treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nem
 |---|---|---|
 | 1 | Zaglavlje (`header.topbar`) | Logo, izbor jezika, prekidač teme, prijava / otvori aplikaciju |
 | 2 | Hero | Fotografija `assets/images/landing/trener.jpg`, naslov, gumbi „Online coaching" i „Private coaching" (`ask(program)`) |
-| 3 | Programi | Online coaching s cijenama paketa (8 treninga 280 €, 10 → 320 €, 12 → 360 €, konstanta `OnlinePackages`); Private coaching „po dogovoru" |
+| 3 | Programi | Online coaching s cijenama paketa i baznom cijenom ispod svake (`GET api/price-lists/trainings/packages`; dok API ne odgovori ili ako ne uspije, prikazuje se konstanta `OnlinePackages`: 8 treninga 280 €, 10 → 320 €, 12 → 360 €, bez bazne cijene); Private coaching „po dogovoru" |
 | 4 | Koraci | Tri koraka (`landing.step1..3`) |
 | 5 | Izjave klijenata | Samo ako `showTestimonials` (vidi 6.3) |
 | 6 | Česta pitanja | 6 pitanja (`landing.faq.q1..6` / `a1..6`) kao `<details>` |
 | 7 | Forma za upit (`id="upit"`) | Vidi 6.2 |
 | 8 | Aplikacija | Poveznice na App Store i Google Play (testna verzija) |
-| 9 | Podnožje | Pravila privatnosti, prijava, © godina |
+| 9 | Podnožje | Pravila privatnosti, Cjenici (`/cjenici`), prijava, © godina |
 
 Gumbi programa pozivaju `ask(program)`: odabiru program u formi i glatko skrolaju do `#upit`.
 

@@ -4,12 +4,7 @@
          [currentPageReportTemplate]="'common.entriesTemplate' | translate">
     <ng-template #caption>
         <div class="flex justify-between items-center flex-wrap gap-2">
-            <div class="flex flex-wrap gap-2">
-                <p-button icon="pi pi-plus" iconPos="right" [label]="'shop.newProduct' | translate" (click)="openCreate()" />
-                <p-button icon="pi pi-file-export" severity="secondary" [outlined]="true"
-                          [label]="'shop.publishPriceList' | translate" [loading]="publishing"
-                          (click)="publishPriceList()" />
-            </div>
+            <p-button icon="pi pi-plus" iconPos="right" [label]="'shop.newProduct' | translate" (click)="openCreate()" />
             <p-iconfield iconPosition="left">
                 <p-inputicon><i class="pi pi-search"></i></p-inputicon>
                 <input pInputText type="text" (input)="table.filterGlobal($any($event.target).value, 'contains')"
@@ -99,33 +94,6 @@
             <label for="productDescription">{{ "shop.description" | translate }}</label>
             <textarea pTextarea id="productDescription" name="description" [(ngModel)]="form.description" rows="5"
                       maxlength="4000" [placeholder]="'shop.descriptionPlaceholder' | translate"></textarea>
-        </div>
-
-        <div class="flex flex-col gap-2">
-            <span class="font-semibold">{{ "shop.priceList" | translate }}</span>
-            <small class="text-muted-color">{{ "shop.priceListHint" | translate }}</small>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="flex flex-col gap-1">
-                    <label for="productAnchorPrice" class="text-sm">{{ "shop.anchorPrice" | translate }}</label>
-                    <p-inputnumber inputId="productAnchorPrice" name="anchorPrice" [(ngModel)]="form.anchorPrice"
-                                   mode="currency" currency="EUR" locale="hr-HR" [min]="0" [maxFractionDigits]="2" />
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="productCode" class="text-sm">{{ "shop.code" | translate }}</label>
-                    <input pInputText id="productCode" name="code" [(ngModel)]="form.code" maxlength="50"
-                           [placeholder]="(form.slug || form.name) | uppercase" />
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="productBarcode" class="text-sm">{{ "shop.barcode" | translate }}</label>
-                    <input pInputText id="productBarcode" name="barcode" [(ngModel)]="form.barcode" maxlength="50"
-                           inputmode="numeric" />
-                </div>
-                <div class="flex flex-col gap-1">
-                    <label for="productBrand" class="text-sm">{{ "shop.brand" | translate }}</label>
-                    <input pInputText id="productBrand" name="brand" [(ngModel)]="form.brand" maxlength="100"
-                           placeholder="Apex Performance" />
-                </div>
-            </div>
         </div>
 
         <div class="flex flex-col gap-2">

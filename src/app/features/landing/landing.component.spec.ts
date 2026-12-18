@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
 import { provideHttpClient } from "@angular/common/http";
-import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
+import { HttpTestingController, TestRequest, provideHttpClientTesting } from "@angular/common/http/testing";
 import { provideRouter } from "@angular/router";
 import { LandingComponent } from "./landing.component";
 import { environment } from "../../../environments/environment";
@@ -10,6 +10,7 @@ describe("LandingComponent", () => {
   let fixture: ComponentFixture<LandingComponent>;
   let component: LandingComponent;
   let http: HttpTestingController;
+  let packages: TestRequest;
 
   const fill = () => {
     component.name.set(" Ana Horvat ");
@@ -34,6 +35,7 @@ describe("LandingComponent", () => {
     component = fixture.componentInstance;
     http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
+    packages = http.expectOne(`${environment.apiUrl}/price-lists/trainings/packages`);
   });
 
   afterEach(() => {
@@ -48,9 +50,33 @@ describe("LandingComponent", () => {
 
     expect(text).toContain("Online coaching");
     expect(text).toContain("Private coaching");
-    expect(component.packages.map((x) => `${x.trainings}:${x.price}`)).toEqual(["8:280", "10:320", "12:360"]);
+    expect(component.packages().map((x) => `${x.trainings}:${x.price}`)).toEqual(["8:280", "10:320", "12:360"]);
     expect(element().querySelectorAll(".price-list li").length).toBe(3);
     expect(element().querySelector(".price-agreement")?.textContent).toContain("Cijena po dogovoru");
+  });
+
+  it("shows the anchor price of each package from the API", () => {
+    packages.flush({
+      anchorPriceDate: "2.5.2025.",
+      packages: [{ trainings: 8, price: 280, anchorPrice: 270 }, { trainings: 10, price: 320, anchorPrice: null }],
+    });
+    fixture.detectChanges();
+
+    const rows = element().querySelectorAll(".price-list li");
+    expect(rows.length).toBe(2);
+    expect(rows[0].querySelector(".anchor")?.textContent).toContain("Bazna cijena (2.5.2025.): 270 €");
+    expect(rows[1].querySelector(".anchor")).toBeNull();
+  });
+
+  it("keeps the built-in prices when the packages can't be loaded", () => {
+    packages.flush("", { status: 500, statusText: "Server Error" });
+    fixture.detectChanges();
+
+    expect(component.packages().map((x) => x.price)).toEqual([280, 320, 360]);
+  });
+
+  it("links the price lists in the footer", () => {
+    expect(element().querySelector('a[href="/cjenici"]')).not.toBeNull();
   });
 
   it("shows the FAQ", () => {
