@@ -779,6 +779,19 @@ Webshop (shop.apex-performance.fit) vodi se iz izbornika **Webshop**, vidljivog 
 
 Stupac **U shopu** pokazuje je li proizvod **Prikazan** ili **Skriven**. **Obriši** uklanja proizvod iz shopa (postojeće narudžbe ga zadržavaju).
 
+#### Bazna cijena i dnevni cjenik
+
+Shop svaki dan u 7:30 sam objavljuje **cjenik** svih proizvoda prikazanih u shopu (CSV datoteka za Excel), i to ponovno čim spremite proizvod s novom cijenom, dodate ga ili obrišete. Kupci cjenike zadnjih 30 dana preuzimaju na stranici **Cjenici** u shopu (poveznica je u podnožju).
+
+U formi proizvoda, pod **Cjenik**, upišite:
+
+- **Bazna cijena** – cijena proizvoda na dan bazne cijene; shop je prikazuje uz cijenu („Bazna cijena (datum): …”). Ako je ostavite praznom, ne prikazuje se.
+- **Šifra proizvoda** – ako je prazna, u cjenik ide adresa proizvoda velikim slovima.
+- **Barkod** – po želji.
+- **Marka** – ako je prazna, piše se „Apex Performance”.
+
+Gumb **Objavi cjenik** (iznad popisa proizvoda) odmah objavljuje novi cjenik, npr. nakon što upišete bazne cijene svim proizvodima.
+
 #### Narudžbe
 
 **Gdje:** **Webshop → Narudžbe**.
