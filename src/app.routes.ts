@@ -13,6 +13,11 @@ export const appRoutes: Routes = [
     component: LandingComponent,
   },
   {
+    path: "cjenici",
+    loadComponent: () =>
+      import("./app/features/price-lists/price-lists.component").then((m) => m.PriceListsComponent),
+  },
+  {
     path: "authentication",
     loadChildren: () =>
       import("./app/features/authentication/authentication.routes").then(

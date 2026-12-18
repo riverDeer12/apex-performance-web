@@ -531,6 +531,17 @@ h1, h2, h3 {
     }
 }
 
+.price-list .amount {
+    display: grid;
+    justify-items: end;
+    text-align: right;
+}
+
+.price-list .anchor {
+    font-size: 12px;
+    color: var(--muted);
+}
+
 .program .price-note {
     margin: 10px 0 0;
     font-size: 13px;

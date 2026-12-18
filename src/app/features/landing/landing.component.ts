@@ -21,11 +21,19 @@ const PrivacyPolicies: Record<Language, string> = {
 
 // Online coaching packages, the same prices as the packages of individual trainings
 // (cooperation rules 1.2).
-const OnlinePackages = [
-    { trainings: 8, price: 280 },
-    { trainings: 10, price: 320 },
-    { trainings: 12, price: 360 },
+// Shown until the API answers (GET api/price-lists/trainings/packages), which also gives
+// the anchor prices ("bazna cijena") and their date.
+const OnlinePackages: TrainingPackage[] = [
+    { trainings: 8, price: 280, anchorPrice: null },
+    { trainings: 10, price: 320, anchorPrice: null },
+    { trainings: 12, price: 360, anchorPrice: null },
 ];
+
+interface TrainingPackage {
+    trainings: number;
+    price: number;
+    anchorPrice: number | null;
+}
 
 // Placeholder testimonials until real ones from clients arrive: marked as samples and
 // never shown on production (environment.production).
@@ -47,7 +55,8 @@ const Testimonials = [
     styleUrl: "./landing.component.scss",
 })
 export class LandingComponent {
-    readonly packages = OnlinePackages;
+    readonly packages = signal<TrainingPackage[]>(OnlinePackages);
+    readonly anchorPriceDate = signal<string | null>(null);
     readonly testimonials = Testimonials;
     readonly showTestimonials = !environment.production;
     readonly faq = [1, 2, 3, 4, 5, 6];
@@ -78,6 +87,17 @@ export class LandingComponent {
     constructor(private http: HttpClient, public translationService: TranslationService,
                 authenticationService: AuthenticationService, private layoutService: LayoutService) {
         this.isLogged = authenticationService.isUserLogged();
+
+        http.get<{ anchorPriceDate: string; packages: TrainingPackage[] }>(
+            environment.apiUrl + "/price-lists/trainings/packages").subscribe({
+            next: (response) => {
+                if (response.packages.length === 0) return;
+                this.packages.set(response.packages);
+                this.anchorPriceDate.set(response.anchorPriceDate);
+            },
+            // The prices built in stay shown.
+            error: () => {},
+        });
     }
 
     // From a program's button: picks it in the form and scrolls there.

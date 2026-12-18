@@ -71,9 +71,12 @@
                 <div class="price">
                     <span class="price-title">{{ "landing.price.title" | translate }}</span>
                     <ul class="price-list">
-                        @for (item of packages; track item.trainings) {
+                        @for (item of packages(); track item.trainings) {
                             <li><span>{{ item.trainings }} {{ "landing.price.trainings" | translate }}</span>
-                                <strong>{{ item.price }} €</strong></li>
+                                <span class="amount"><strong>{{ item.price }} €</strong>
+                                    @if (item.anchorPrice) {
+                                        <small class="anchor">{{ "landing.price.anchor" | translate }}{{ anchorPriceDate() ? " (" + anchorPriceDate() + ")" : "" }}: {{ item.anchorPrice }} €</small>
+                                    }</span></li>
                         }
                     </ul>
                     <p class="price-note">{{ "landing.price.note" | translate }}</p>
@@ -251,6 +254,7 @@
             </div>
             <nav class="footer-links">
                 <a [href]="privacyPolicy()" target="_blank" rel="noopener">{{ "landing.form.privacy" | translate }}</a>
+                <a routerLink="/cjenici">{{ "landing.priceLists" | translate }}</a>
                 <a routerLink="/authentication/login">{{ "landing.login" | translate }}</a>
             </nav>
             <p class="copy">© {{ year }} Apex Performance. {{ "landing.footer.rights" | translate }}</p>

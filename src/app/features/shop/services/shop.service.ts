@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "../../../../environments/environment";
 import {
-    SaveShopProductRequest, SaveShopPromoCodeRequest, ShopAdminSettings, ShopStats, ShopOrder, ShopOrderStatus, ShopPriceListFile, ShopProduct, ShopPromoCode,
+    SaveShopProductRequest, SaveShopPromoCodeRequest, ShopAdminSettings, ShopStats, ShopOrder, ShopOrderStatus, ShopProduct, ShopPromoCode,
     ShopStockMovement, ShopStockReason, ShopStockRow,
 } from "../models/shop";
 
@@ -25,9 +25,6 @@ export class ShopService {
         this.http.put<ShopProduct>(this.url + "/products/" + id, request);
 
     deleteProduct = (id: string) => this.http.delete(this.url + "/products/" + id);
-
-    // Publishes the daily price list right away (it is also published at 7:30 and on price changes).
-    publishPriceList = () => this.http.post<ShopPriceListFile>(this.url + "/price-lists/publish", {});
 
     addImages = (id: string, files: File[]) => {
         const form = new FormData();

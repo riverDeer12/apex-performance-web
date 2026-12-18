@@ -9,7 +9,7 @@
 - **Zadnje ažurirano:** 2026-12-18
 
 ## Zadnje isporučeno
-- 2026-12-18 Webshop → Proizvodi: bazna cijena, šifra, barkod i marka za dnevni cjenik; gumb „Objavi cjenik”
+- 2026-12-18 Naslovnica: bazna cijena ispod cijene svakog paketa treninga i stranica Cjenici (dnevni CSV cjenici zadnjih 30 dana, poveznica u podnožju); uklonjena polja cjenika iz administracije webshopa
 - 2026-12-18 Pristupačnost i tema (Impeccable audit): čitljiva plava u tamnoj temi, oznake polja i gumba s ikonom, zum, jezik stranice, prevedene stranice grešaka, main/h1, lazy slike
 - 2026-12-18 Dodan dizajnerski skill Impeccable (.claude/skills/impeccable) za pregled i doradu sučelja
 - 2026-12-17 Klijent private coachinga bez kredita i bez nadolazećeg termina vidi samo profil, ostalo je zaključano s porukom da će biti dostupno nakon nadoplate kredita

@@ -194,7 +194,9 @@ Javna stranica na adresi https://apex-performance.fit (bez prijave) predstavlja 
     - 10 treninga – 320 €
     - 12 treninga – 360 €
     - „Cijene su u eurima; nismo u sustavu PDV-a.“
+    - Ispod svake cijene piše **Bazna cijena (datum): iznos**.
   - **Private coaching** („Jedan na jedan s trenerom“) – individualni treninzi uživo, 60 do 75 minuta, broj treninga i raspored po dogovoru. Cijena: **Cijena po dogovoru**.
+- **Cjenici** (poveznica u podnožju, adresa `/cjenici`) – cjenici paketa treninga iz zadnjih 30 dana, najnoviji (oznaka **Važeći**) prvi, s vremenom i razlogom objave. **Preuzmi CSV** preuzima cjenik (otvara se u Excelu): paket, šifra, broj treninga, cijena, cijena po treningu, najniža cijena u zadnjih 30 dana i bazna cijena. Novi cjenik objavljuje se svako jutro i pri svakoj promjeni cijene.
 - **Kako počinjemo** – tri koraka: Pošaljite upit → Javljamo vam se → Trenirate uz aplikaciju.
 - **Iskustva** („Što kažu naši klijenti“) – izjave klijenata. Trenutačno su to samo primjeri označeni „Primjer izjave“ i prikazuju se samo na testnoj verziji.
 - **Česta pitanja** („Odgovori prije prvog treninga“) – klik na pitanje otvara odgovor (prethodno iskustvo, razlika online/private, početak, što treba za online coaching, prehrana, promjena i otkazivanje termina).
@@ -778,19 +780,6 @@ Webshop (shop.apex-performance.fit) vodi se iz izbornika **Webshop**, vidljivog 
 8. Nakon spremanja dodajte **Slike** (JPEG, PNG ili WebP do 5 MB; prva slika je glavna, strelicama mijenjate redoslijed).
 
 Stupac **U shopu** pokazuje je li proizvod **Prikazan** ili **Skriven**. **Obriši** uklanja proizvod iz shopa (postojeće narudžbe ga zadržavaju).
-
-#### Bazna cijena i dnevni cjenik
-
-Shop svaki dan u 7:30 sam objavljuje **cjenik** svih proizvoda prikazanih u shopu (CSV datoteka za Excel), i to ponovno čim spremite proizvod s novom cijenom, dodate ga ili obrišete. Kupci cjenike zadnjih 30 dana preuzimaju na stranici **Cjenici** u shopu (poveznica je u podnožju).
-
-U formi proizvoda, pod **Cjenik**, upišite:
-
-- **Bazna cijena** – cijena proizvoda na dan bazne cijene; shop je prikazuje uz cijenu („Bazna cijena (datum): …”). Ako je ostavite praznom, ne prikazuje se.
-- **Šifra proizvoda** – ako je prazna, u cjenik ide adresa proizvoda velikim slovima.
-- **Barkod** – po želji.
-- **Marka** – ako je prazna, piše se „Apex Performance”.
-
-Gumb **Objavi cjenik** (iznad popisa proizvoda) odmah objavljuje novi cjenik, npr. nakon što upišete bazne cijene svim proizvodima.
 
 #### Narudžbe
 
