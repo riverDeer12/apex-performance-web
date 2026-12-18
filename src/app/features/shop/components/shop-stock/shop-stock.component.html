@@ -49,7 +49,7 @@
     <ng-template #body let-row>
         <tr>
             <td>
-                <img *ngIf="row.imageId; else noImage" [src]="shopService.imageUrl(row.imageId)" alt=""
+                <img loading="lazy" *ngIf="row.imageId; else noImage" [src]="shopService.imageUrl(row.imageId)" alt=""
                      class="w-10 h-10 object-cover rounded" />
                 <ng-template #noImage>
                     <div class="w-10 h-10 rounded bg-surface-100 dark:bg-surface-800"></div>

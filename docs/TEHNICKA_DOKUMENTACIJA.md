@@ -419,6 +419,22 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
   mobitelu `staticMenuMobileActive`.
 - Javne stranice (login, registracija, reset lozinke, not-found, forbidden, error) koriste
   `AppFloatingConfigurator` (plutajući prekidač teme/jezika).
+- Brand plava `#0034c4` postavljena je u `src/theme-overrides.scss`. U tamnoj temi (`:root.app-dark`)
+  primarna boja je svjetlija `#6d91ff` s tamnim tekstom na ispunjenim gumbima, jer je `#0034c4` na
+  tamnoj podlozi oko 2:1 (WCAG AA traži 4,5:1).
+
+### 4.4a Pristupačnost (pravila za nove ekrane)
+
+- Gumb samo s ikonom uvijek dobiva ime: `[ariaLabel]="'a11y.edit' | translate"` (ključevi `a11y.*`:
+  details, edit, delete, close, approve, decline, toggleActive, expand, move…, darkMode, colors, menu,
+  moreActions), a obični `<button>` `[attr.aria-label]`.
+- `p-password` i `p-checkbox` dobivaju `inputId`, a `<label for>` pokazuje na njega (ne na `id` komponente).
+- Svaka stranica ima `<main>` i jedan `h1` (na stranicama prijave vizualno skriven, `sr-only`).
+- Zum je dopušten (`index.html` bez `maximum-scale`/`user-scalable=no`); da se iOS ne bi zumirao na
+  fokus, polja na mobitelu imaju 16px (`styles.scss`).
+- `TranslationService` postavlja `<html lang>` na odabrani jezik.
+- Stranice grešaka (`not-found`, `error`, `forbidden`) su prevedene (`error.*`) i vode na `/`.
+- Slike ispod prvog ekrana imaju `loading="lazy"`.
 
 ### 4.5 Ostalo u `layout/`
 

@@ -66,7 +66,7 @@
                 <span *ngIf="!training.heartRate" class="text-muted-color">–</span>
             </td>
             <td *ngIf="!isClient">
-                <p-checkbox *ngIf="canManageTrainings; else completionTag" [binary]="true"
+                <p-checkbox *ngIf="canManageTrainings; else completionTag" [binary]="true" [ariaLabel]="'trainings.completed' | translate"
                             [(ngModel)]="training.isCompleted"
                             (onChange)="toggleCompleted(training, $event.checked)" />
                 <ng-template #completionTag>
@@ -75,10 +75,10 @@
                 </ng-template>
             </td>
             <td class="flex">
-                <p-button (click)="openDetailsDialog(training)" class="mr-2" icon="pi pi-eye" severity="secondary"
+                <p-button [ariaLabel]="'a11y.details' | translate" (click)="openDetailsDialog(training)" class="mr-2" icon="pi pi-eye" severity="secondary"
                           [outlined]="true" />
                 <ng-container *ngIf="canManageTrainings">
-                    <p-button (click)="openUpdateDialog(training)" class="mr-2" icon="pi pi-pencil"
+                    <p-button [ariaLabel]="'a11y.edit' | translate" (click)="openUpdateDialog(training)" class="mr-2" icon="pi pi-pencil"
                               severity="secondary" [outlined]="true" />
                     <p-button (click)="openCopyDialog(training)" class="mr-2" icon="pi pi-copy"
                               severity="secondary" [outlined]="true"
@@ -86,7 +86,7 @@
                     <p-button (click)="openSaveAsTemplateDialog(training)" class="mr-2" icon="pi pi-bookmark"
                               severity="secondary" [outlined]="true"
                               [pTooltip]="'trainingTemplates.saveAsTemplate' | translate" tooltipPosition="top" />
-                    <p-button (click)="confirmDelete(training)" icon="pi pi-trash" severity="danger"
+                    <p-button [ariaLabel]="'a11y.delete' | translate" (click)="confirmDelete(training)" icon="pi pi-trash" severity="danger"
                               [outlined]="true" />
                 </ng-container>
             </td>

@@ -41,9 +41,10 @@ import { AppointmentLocationFormComponent } from '../../../features/appointments
 import { ClientGoalFormComponent } from '../../../features/client-goals/components/client-goal-form/client-goal-form.component';
 import { WorkoutFormComponent } from '../../../features/workouts/components/workout-form/workout-form.component';
 
+import { TranslatePipe } from "../../../i18n/translate.pipe";
 @Component({
   selector: "app-dialog-form",
-  imports: [
+  imports: [TranslatePipe, 
     CommonModule,
     DialogModule,
     ButtonModule,

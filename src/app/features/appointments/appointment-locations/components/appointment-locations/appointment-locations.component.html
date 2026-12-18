@@ -62,9 +62,9 @@
             </td>
             <td>
                 <div class="flex">
-                    <p-button (click)="openUpdateDialog(location)" class="mr-2" icon="pi pi-pencil"
+                    <p-button [ariaLabel]="'a11y.edit' | translate" (click)="openUpdateDialog(location)" class="mr-2" icon="pi pi-pencil"
                               severity="secondary" [outlined]="true"/>
-                    <p-button (click)="confirmDelete(location)" icon="pi pi-trash" severity="danger" [outlined]="true"/>
+                    <p-button [ariaLabel]="'a11y.delete' | translate" (click)="confirmDelete(location)" icon="pi pi-trash" severity="danger" [outlined]="true"/>
                 </div>
             </td>
         </tr>

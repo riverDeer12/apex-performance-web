@@ -12,7 +12,7 @@ import { UserPictureService, initialsOf } from "./user-picture.service";
         <span class="user-avatar" [style.width]="size()" [style.height]="size()" [style.font-size]="fontSize()"
               [attr.title]="name()" aria-hidden="true">
             @if (picture(); as src) {
-                <img [src]="src" alt=""/>
+                <img loading="lazy" [src]="src" alt=""/>
             } @else {
                 {{ initials() }}
             }

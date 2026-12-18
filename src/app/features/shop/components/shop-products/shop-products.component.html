@@ -26,7 +26,7 @@
     <ng-template #body let-product>
         <tr>
             <td>
-                <img *ngIf="product.imageIds.length; else noImage" [src]="shopService.imageUrl(product.imageIds[0])"
+                <img loading="lazy" *ngIf="product.imageIds.length; else noImage" [src]="shopService.imageUrl(product.imageIds[0])"
                      alt="" class="w-12 h-12 object-cover rounded" />
                 <ng-template #noImage>
                     <div class="w-12 h-12 rounded bg-surface-100 dark:bg-surface-800 flex items-center justify-center">
@@ -155,14 +155,14 @@
                 <div class="flex flex-wrap gap-3">
                     <div *ngFor="let imageId of editing.imageIds; let i = index; let last = last"
                          class="flex flex-col items-center gap-1">
-                        <img [src]="shopService.imageUrl(imageId)" alt="" class="w-24 h-24 object-cover rounded border"
+                        <img loading="lazy" [src]="shopService.imageUrl(imageId)" alt="" class="w-24 h-24 object-cover rounded border"
                              [class.border-primary]="i === 0" [class.border-2]="i === 0" />
                         <div class="flex">
-                            <p-button type="button" icon="pi pi-arrow-left" [text]="true" size="small" [disabled]="i === 0"
+                            <p-button [ariaLabel]="'a11y.moveLeft' | translate" type="button" icon="pi pi-arrow-left" [text]="true" size="small" [disabled]="i === 0"
                                       (click)="moveImage(i, -1)" />
                             <p-button type="button" icon="pi pi-trash" [text]="true" size="small" severity="danger"
                                       (click)="deleteImage(imageId)" [ariaLabel]="'shop.delete' | translate" />
-                            <p-button type="button" icon="pi pi-arrow-right" [text]="true" size="small" [disabled]="last"
+                            <p-button [ariaLabel]="'a11y.moveRight' | translate" type="button" icon="pi pi-arrow-right" [text]="true" size="small" [disabled]="last"
                                       (click)="moveImage(i, 1)" />
                         </div>
                     </div>

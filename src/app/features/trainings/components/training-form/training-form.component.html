@@ -91,11 +91,11 @@
                     <input pInputText formControlName="note" class="w-full" />
                 </div>
                 <div class="col-span-12 md:col-span-2 flex gap-1 md:pt-6 justify-end">
-                    <p-button type="button" icon="pi pi-arrow-up" severity="secondary" [text]="true" size="small"
+                    <p-button [ariaLabel]="'a11y.moveUp' | translate" type="button" icon="pi pi-arrow-up" severity="secondary" [text]="true" size="small"
                               [disabled]="i === 0" (click)="moveExercise(i, -1)" />
-                    <p-button type="button" icon="pi pi-arrow-down" severity="secondary" [text]="true" size="small"
+                    <p-button [ariaLabel]="'a11y.moveDown' | translate" type="button" icon="pi pi-arrow-down" severity="secondary" [text]="true" size="small"
                               [disabled]="i === exercises.length - 1" (click)="moveExercise(i, 1)" />
-                    <p-button type="button" icon="pi pi-trash" severity="danger" [text]="true" size="small"
+                    <p-button [ariaLabel]="'a11y.delete' | translate" type="button" icon="pi pi-trash" severity="danger" [text]="true" size="small"
                               (click)="removeExercise(i)" />
                 </div>
                 <div class="col-span-12 flex flex-wrap items-center gap-4">

@@ -10,8 +10,8 @@
                    id="username-input">{{ "common.required" | translate }}</small>
         </div>
         <div *ngIf="type == formType.Create" class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="password">{{ "common.password" | translate }}</label>
-            <p-password id="password" formControlName="password" [toggleMask]="true"
+            <label for="passwordInput">{{ "common.password" | translate }}</label>
+            <p-password id="password" inputId="passwordInput" formControlName="password" [toggleMask]="true"
                         [fluid]="true" [feedback]="false"></p-password>
             <small class="p-error"
                    *ngIf="validationService.hasErrors(form, 'password', 'required')"
@@ -21,8 +21,8 @@
                    id="password-length">{{ "errors.1003" | translate }}</small>
         </div>
         <div *ngIf="type == formType.Create" class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="confirmPassword">{{ "common.confirmPassword" | translate }}</label>
-            <p-password id="confirmPassword" formControlName="confirmPassword" [toggleMask]="true"
+            <label for="confirmPasswordInput">{{ "common.confirmPassword" | translate }}</label>
+            <p-password id="confirmPassword" inputId="confirmPasswordInput" formControlName="confirmPassword" [toggleMask]="true"
                         [fluid]="true" [feedback]="false"></p-password>
             <small class="p-error"
                    *ngIf="validationService.hasErrors(form, 'confirmPassword', 'required')"

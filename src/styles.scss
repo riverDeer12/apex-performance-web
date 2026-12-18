@@ -156,3 +156,13 @@ h1, h2, h3, h4, h5, h6,
         font-size: 1.25rem;
     }
 }
+
+// Zoom is allowed (WCAG 1.4.4), so phones would zoom in on a field smaller than 16px when it
+// gets focus; fields on phones are 16px.
+@media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
+}
