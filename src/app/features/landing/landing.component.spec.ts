@@ -22,6 +22,11 @@ describe("LandingComponent", () => {
 
   const element = () => fixture.nativeElement as HTMLElement;
 
+  const isFormOnScreen = () => {
+    const form = document.getElementById("upit")?.getBoundingClientRect();
+    return !!form && form.top < window.innerHeight && form.bottom > 0;
+  };
+
   beforeEach(() => {
     localStorage.removeItem("session");
     localStorage.setItem("lang", "hr");
@@ -77,6 +82,27 @@ describe("LandingComponent", () => {
 
   it("links the price lists in the footer", () => {
     expect(element().querySelector('a[href="/cjenici"]')).not.toBeNull();
+  });
+
+  it("shows the inquiry button at the bottom only past the hero, not over the form or the cookie banner", () => {
+    localStorage.setItem("cookie-consent", "rejected");
+    component.cookieConsent.choice.set("rejected");
+    expect(component.showStickyCta()).toBeFalse();
+
+    spyOnProperty(window, "scrollY").and.returnValue(800);
+    component.onScroll();
+    expect(component.showStickyCta()).toBe(!isFormOnScreen());
+
+    component.cookieConsent.reopen();
+    expect(component.showStickyCta()).toBeFalse();
+    localStorage.removeItem("cookie-consent");
+  });
+
+  it("offers the cookie settings in the footer", () => {
+    component.cookieConsent.choice.set("accepted");
+    const button = [...element().querySelectorAll(".footer button")].find((x) => x.textContent?.includes("Postavke kolačića"));
+    (button as HTMLButtonElement).click();
+    expect(component.cookieConsent.choice()).toBeNull();
   });
 
   it("shows the FAQ", () => {

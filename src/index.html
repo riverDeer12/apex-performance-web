@@ -7,8 +7,37 @@
     <base href="/" />
     <meta name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <link rel="preconnect" href="https://primefaces.org" />
-    <link href="https://fonts.cdnfonts.com/css/lato" rel="stylesheet" />
+    <link rel="canonical" href="https://apex-performance.fit/" />
+
+    <!-- Link previews (WhatsApp, Facebook, Instagram, LinkedIn, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Apex Performance" />
+    <meta property="og:locale" content="hr_HR" />
+    <meta property="og:url" content="https://apex-performance.fit/" />
+    <meta property="og:title" content="Apex Performance – trening po mjeri vašeg cilja" />
+    <meta property="og:description" content="Online i private coaching s trenerom i Apex aplikacijom. Pošaljite upit za trening." />
+    <meta property="og:image" content="https://apex-performance.fit/assets/images/landing/og-apex-performance.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Trener Apex Performancea i natpis Trening po mjeri vašeg cilja" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- For Google: who the business is (address and opening hours follow once confirmed) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Apex Performance",
+        "url": "https://apex-performance.fit/",
+        "logo": "https://apex-performance.fit/assets/icons/apple-touch-icon.png",
+        "description": "Online i private coaching s trenerom i Apex aplikacijom.",
+        "sameAs": ["https://apps.apple.com/hr/app/apex-performance-fit/id6767208005"]
+    }
+    </script>
+
+    <!-- Body font, self-hosted (assets/fonts/lato) -->
+    <link rel="preload" href="assets/fonts/lato/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/fonts/lato/lato.css" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/icons/favicon-96x96.png" sizes="96x96" />
@@ -18,8 +47,8 @@
     <meta name="apple-mobile-web-app-title" content="Apex" />
     <link rel="manifest" href="assets/icons/site.webmanifest" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SG4V1CW8PK"></script>
+    <!-- Google Analytics, loaded only after the visitor accepted analytics cookies
+         (CookieConsentService; choice kept in localStorage "cookie-consent"). -->
     <script>
         window.dataLayer = window.dataLayer || [];
 
@@ -27,9 +56,22 @@
             dataLayer.push(arguments);
         }
 
-        gtag('js', new Date());
+        window.apexLoadAnalytics = function () {
+            if (window.apexAnalyticsLoaded) return;
+            window.apexAnalyticsLoaded = true;
 
-        gtag('config', 'G-SG4V1CW8PK');
+            var script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=G-SG4V1CW8PK';
+            document.head.appendChild(script);
+
+            gtag('js', new Date());
+            gtag('config', 'G-SG4V1CW8PK');
+        };
+
+        try {
+            if (localStorage.getItem('cookie-consent') === 'accepted') window.apexLoadAnalytics();
+        } catch (e) {}
     </script>
     <!-- Heading font (Michroma, Eurostile Bold Extended style) -->
     <link rel="stylesheet" href="assets/fonts/michroma/michroma.css" />

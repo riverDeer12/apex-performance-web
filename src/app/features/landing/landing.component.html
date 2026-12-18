@@ -246,6 +246,13 @@
 
     </main>
 
+    @if (showStickyCta()) {
+        <div class="sticky-cta">
+            <button type="button" class="button" (click)="ask(program())">{{ "landing.stickyCta" | translate }}
+                <span aria-hidden="true">→</span></button>
+        </div>
+    }
+
     <footer class="footer">
         <div class="wrap footer-inner">
             <div class="brand light">
@@ -255,6 +262,7 @@
             <nav class="footer-links">
                 <a [href]="privacyPolicy()" target="_blank" rel="noopener">{{ "landing.form.privacy" | translate }}</a>
                 <a routerLink="/cjenici">{{ "landing.priceLists" | translate }}</a>
+                <button type="button" class="link-button" (click)="cookieConsent.reopen()">{{ "cookies.settings" | translate }}</button>
                 <a routerLink="/authentication/login">{{ "landing.login" | translate }}</a>
             </nav>
             <p class="copy">© {{ year }} Apex Performance. {{ "landing.footer.rights" | translate }}</p>
