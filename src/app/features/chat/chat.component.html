@@ -117,7 +117,7 @@
                                         [attr.aria-label]="'chat.image' | translate"
                                         (click)="imageUrl(message) === null ? reloadImage(message) : openImage(message)"
                                     >
-                                        <img *ngIf="imageUrl(message) as url" [src]="url" [alt]="'chat.image' | translate" />
+                                        <img loading="lazy" *ngIf="imageUrl(message) as url" [src]="url" [alt]="'chat.image' | translate" />
                                         <i *ngIf="imageUrl(message) === undefined" class="pi pi-spin pi-spinner"></i>
                                         <span *ngIf="imageUrl(message) === null" class="text-sm">
                                             <i class="pi pi-image mr-1"></i>{{ "chat.imageLoadFailed" | translate }}

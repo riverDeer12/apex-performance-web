@@ -70,12 +70,12 @@
                 {{ (administrator.isDeleted ? 'common.inactive' : 'common.active') | translate }}
             </td>
             <td class="flex">
-                <p-button (click)="openInfoDialog(administrator)" class="mr-2" icon="pi pi-info-circle" severity="secondary"
+                <p-button [ariaLabel]="'a11y.details' | translate" (click)="openInfoDialog(administrator)" class="mr-2" icon="pi pi-info-circle" severity="secondary"
                           [outlined]="true"/>
-                <p-button (click)="openUpdateDialog(administrator)" class="mr-2" icon="pi pi-pencil"
+                <p-button [ariaLabel]="'a11y.edit' | translate" (click)="openUpdateDialog(administrator)" class="mr-2" icon="pi pi-pencil"
                           severity="secondary"
                           [outlined]="true"/>
-                <p-button (click)="confirmDelete(administrator)" icon="pi pi-trash" severity="danger"
+                <p-button [ariaLabel]="'a11y.delete' | translate" (click)="confirmDelete(administrator)" icon="pi pi-trash" severity="danger"
                           [outlined]="true"/>
             </td>
         </tr>

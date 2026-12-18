@@ -48,6 +48,8 @@ export class TranslationService {
         localStorage.setItem(STORAGE_KEY, this.language());
       } catch {
       }
+      // Screen readers and the browser's translation read the page in its real language.
+      document.documentElement.lang = this.language();
     });
   }
 

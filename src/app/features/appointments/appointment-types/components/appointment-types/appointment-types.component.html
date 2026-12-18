@@ -36,7 +36,7 @@
                 {{ appointmentType.name }}
             </td>
             <td class="flex">
-                <p-button (click)="openUpdateDialog(appointmentType)" class="mr-2" icon="pi pi-pencil"
+                <p-button [ariaLabel]="'a11y.edit' | translate" (click)="openUpdateDialog(appointmentType)" class="mr-2" icon="pi pi-pencil"
                           severity="secondary"
                           [outlined]="true"/>
             </td>

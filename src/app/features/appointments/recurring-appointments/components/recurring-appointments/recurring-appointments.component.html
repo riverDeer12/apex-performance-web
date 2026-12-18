@@ -89,11 +89,11 @@
                 {{ recurringAppointment.status ? ('common.active' | translate) : ('common.inactive' | translate) }}
             </td>
             <td class="flex">
-                <p-button (click)="changeActivity(recurringAppointment)"
+                <p-button [ariaLabel]="'a11y.toggleActive' | translate" (click)="changeActivity(recurringAppointment)"
                           [icon]=" recurringAppointment.status ? 'pi pi-eye' : 'pi pi-eye-slash'"
                           severity="primary"
                           [outlined]="true" />
-                <p-button *ngIf="userCanCreateRecurringAppointment"
+                <p-button [ariaLabel]="'a11y.edit' | translate" *ngIf="userCanCreateRecurringAppointment"
                           class="ml-2" (click)="openUpdateDialog(recurringAppointment)"
                           icon="pi pi-pencil"
                           severity="primary"

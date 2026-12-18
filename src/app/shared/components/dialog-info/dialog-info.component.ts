@@ -9,9 +9,10 @@ import {ActionType} from "../../../enums/action-type";
 import {KeyValueDisplayComponent} from "../key-value-display/key-value-display.component";
 import {HelperService} from "../../services/helper.service";
 
+import {TranslatePipe} from "../../../i18n/translate.pipe";
 @Component({
     selector: 'app-dialog-info',
-    imports: [
+    imports: [TranslatePipe, 
         CommonModule,
         Button,
         KeyValueDisplayComponent

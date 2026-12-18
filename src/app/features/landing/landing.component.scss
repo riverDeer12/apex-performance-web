@@ -7,7 +7,7 @@
     --tint: #d5dae9;
     --tint-soft: #e8ebf4;
     --ink: #12151c;
-    --muted: #6b7180;
+    --muted: #5f6573;
     --line: #e4e3df;
     --background: #f2f1ee;
     --heading: "Michroma", "Arial Black", Arial, sans-serif;
@@ -951,6 +951,10 @@ textarea {
 
     a {
         color: #fff;
+        // At least 24px tall to tap (WCAG 2.5.8).
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
     }
 }
 

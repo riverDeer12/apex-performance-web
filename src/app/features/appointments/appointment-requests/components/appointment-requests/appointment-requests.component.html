@@ -52,11 +52,11 @@
     <ng-template #body let-appointmentRequest>
         <tr>
             <td>
-                <p-button
+                <p-button [ariaLabel]="'a11y.approve' | translate"
                         *ngIf="areActionsEnabled(appointmentRequest)"
                         (click)="approve(appointmentRequest)" class="mr-2" icon="pi pi-check" severity="success"
                         [outlined]="true"/>
-                <p-button
+                <p-button [ariaLabel]="'a11y.decline' | translate"
                         *ngIf="areActionsEnabled(appointmentRequest)"
                         (click)="decline(appointmentRequest)" class="mr-2" icon="pi pi-times"
                         severity="danger"

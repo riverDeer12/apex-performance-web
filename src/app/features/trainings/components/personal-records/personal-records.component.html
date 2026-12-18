@@ -30,7 +30,7 @@
     <ng-template #body let-exercise let-expanded="expanded">
         <tr>
             <td>
-                <p-button type="button" [pRowToggler]="exercise" [text]="true" [rounded]="true" severity="secondary"
+                <p-button [ariaLabel]="'a11y.expand' | translate" type="button" [pRowToggler]="exercise" [text]="true" [rounded]="true" severity="secondary"
                           [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'" />
             </td>
             <td class="font-semibold">{{ exercise.name }}</td>

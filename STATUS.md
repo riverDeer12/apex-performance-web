@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-18
 
 ## Zadnje isporučeno
+- 2026-12-18 Pristupačnost i tema (Impeccable audit): čitljiva plava u tamnoj temi, oznake polja i gumba s ikonom, zum, jezik stranice, prevedene stranice grešaka, main/h1, lazy slike
 - 2026-12-18 Dodan dizajnerski skill Impeccable (.claude/skills/impeccable) za pregled i doradu sučelja
 - 2026-12-17 Klijent private coachinga bez kredita i bez nadolazećeg termina vidi samo profil, ostalo je zaključano s porukom da će biti dostupno nakon nadoplate kredita
 - 2026-12-16 Klijenti i Treneri: gumb „Ponovno pošalji pristupne podatke” (novi mail s linkom za lozinku kad je stari istekao ili je mail izgubljen)
 - 2026-12-16 Radni tijek: svaka izmjena odmah ide na test pa na produkciju, bez skupljanja
 - 2026-12-16 Radni tijek: grane koje su već mergane u production brišu se same (lokalno i na GitHubu)
-- 2026-12-16 Paket od 10 treninga 320 € (bilo 300 €) na naslovnoj; Pravila suradnje v1.3 (PDF hr, en, it, de), vrijede kad API prijeđe na v1.3
 
 ## Čeka
 - Zaključavanje klijenta bez kredita u iOS i Android aplikaciji (sljedeća izdanja); do tada je zaključano samo na webu.

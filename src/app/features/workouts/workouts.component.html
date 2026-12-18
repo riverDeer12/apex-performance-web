@@ -75,7 +75,7 @@
     <ng-template #body let-workout>
         <tr>
             <td>
-                <img *ngIf="workout.thumbnailUrl" class="workout-thumbnail"
+                <img loading="lazy" *ngIf="workout.thumbnailUrl" class="workout-thumbnail"
                      [src]="workout.thumbnailUrl" [alt]="workout.displayName" loading="lazy" />
             </td>
             <td>
@@ -115,10 +115,10 @@
                 <span *ngIf="!workout.videoUrl" class="text-muted-color">{{ "workouts.noVideo" | translate }}</span>
             </td>
             <td class="flex" *ngIf="canManageWorkouts">
-                <p-button (click)="openUpdateDialog(workout)" class="mr-2" icon="pi pi-pencil"
+                <p-button [ariaLabel]="'a11y.edit' | translate" (click)="openUpdateDialog(workout)" class="mr-2" icon="pi pi-pencil"
                           severity="secondary"
                           [outlined]="true" />
-                <p-button (click)="confirmDelete(workout)" icon="pi pi-trash" severity="danger"
+                <p-button [ariaLabel]="'a11y.delete' | translate" (click)="confirmDelete(workout)" icon="pi pi-trash" severity="danger"
                           [outlined]="true" />
             </td>
         </tr>

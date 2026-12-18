@@ -162,6 +162,8 @@ Izbor se pamti u pregledniku i vrijedi i pri sljedećem otvaranju.
 
 Kliknite ikonu **sunca / mjeseca** u gornjoj traci (ili gore desno na stranici za prijavu i na naslovnoj stranici). Tema se mijenja odmah.
 
+U tamnoj temi poveznice i gumbi su svjetlije plave boje, da budu čitljivi na tamnoj podlozi. Stranicu možete povećati i na mobitelu (zum s dva prsta).
+
 ### 2.8 Obavijesti (zvono)
 
 Ikona **zvona** u gornjoj traci prikazuje **Obavijesti** – iste obavijesti koje primate u mobilnoj aplikaciji (npr. o terminima i zahtjevima). Broj na zvonu pokazuje nepročitane obavijesti.

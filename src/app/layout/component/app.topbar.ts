@@ -32,6 +32,7 @@ import { NotificationsBellComponent } from "../../features/notifications/compone
       <button
         class="layout-menu-button layout-topbar-action"
         (click)="layoutService.onMenuToggle()"
+        [attr.aria-label]="'a11y.menu' | translate"
       >
         <i class="pi pi-bars"></i>
       </button>
@@ -60,6 +61,7 @@ import { NotificationsBellComponent } from "../../features/notifications/compone
             leaveToClass="hidden"
             leaveActiveClass="animate-fadeout"
             [hideOnOutsideClick]="true"
+            [attr.aria-label]="'a11y.colors' | translate"
           >
             <i class="pi pi-palette"></i>
           </button>
@@ -70,6 +72,7 @@ import { NotificationsBellComponent } from "../../features/notifications/compone
           type="button"
           class="layout-topbar-action"
           (click)="toggleDarkMode()"
+          [attr.aria-label]="'a11y.darkMode' | translate"
         >
           <i
             class="mx-2"
@@ -92,6 +95,7 @@ import { NotificationsBellComponent } from "../../features/notifications/compone
         leaveToClass="hidden"
         leaveActiveClass="animate-fadeout"
         [hideOnOutsideClick]="true"
+        [attr.aria-label]="'a11y.moreActions' | translate"
       >
         <i class="pi pi-ellipsis-v"></i>
       </button>

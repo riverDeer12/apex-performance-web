@@ -7,6 +7,7 @@ import { AppFloatingConfigurator } from "../../../../layout/component/app.floati
 import { ValidationService } from "../../../../shared/services/validation.service";
 import { ResetPasswordFormComponent } from "../reset-password-form/reset-password-form.component";
 import { RedirectType } from "../../../../enums/redirect-type";
+import { TranslatePipe } from "../../../../i18n/translate.pipe";
 
 @Component({
   selector: "app-reset-password",
@@ -15,6 +16,7 @@ import { RedirectType } from "../../../../enums/redirect-type";
     AppFloatingConfigurator,
     ReactiveFormsModule,
     ResetPasswordFormComponent,
+    TranslatePipe,
   ],
   providers: [MessageService],
   templateUrl: "./reset-password.component.html",

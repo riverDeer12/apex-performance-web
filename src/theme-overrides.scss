@@ -15,3 +15,13 @@
     --p-primary-800: #001f6d !important;
     --p-primary-900: #00184f !important;
 }
+
+// Dark mode: the brand blue (#0034c4) is too dark on the dark surfaces (about 2:1), so links,
+// outlined buttons and primary text use a lighter tone of it, with dark text on filled buttons
+// (about 6.8:1 both ways).
+:root.app-dark {
+    --p-primary-color: #6d91ff !important;
+    --p-primary-contrast-color: #09090b !important;
+    --p-primary-hover-color: #9ab3ff !important;
+    --p-primary-active-color: #c7d4ff !important;
+}

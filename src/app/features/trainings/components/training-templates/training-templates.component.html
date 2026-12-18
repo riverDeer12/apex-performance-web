@@ -46,9 +46,9 @@
                               [outlined]="true" [pTooltip]="'trainingTemplates.assign' | translate"
                               tooltipPosition="top" />
                     <ng-container *ngIf="template.canEdit">
-                        <p-button (click)="openUpdateDialog(template)" icon="pi pi-pencil" severity="secondary"
+                        <p-button [ariaLabel]="'a11y.edit' | translate" (click)="openUpdateDialog(template)" icon="pi pi-pencil" severity="secondary"
                                   [outlined]="true" />
-                        <p-button (click)="confirmDelete(template)" icon="pi pi-trash" severity="danger"
+                        <p-button [ariaLabel]="'a11y.delete' | translate" (click)="confirmDelete(template)" icon="pi pi-trash" severity="danger"
                                   [outlined]="true" />
                     </ng-container>
                 </div>

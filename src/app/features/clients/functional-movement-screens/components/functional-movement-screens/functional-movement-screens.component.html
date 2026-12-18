@@ -132,13 +132,13 @@
             <td>{{ functionalMovementScreen.xTest || '-' }}</td>
             <td [title]="functionalMovementScreen.description || ''">{{ functionalMovementScreen.description || '-' }}</td>
             <td class="flex">
-                <p-button (click)="openInfoDialog(functionalMovementScreen)" class="mr-2" icon="pi pi-info-circle"
+                <p-button [ariaLabel]="'a11y.details' | translate" (click)="openInfoDialog(functionalMovementScreen)" class="mr-2" icon="pi pi-info-circle"
                           severity="secondary"
                           [outlined]="true" />
-                <p-button (click)="openUpdateDialog(functionalMovementScreen)" class="mr-2" icon="pi pi-pencil"
+                <p-button [ariaLabel]="'a11y.edit' | translate" (click)="openUpdateDialog(functionalMovementScreen)" class="mr-2" icon="pi pi-pencil"
                           severity="secondary"
                           [outlined]="true" />
-                <p-button (click)="confirmDelete(functionalMovementScreen)" icon="pi pi-trash" severity="danger"
+                <p-button [ariaLabel]="'a11y.delete' | translate" (click)="confirmDelete(functionalMovementScreen)" icon="pi pi-trash" severity="danger"
                           [outlined]="true" />
             </td>
         </tr>

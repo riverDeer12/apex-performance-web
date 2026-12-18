@@ -109,13 +109,13 @@
             <td>{{ bodyMeasurement.calves + 'cm' }}</td>
             <td>{{ bodyMeasurement.glutes + 'cm' }}</td>
             <td class="flex" *ngIf="canManageBodyMeasurements">
-                <p-button (click)="openInfoDialog(bodyMeasurement)" class="mr-2" icon="pi pi-info-circle"
+                <p-button [ariaLabel]="'a11y.details' | translate" (click)="openInfoDialog(bodyMeasurement)" class="mr-2" icon="pi pi-info-circle"
                           severity="secondary"
                           [outlined]="true" />
-                <p-button (click)="openUpdateDialog(bodyMeasurement)" class="mr-2" icon="pi pi-pencil"
+                <p-button [ariaLabel]="'a11y.edit' | translate" (click)="openUpdateDialog(bodyMeasurement)" class="mr-2" icon="pi pi-pencil"
                           severity="secondary"
                           [outlined]="true" />
-                <p-button (click)="confirmDelete(bodyMeasurement)" icon="pi pi-trash" severity="danger"
+                <p-button [ariaLabel]="'a11y.delete' | translate" (click)="confirmDelete(bodyMeasurement)" icon="pi pi-trash" severity="danger"
                           [outlined]="true" />
             </td>
         </tr>
