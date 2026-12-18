@@ -1,4 +1,4 @@
-import { Component, computed, signal } from "@angular/core";
+import { Component, HostListener, computed, signal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { RouterLink } from "@angular/router";
 import { environment } from "../../../environments/environment";
@@ -6,6 +6,7 @@ import { TranslatePipe } from "../../i18n/translate.pipe";
 import { TranslationService } from "../../i18n/translation.service";
 import { Language } from "../../i18n/translations";
 import { RevealDirective } from "./reveal.directive";
+import { CookieConsentService } from "../../core/cookie-consent.service";
 import { LayoutService } from "../../layout/service/layout.service";
 import { AuthenticationService } from "../authentication/services/authentication.service";
 
@@ -84,8 +85,16 @@ export class LandingComponent {
 
     readonly isDark = computed(() => !!this.layoutService.isDarkTheme());
 
+    // Mobile only (CSS): a button to the inquiry form once the hero is scrolled past,
+    // hidden while the form is on screen and while the cookie banner is shown.
+    private readonly pastHero = signal(false);
+    private readonly formInView = signal(false);
+    readonly showStickyCta = computed(() =>
+        this.pastHero() && !this.formInView() && this.cookieConsent.choice() !== null && this.state() !== "sent");
+
     constructor(private http: HttpClient, public translationService: TranslationService,
-                authenticationService: AuthenticationService, private layoutService: LayoutService) {
+                authenticationService: AuthenticationService, private layoutService: LayoutService,
+                public cookieConsent: CookieConsentService) {
         this.isLogged = authenticationService.isUserLogged();
 
         http.get<{ anchorPriceDate: string; packages: TrainingPackage[] }>(
@@ -98,6 +107,13 @@ export class LandingComponent {
             // The prices built in stay shown.
             error: () => {},
         });
+    }
+
+    @HostListener("window:scroll")
+    onScroll(): void {
+        this.pastHero.set(window.scrollY > 600);
+        const form = document.getElementById("upit")?.getBoundingClientRect();
+        this.formInView.set(!!form && form.top < window.innerHeight && form.bottom > 0);
     }
 
     // From a program's button: picks it in the form and scrolls there.

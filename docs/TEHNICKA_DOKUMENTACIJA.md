@@ -75,7 +75,17 @@ Verzije su iz `package.json` (raspon) i instaliranih paketa u `node_modules` (st
   - `provideAnimationsAsync()`
   - `providePrimeNG({ theme: { preset: Lara, options: { darkModeSelector: '.app-dark' } } })`
 - `src/app.component.ts` (`app-root`): globalni `<p-confirmdialog>` i `<p-toast>` (oba `top-center`),
-  `<router-outlet>`, te pokreće `VersionCheckService`.
+  `<router-outlet>`, traku za kolačiće `<app-cookie-consent>`, te pokreće `VersionCheckService`.
+- **Kolačići i Google Analytics:** `index.html` definira `window.apexLoadAnalytics()`, koji tek tada
+  učitava `gtag.js` (G-SG4V1CW8PK). Poziva se pri učitavanju samo ako je u `localStorage`
+  `cookie-consent` = `accepted`, inače ga poziva `CookieConsentService.accept()` (gumb **Prihvati** na
+  traci `CookieConsentComponent`, `src/app/core`). **Odbij** sprema `rejected` i briše `_ga*` kolačiće;
+  **Postavke kolačića** u podnožju naslovnice (`reopen()`) ponovno prikazuje traku.
+- **Fontovi:** Lato (400, 400 italic, 700; latin i latin-ext) i Michroma poslužuju se iz `assets/fonts`
+  (OFL), bez vanjskog servisa; Lato 400 latin se preloada.
+- **Pregled poveznice i Google:** `index.html` ima `canonical`, Open Graph i Twitter oznake (slika
+  `assets/images/landing/og-apex-performance.jpg`, 1200×630) i JSON-LD `Organization`. Kad stigne
+  adresa studija i radno vrijeme, dodaje se `LocalBusiness` (`ExerciseGym`).
 - `src/app/core/version-check.service.ts`: svakih 5 minuta dohvaća `/version.json?t=<timestamp>`
   (`cache: "no-store"`); ako se verzija promijenila u odnosu na onu pri učitavanju, radi
   `window.location.reload()`. Datoteku `version.json` piše deploy workflow (vidi [Deploy](#9-deploy)).
@@ -679,7 +689,8 @@ treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nem
 | 6 | Česta pitanja | 6 pitanja (`landing.faq.q1..6` / `a1..6`) kao `<details>` |
 | 7 | Forma za upit (`id="upit"`) | Vidi 6.2 |
 | 8 | Aplikacija | Poveznice na App Store i Google Play (testna verzija) |
-| 9 | Podnožje | Pravila privatnosti, Cjenici (`/cjenici`), prijava, © godina |
+| 9 | Podnožje | Pravila privatnosti, Cjenici (`/cjenici`), Postavke kolačića, prijava, © godina |
+| – | Gumb za upit (mobitel) | `.sticky-cta` na dnu ekrana (samo ispod 768px) kad je hero prijeđen (`scrollY > 600`), a obrazac `#upit` nije na ekranu i traka za kolačiće nije otvorena (`showStickyCta`) |
 
 Gumbi programa pozivaju `ask(program)`: odabiru program u formi i glatko skrolaju do `#upit`.
 

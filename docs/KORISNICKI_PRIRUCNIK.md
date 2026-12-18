@@ -202,7 +202,11 @@ Javna stranica na adresi https://apex-performance.fit (bez prijave) predstavlja 
 - **Česta pitanja** („Odgovori prije prvog treninga“) – klik na pitanje otvara odgovor (prethodno iskustvo, razlika online/private, početak, što treba za online coaching, prehrana, promjena i otkazivanje termina).
 - **Pošaljite upit** – obrazac za upit (vidi dolje).
 - **Apex aplikacija** – poveznice na App Store (iPhone) i Google Play (Android, testna verzija).
-- **Podnožje** – poveznice **Pravila privatnosti** i **Prijava**.
+- **Podnožje** – poveznice **Pravila privatnosti**, **Cjenici**, **Postavke kolačića** i **Prijava**.
+
+Na mobitelu se, kad se stranica pomakne ispod uvoda, na dnu ekrana pojavi gumb **Pošalji upit** koji vodi na obrazac (skriva se dok je obrazac na ekranu).
+
+**Kolačići:** pri prvom posjetu na dnu stranice pojavi se traka **Kolačići** s gumbima **Prihvati** i **Odbij**. Analitika (Google Analytics) uključuje se samo nakon **Prihvati**; kolačići nužni za rad stranice uvijek su uključeni. Odluku možete promijeniti poveznicom **Postavke kolačića** u podnožju naslovnice.
 
 ### 3.2 Slanje upita (za posjetitelje)
 
