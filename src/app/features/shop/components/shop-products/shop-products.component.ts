@@ -38,6 +38,10 @@ interface ProductForm {
     keywords: Record<string, string>;
     gender: ShopGender | null;
     relatedProductIds: string[];
+    code: string;
+    barcode: string;
+    brand: string;
+    anchorPrice: number | null;
 }
 
 interface RelatedOption {
@@ -75,6 +79,7 @@ export class ShopProductsComponent implements OnInit {
     relatedOptions: RelatedOption[] = [];
     saving = false;
     uploading = false;
+    publishing = false;
 
     constructor(
         public shopService: ShopService,
@@ -127,6 +132,10 @@ export class ShopProductsComponent implements OnInit {
             keywords: this.groupKeywords(product.keywords ?? []),
             gender: product.gender ?? null,
             relatedProductIds: (product.relatedProductIds ?? []).filter((id) => this.products.some((x) => x.id === id)),
+            code: product.code ?? "",
+            barcode: product.barcode ?? "",
+            brand: product.brand ?? "",
+            anchorPrice: product.anchorPrice ?? null,
         };
         this.relatedOptions = this.optionsFor(product.id);
         this.dialogVisible = true;
@@ -162,6 +171,10 @@ export class ShopProductsComponent implements OnInit {
             keywords: this.joinKeywords(this.form.keywords),
             gender: this.form.gender,
             relatedProductIds: this.form.relatedProductIds,
+            code: this.form.code.trim(),
+            barcode: this.form.barcode.trim(),
+            brand: this.form.brand.trim(),
+            anchorPrice: this.form.anchorPrice ?? 0,
         };
 
         const isNew = !this.editing;
@@ -212,6 +225,27 @@ export class ShopProductsComponent implements OnInit {
         if (!this.editing) return;
 
         this.updateImages(this.shopService.deleteImage(this.editing.id, imageId));
+    }
+
+    publishPriceList(): void {
+        if (this.publishing) return;
+
+        this.publishing = true;
+
+        this.shopService.publishPriceList().subscribe({
+            next: (file) => {
+                this.publishing = false;
+                this.messageService.add({
+                    severity: "success",
+                    summary: this.translationService.t("common.success"),
+                    detail: this.translationService.t("shop.priceListPublished") + " " + file.fileName,
+                });
+            },
+            error: (error) => {
+                this.publishing = false;
+                this.error(error);
+            },
+        });
     }
 
     confirmDelete(product: ShopProduct): void {
@@ -278,6 +312,10 @@ export class ShopProductsComponent implements OnInit {
             keywords: {},
             gender: null,
             relatedProductIds: [],
+            code: "",
+            barcode: "",
+            brand: "",
+            anchorPrice: null,
         };
     }
 

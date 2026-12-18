@@ -592,6 +592,9 @@ Administracija webshopa (izbornik: Admin). Sve pod `environment.apiUrl + "/shop/
 - `ShopProductsComponent` – proizvodi s varijantama (veličina, boja) i vlastitim stanjem; slike se
   dodaju nakon spremanja. `GET|POST /products`, `PUT|DELETE /products/{id}`,
   `POST|PUT /products/{id}/images`, `DELETE /products/{id}/images/{imageId}`.
+  Odjeljak **Cjenik** u formi sprema `code`, `barcode`, `brand` i `anchorPrice` (bazna cijena; prazno
+  šalje `0`/`""`, što ih briše), a gumb **Objavi cjenik** zove `POST /price-lists/publish` (dnevni CSV
+  cjenik se inače objavljuje sam u 7:30 i pri promjeni cijene; vidi `SHOP_API.md` u API repou).
 - `ShopOrdersComponent` – narudžbe; plaćene idu u BoxNow paketomat i ovdje se označavaju poslanima.
   `GET /orders`, `PUT /orders/{id}/status`.
 - `ShopStockComponent` – skladište po varijanti, primke/otpisi/inventura i povijest.
