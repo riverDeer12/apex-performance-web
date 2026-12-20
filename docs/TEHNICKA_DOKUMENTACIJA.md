@@ -715,6 +715,10 @@ i označenu privolu (s poveznicom na pravila privatnosti na jeziku posjetitelja)
 
 Pravila privatnosti po jeziku (`PrivacyPolicies`): `assets/documents/privacy_policy_hr.html`,
 `privacy_policy.html` (en), `privacy_policy_it.html`, `privacy_policy_de.html`.
+Točka 5 pravila ("Podaci na vašem uređaju i kolačići") opisuje nužnu pohranu (kolačić prijave, `theme`, jezik,
+`cookie-consent`, `sessionEnded`, `apex-splash`) i Google Analytics uz privolu; mijenja li se što web sprema
+u preglednik ili se dodaje novi alat treće strane, treba ažurirati tu točku u sve 4 verzije i ponovno izraditi
+PDF-ove (Chromium, A4, `printBackground`).
 
 ### 6.3 Primjeri izjava klijenata
 
