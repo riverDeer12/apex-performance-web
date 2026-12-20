@@ -170,7 +170,6 @@ export const it: Record<string, string> = {
     "priceLists.empty": "Non è ancora stato pubblicato alcun listino.",
     "priceLists.latest": "Attuale",
     "priceLists.download": "Scarica CSV",
-    "landing.price.note": "Prezzi in euro; non siamo soggetti a IVA.",
     "landing.price.byArrangement": "Prezzo su accordo",
     "landing.price.byArrangementText": "Programma, numero di allenamenti e prezzo li concordiamo in base al tuo obiettivo e ai tuoi orari.",
     "landing.testimonials": "Esperienze",
