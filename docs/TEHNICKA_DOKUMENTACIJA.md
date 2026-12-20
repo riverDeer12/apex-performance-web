@@ -76,6 +76,9 @@ Verzije su iz `package.json` (raspon) i instaliranih paketa u `node_modules` (st
   - `providePrimeNG({ theme: { preset: Lara, options: { darkModeSelector: '.app-dark' } } })`
 - `src/app.component.ts` (`app-root`): globalni `<p-confirmdialog>` i `<p-toast>` (oba `top-center`),
   `<router-outlet>`, traku za kolačiće `<app-cookie-consent>`, te pokreće `VersionCheckService`.
+  `<p-confirmdialog>` nosi direktivu `ConfirmDialogA11yDirective` (`src/app/core`): PrimeNG stavlja
+  `role="alertdialog"` i na omotač `<p-dialog>` (bez naziva, u stranici i dok je dijalog zatvoren), pa ga
+  direktiva miče; čitač zaslona najavljuje samo pravi prozor, imenovan naslovom (`aria-labelledby`).
 - **Kolačići i Google Analytics:** `index.html` definira `window.apexLoadAnalytics()`, koji tek tada
   učitava `gtag.js` (G-SG4V1CW8PK). Poziva se pri učitavanju samo ako je u `localStorage`
   `cookie-consent` = `accepted`, inače ga poziva `CookieConsentService.accept()` (gumb **Prihvati** na

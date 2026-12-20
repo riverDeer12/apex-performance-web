@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-20
 
 ## Zadnje isporučeno
+- 2026-12-20 Pristupačnost: dijalog za potvrdu čitač zaslona najavljuje jednom, s naslovom (uklonjen neimenovani omotač)
 - 2026-12-20 Naslovnica: gumb „Pišite na WhatsApp” uz obrazac za upit i poveznica u podnožju (razgovor s trenerom, poruka na jeziku stranice)
 - 2026-12-20 Pravila privatnosti (hr, en, it, de, HTML i PDF): točka o kolačićima i Google Analyticsu za web stranicu, R.D.D. voditelj obrade za analitiku; vrijedi od 20. 12. 2026.
 - 2026-12-18 Naslovnica: traka za kolačiće (Google Analytics tek nakon pristanka), gumb Pošalji upit na dnu ekrana na mobitelu, Lato s vlastitog servera, pregled poveznice (Open Graph) i podaci za Google
 - 2026-12-18 Naslovnica: bazna cijena ispod cijene svakog paketa treninga i stranica Cjenici (dnevni CSV cjenici zadnjih 30 dana, poveznica u podnožju); uklonjena polja cjenika iz administracije webshopa
 - 2026-12-18 Pristupačnost i tema (Impeccable audit): čitljiva plava u tamnoj temi, oznake polja i gumba s ikonom, zum, jezik stranice, prevedene stranice grešaka, main/h1, lazy slike
-- 2026-12-18 Dodan dizajnerski skill Impeccable (.claude/skills/impeccable) za pregled i doradu sučelja
 
 ## Čeka
 - Naslovnica: od vlasnika izjave klijenata, okvirna cijena private coachinga, adresa i radno vrijeme studija.
