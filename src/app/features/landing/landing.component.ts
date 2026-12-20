@@ -12,6 +12,9 @@ import { AuthenticationService } from "../authentication/services/authentication
 
 export type InquiryProgram = "OnlineCoaching" | "PrivateCoaching";
 
+// The coach's WhatsApp (international format, digits only) for click-to-chat links.
+export const WhatsAppNumber = "385993544895";
+
 // Privacy policy in the visitor's language; English for the others.
 const PrivacyPolicies: Record<Language, string> = {
     hr: "assets/documents/privacy_policy_hr.html",
@@ -76,6 +79,12 @@ export class LandingComponent {
     readonly year = new Date().getFullYear();
 
     readonly privacyPolicy = computed(() => PrivacyPolicies[this.translationService.language()]);
+
+    // Opens a WhatsApp chat with the coach, the first message prefilled in the visitor's language.
+    readonly whatsApp = computed(() => {
+        this.translationService.language();
+        return `https://wa.me/${WhatsAppNumber}?text=${encodeURIComponent(this.translationService.t("landing.whatsapp.message"))}`;
+    });
 
     readonly valid = computed(() =>
         !!this.name().trim() &&
