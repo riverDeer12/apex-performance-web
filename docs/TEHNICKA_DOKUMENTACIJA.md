@@ -687,9 +687,9 @@ treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nem
 | 4 | Koraci | Tri koraka (`landing.step1..3`) |
 | 5 | Izjave klijenata | Samo ako `showTestimonials` (vidi 6.3) |
 | 6 | Česta pitanja | 6 pitanja (`landing.faq.q1..6` / `a1..6`) kao `<details>` |
-| 7 | Forma za upit (`id="upit"`) | Vidi 6.2 |
+| 7 | Forma za upit (`id="upit"`) | Vidi 6.2; ispod uvoda gumb „Pišite na WhatsApp" (`whatsApp()`) |
 | 8 | Aplikacija | Poveznice na App Store i Google Play (testna verzija) |
-| 9 | Podnožje | Pravila privatnosti, Cjenici (`/cjenici`), Postavke kolačića, prijava, © godina |
+| 9 | Podnožje | Pravila privatnosti, WhatsApp, Cjenici (`/cjenici`), Postavke kolačića, prijava, © godina |
 | – | Gumb za upit (mobitel) | `.sticky-cta` na dnu ekrana (samo ispod 768px) kad je hero prijeđen (`scrollY > 600`), a obrazac `#upit` nije na ekranu i traka za kolačiće nije otvorena (`showStickyCta`) |
 
 Gumbi programa pozivaju `ask(program)`: odabiru program u formi i glatko skrolaju do `#upit`.
@@ -712,6 +712,10 @@ i označenu privolu (s poveznicom na pravila privatnosti na jeziku posjetitelja)
 - **Stanja** (`state`): `idle` → `sending` → `sent` (potvrda + „pošalji novi upit") ili `error`;
   odgovor **429** postavlja `limit` i prikazuje posebnu poruku o previše pokušaja.
 - Gumb za slanje je onemogućen dok forma nije valjana ili dok traje slanje.
+
+WhatsApp: konstanta `WhatsAppNumber` (`385993544895`, trenerov broj) u `landing.component.ts`; `whatsApp()` daje
+`https://wa.me/<broj>?text=<landing.whatsapp.message>` na jeziku stranice. Obična poveznica, bez WhatsAppove
+skripte i kolačića, pa ne treba privolu. Isti broj je u JSON-LD-u (`index.html`, `contactPoint`).
 
 Pravila privatnosti po jeziku (`PrivacyPolicies`): `assets/documents/privacy_policy_hr.html`,
 `privacy_policy.html` (en), `privacy_policy_it.html`, `privacy_policy_de.html`.

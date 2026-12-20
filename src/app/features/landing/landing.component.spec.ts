@@ -84,6 +84,19 @@ describe("LandingComponent", () => {
     expect(element().querySelector('a[href="/cjenici"]')).not.toBeNull();
   });
 
+  it("opens a WhatsApp chat with the coach, the message in the visitor's language", () => {
+    component.setLanguage("hr");
+    fixture.detectChanges();
+    const links = Array.from(element().querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/385993544895?text="]'));
+
+    expect(links.length).toBe(2);
+    expect(decodeURIComponent(links[0].href.split("text=")[1])).toBe("Pozdrav, zanima me trening u Apex Performanceu.");
+
+    component.setLanguage("en");
+    fixture.detectChanges();
+    expect(decodeURIComponent(links[0].href.split("text=")[1])).toContain("Hi, I'm interested");
+  });
+
   it("shows the inquiry button at the bottom only past the hero, not over the form or the cookie banner", () => {
     localStorage.setItem("cookie-consent", "rejected");
     component.cookieConsent.choice.set("rejected");

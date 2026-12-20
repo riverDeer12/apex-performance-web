@@ -200,9 +200,9 @@ Javna stranica na adresi https://apex-performance.fit (bez prijave) predstavlja 
 - **Kako počinjemo** – tri koraka: Pošaljite upit → Javljamo vam se → Trenirate uz aplikaciju.
 - **Iskustva** („Što kažu naši klijenti“) – izjave klijenata. Trenutačno su to samo primjeri označeni „Primjer izjave“ i prikazuju se samo na testnoj verziji.
 - **Česta pitanja** („Odgovori prije prvog treninga“) – klik na pitanje otvara odgovor (prethodno iskustvo, razlika online/private, početak, što treba za online coaching, prehrana, promjena i otkazivanje termina).
-- **Pošaljite upit** – obrazac za upit (vidi dolje).
+- **Pošaljite upit** – obrazac za upit (vidi dolje). Uz obrazac je gumb **Pišite na WhatsApp**: otvara razgovor s trenerom u WhatsAppu (na mobitelu u aplikaciji, na računalu WhatsApp Web), s već upisanom porukom „Pozdrav, zanima me trening u Apex Performanceu.“ koju prije slanja možete promijeniti.
 - **Apex aplikacija** – poveznice na App Store (iPhone) i Google Play (Android, testna verzija).
-- **Podnožje** – poveznice **Pravila privatnosti**, **Cjenici**, **Postavke kolačića** i **Prijava**.
+- **Podnožje** – poveznice **Pravila privatnosti**, **WhatsApp**, **Cjenici**, **Postavke kolačića** i **Prijava**.
 
 Na mobitelu se, kad se stranica pomakne ispod uvoda, na dnu ekrana pojavi gumb **Pošalji upit** koji vodi na obrazac (skriva se dok je obrazac na ekranu).
 
