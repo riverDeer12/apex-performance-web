@@ -193,7 +193,6 @@ Javna stranica na adresi https://apex-performance.fit (bez prijave) predstavlja 
     - 8 treninga – 280 €
     - 10 treninga – 320 €
     - 12 treninga – 360 €
-    - „Cijene su u eurima; nismo u sustavu PDV-a.“
     - Ispod svake cijene piše **Bazna cijena (datum): iznos**.
   - **Private coaching** („Jedan na jedan s trenerom“) – individualni treninzi uživo, 60 do 75 minuta, broj treninga i raspored po dogovoru. Cijena: **Cijena po dogovoru**.
 - **Cjenici** (poveznica u podnožju, adresa `/cjenici`) – cjenici paketa treninga iz zadnjih 30 dana, najnoviji (oznaka **Važeći**) prvi, s vremenom i razlogom objave. **Preuzmi CSV** preuzima cjenik (otvara se u Excelu): paket, šifra, broj treninga, cijena, cijena po treningu, najniža cijena u zadnjih 30 dana i bazna cijena. Novi cjenik objavljuje se svako jutro i pri svakoj promjeni cijene.

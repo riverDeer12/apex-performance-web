@@ -170,7 +170,6 @@ export const de: Record<string, string> = {
     "priceLists.empty": "Es wurde noch keine Preisliste veröffentlicht.",
     "priceLists.latest": "Aktuell",
     "priceLists.download": "CSV herunterladen",
-    "landing.price.note": "Preise in Euro; wir sind nicht umsatzsteuerpflichtig.",
     "landing.price.byArrangement": "Preis nach Vereinbarung",
     "landing.price.byArrangementText": "Programm, Anzahl der Trainings und Preis vereinbaren wir nach Ihrem Ziel und Zeitplan.",
     "landing.testimonials": "Erfahrungen",
