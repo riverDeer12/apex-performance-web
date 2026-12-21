@@ -21,7 +21,7 @@
                     [attr.aria-label]="dayLabel(day)" [attr.aria-pressed]="isSelected(day)"
                     (click)="select(day)">
                 <span class="number text-base" [class.text-muted-color]="index >= 5 && !isToday(day)">{{ day.getDate() }}</span>
-                <span *ngFor="let training of trainingsOf(day).slice(0, 2)" class="entry w-full text-left"
+                <span *ngFor="let training of trainingsOf(day); let position = index" [hidden]="position >= 2" class="entry w-full text-left"
                       [class.done]="isDone(training)" [class.planned]="!isDone(training)">{{ training.name }}</span>
                 <span *ngIf="trainingsOf(day).length > 2" class="text-xs text-muted-color">+{{ trainingsOf(day).length - 2 }}</span>
             </button>

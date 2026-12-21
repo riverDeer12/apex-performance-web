@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from "@angular/core";
+import { Component, DoCheck, EventEmitter, Input, OnChanges, Output } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { Button } from "primeng/button";
 import { TranslatePipe } from "../../../../i18n/translate.pipe";
 import { TranslationService } from "../../../../i18n/translation.service";
 import { Training } from "../../models/training";
 import { dayKey, monthTitle, monthWeeks, weekdayNames } from "./month-calendar";
+
+const NO_TRAININGS: Training[] = [];
 
 // Month calendar of the trainings, Monday first, like the mobile apps:
 // completed and started trainings in blue, planned ones in orange.
@@ -26,39 +28,50 @@ import { dayKey, monthTitle, monthWeeks, weekdayNames } from "./month-calendar";
         .selected:not(.today) .number { background: color-mix(in srgb, var(--p-text-color) 12%, transparent); font-weight: 700; }
     `],
 })
-export class TrainingsCalendarComponent implements OnChanges {
-    @Input() trainings: Training[] = [];
+export class TrainingsCalendarComponent implements OnChanges, DoCheck {
+    @Input() trainings: Training[] | null | undefined = [];
     @Input() selectedDay: Date = new Date();
     @Output() selectedDayChange = new EventEmitter<Date>();
 
     year = new Date().getFullYear();
     month = new Date().getMonth();
+    // Computed only when the month, the trainings or the language change: the
+    // template must get the same arrays on every change detection, new ones
+    // would rebuild the whole grid each time.
+    weeks: (Date | null)[][] = [];
+    weekdays: string[] = [];
+    title = "";
+    private locale = "";
     private byDay = new Map<string, Training[]>();
 
-    constructor(private translationService: TranslationService) {}
+    constructor(private translationService: TranslationService) {
+        this.refreshMonth();
+    }
 
     ngOnChanges(): void {
         this.byDay.clear();
-        for (const training of [...this.trainings].sort((a, b) => a.date.localeCompare(b.date))) {
+        for (const training of [...(this.trainings ?? [])].sort((a, b) => a.date.localeCompare(b.date))) {
             const key = dayKey(new Date(training.date));
             this.byDay.set(key, [...(this.byDay.get(key) ?? []), training]);
         }
+        this.refreshMonth();
     }
 
-    get weeks(): (Date | null)[][] {
-        return monthWeeks(this.year, this.month);
+    ngDoCheck(): void {
+        if (this.translationService.locale() !== this.locale) {
+            this.refreshMonth();
+        }
     }
 
-    get title(): string {
-        return monthTitle(this.year, this.month, this.translationService.locale());
-    }
-
-    get weekdays(): string[] {
-        return weekdayNames(this.translationService.locale());
+    private refreshMonth(): void {
+        this.locale = this.translationService.locale();
+        this.weeks = monthWeeks(this.year, this.month);
+        this.weekdays = weekdayNames(this.locale);
+        this.title = monthTitle(this.year, this.month, this.locale);
     }
 
     trainingsOf(day: Date): Training[] {
-        return this.byDay.get(dayKey(day)) ?? [];
+        return this.byDay.get(dayKey(day)) ?? NO_TRAININGS;
     }
 
     isToday(day: Date): boolean {
@@ -82,12 +95,14 @@ export class TrainingsCalendarComponent implements OnChanges {
         const date = new Date(this.year, this.month + offset, 1);
         this.year = date.getFullYear();
         this.month = date.getMonth();
+        this.refreshMonth();
     }
 
     showToday(): void {
         const today = new Date();
         this.year = today.getFullYear();
         this.month = today.getMonth();
+        this.refreshMonth();
         this.select(today);
     }
 
