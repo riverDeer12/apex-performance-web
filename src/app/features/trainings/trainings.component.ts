@@ -81,17 +81,36 @@ export class TrainingsComponent implements OnInit {
         this.chosenView = value;
     }
 
+    // Same array while the language stays: a new one on every change detection
+    // makes the select button re-render endlessly.
+    private viewOptionsCache: { language: string; options: { label: string; value: TrainingsView; icon: string }[] } | null = null;
+
     get viewOptions(): { label: string; value: TrainingsView; icon: string }[] {
-        return [
-            { label: this.translationService.t("trainings.viewCalendar"), value: "calendar", icon: "pi pi-calendar" },
-            { label: this.translationService.t("trainings.viewTable"), value: "table", icon: "pi pi-list" },
-        ];
+        const language = this.translationService.language();
+        if (this.viewOptionsCache?.language !== language) {
+            this.viewOptionsCache = {
+                language,
+                options: [
+                    { label: this.translationService.t("trainings.viewCalendar"), value: "calendar", icon: "pi pi-calendar" },
+                    { label: this.translationService.t("trainings.viewTable"), value: "table", icon: "pi pi-list" },
+                ],
+            };
+        }
+        return this.viewOptionsCache.options;
     }
 
-    // Trainings of the day chosen in the calendar, by time.
-    get dayTrainings(): Training[] {
+    // Trainings of the day chosen in the calendar, by time; recomputed when the
+    // day or the trainings change.
+    dayTrainings: Training[] = [];
+
+    selectDay(day: Date): void {
+        this.selectedDay = day;
+        this.refreshDayTrainings();
+    }
+
+    private refreshDayTrainings(): void {
         const key = dayKey(this.selectedDay);
-        return (this.trainings ?? [])
+        this.dayTrainings = (this.trainings ?? [])
             .filter((x) => dayKey(new Date(x.date)) === key)
             .sort((a, b) => a.date.localeCompare(b.date));
     }
@@ -238,6 +257,7 @@ export class TrainingsComponent implements OnInit {
     private loadData(): void {
         this.trainingService.getTrainings().subscribe((response: Training[]) => {
             this.trainings = response.map(x => Object.assign(new Training(), x));
+            this.refreshDayTrainings();
         });
     }
 }

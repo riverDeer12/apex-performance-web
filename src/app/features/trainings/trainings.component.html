@@ -15,7 +15,7 @@
 </div>
 
 <ng-container *ngIf="view === 'calendar'">
-    <app-trainings-calendar [trainings]="trainings ?? []" [(selectedDay)]="selectedDay" />
+    <app-trainings-calendar [trainings]="trainings" [selectedDay]="selectedDay" (selectedDayChange)="selectDay($event)" />
 
     <h3 class="mt-5 mb-3 text-lg font-semibold">{{ selectedDay | date: 'dd.MM.yyyy.' }}</h3>
     <p *ngIf="!dayTrainings.length" class="text-muted-color">{{ "trainings.dayEmpty" | translate }}</p>
