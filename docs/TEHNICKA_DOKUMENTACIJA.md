@@ -633,7 +633,16 @@ treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nem
   klijenta za ne-klijente), `TrainingTemplatesComponent` (predlošci trenera, administratori vide sve;
   predložak se dodjeljuje klijentima), `PersonalRecordsComponent` (rekordi koje računa API iz
   završenih treninga).
-- `TrainingService`: `GET|POST /trainings`, `PUT|DELETE /trainings/{id}`, `PUT /trainings/{id}/completion`.
+- Trener prijavljen kao klijent (`profile.isCoachInClientProfile` iz `GET /profile`): u
+  `TrainingsComponent` izbor prikaza **Kalendar** (zadano) / **Tablica**, stupac Status i gumb
+  **Uvezi treninge**. API mu vraća i planirane treninge. `TrainingsCalendarComponent`
+  (`components/trainings-calendar`, mjesec od ponedjeljka, `month-calendar.ts`: `monthWeeks`,
+  `dayKey`, `weekdayNames`, `monthTitle`; plavo odrađeni/u tijeku, narančasto planirani) i
+  `TrainingImportComponent` (`components/training-import`, DynamicDialog: .xlsx/.csv do 5 MB,
+  `.numbers` samo uputa za izvoz, predložak `Apex_predlozak_treninzi.xlsx`, rezultat s brojem
+  uvezenih/preskočenih i greškama po retku; `models/training-import.ts`).
+- `TrainingService`: `GET|POST /trainings`, `PUT|DELETE /trainings/{id}`, `PUT /trainings/{id}/completion`,
+  `POST /trainings/import` (multipart, polje `file`), `GET /trainings/import/template` (blob).
 - `TrainingTemplateService`: `GET|POST /training-templates`, `PUT|DELETE /training-templates/{id}`,
   `POST /training-templates/{id}/assign` (`{ clients, date, notifyClient }`).
 - `PersonalRecordService`: `GET /personal-records` (s parametrima).
@@ -1000,6 +1009,7 @@ npm run test:ci                            # jednom, bez prozora (ChromeHeadless
 | `DefaultInterceptor`: `Authorization` zaglavlje, overlay i `SKIP_LOADER`, 401 (brisanje tokena, `sessionStorage['sessionEnded']`, osim za odjavu), 403 → `forbidden`, 500 → `error`, ostale greške pozivatelju | `interceptors/default.interceptor.spec.ts` |
 | `LayoutService`: spremljena tamna tema primijenjena pri pokretanju, `"light"` pri gašenju | `layout/service/layout.service.spec.ts` |
 | Napredak klijenta: `parseReps` (raspon, decimalni zarez, „30 s"), `toWorkoutPoints`, indeks snage (Epley), najveća težina, treninzi po tjednu, mišićne skupine, serije po skupini bez drop setova, postotna promjena | `features/trainings/components/training-progress/training-progress.spec.ts` |
+| Kalendar i uvoz treninga: `monthWeeks`, `weekdayNames`, `monthTitle`, `trainingImportFileKind`, `trainingImportMessage` | `features/trainings/components/trainings-calendar/month-calendar.spec.ts` |
 | `getTranslation` (rezervni jezici HR → EN, ostali → EN → HR, JSON string) | `features/workouts/models/localized-property.spec.ts` |
 | `getErrorMessage` i `errorCodeMessage` na sva četiri jezika; svaki kod ima tekst u svakom jeziku (i nema viška) | `constants/error-codes.spec.ts` |
 | `describeUserAgent` (preglednik · sustav, mobilne aplikacije) | `features/user-sessions/models/user-session.spec.ts` |

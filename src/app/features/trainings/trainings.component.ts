@@ -22,11 +22,18 @@ import { Training } from "./models/training";
 import { TrainingService } from "./services/training.service";
 import { TrainingDetailsComponent } from "./components/training-details/training-details.component";
 import { UserAvatarComponent } from "../../shared/components/user-avatar/user-avatar.component";
+import { SelectButton } from "primeng/selectbutton";
+import { ProfileService } from "../profile/services/profile.service";
+import { TrainingImportComponent } from "./components/training-import/training-import.component";
+import { TrainingsCalendarComponent } from "./components/trainings-calendar/trainings-calendar.component";
+import { dayKey } from "./components/trainings-calendar/month-calendar";
+
+type TrainingsView = "calendar" | "table";
 
 @Component({
     selector: "app-trainings",
     standalone: true,
-    imports: [UserAvatarComponent, CommonModule, FormsModule, TableModule, Button, Checkbox, Tag, Select, Tooltip, TranslatePipe],
+    imports: [UserAvatarComponent, CommonModule, FormsModule, TableModule, Button, Checkbox, Tag, Select, SelectButton, Tooltip, TranslatePipe, TrainingsCalendarComponent],
     providers: [DialogService],
     templateUrl: "./trainings.component.html",
 })
@@ -40,6 +47,11 @@ export class TrainingsComponent implements OnInit {
 
     selectedCompletion: boolean | null = null;
 
+    // Chosen by the coach in their client profile; until then the calendar.
+    chosenView: TrainingsView | null = null;
+
+    selectedDay = new Date();
+
     constructor(
         private trainingService: TrainingService,
         private dialogService: DialogService,
@@ -47,11 +59,63 @@ export class TrainingsComponent implements OnInit {
         private confirmationService: ConfirmationService,
         private helperService: HelperService,
         private translationService: TranslationService,
+        private profileService: ProfileService,
         authenticationService: AuthenticationService,
     ) {
         const role = authenticationService.getUserRole();
         this.canManageTrainings = role === Roles.Administrator || role === Roles.Coach;
         this.isClient = role === Roles.Client;
+    }
+
+    // A coach logged in to their own client profile also gets their planned
+    // trainings from the API, a month calendar and the import.
+    get isCoachInClientProfile(): boolean {
+        return this.isClient && !!this.profileService.profile()?.isCoachInClientProfile;
+    }
+
+    get view(): TrainingsView {
+        return this.isCoachInClientProfile ? (this.chosenView ?? "calendar") : "table";
+    }
+
+    set view(value: TrainingsView) {
+        this.chosenView = value;
+    }
+
+    get viewOptions(): { label: string; value: TrainingsView; icon: string }[] {
+        return [
+            { label: this.translationService.t("trainings.viewCalendar"), value: "calendar", icon: "pi pi-calendar" },
+            { label: this.translationService.t("trainings.viewTable"), value: "table", icon: "pi pi-list" },
+        ];
+    }
+
+    // Trainings of the day chosen in the calendar, by time.
+    get dayTrainings(): Training[] {
+        const key = dayKey(this.selectedDay);
+        return (this.trainings ?? [])
+            .filter((x) => dayKey(new Date(x.date)) === key)
+            .sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    statusKey(training: Training): string {
+        if (training.isCompleted) return "trainings.completed";
+        return training.startedAt ? "trainings.inProgress" : "trainings.planned";
+    }
+
+    statusSeverity(training: Training): "success" | "info" | "warn" {
+        if (training.isCompleted) return "success";
+        return training.startedAt ? "info" : "warn";
+    }
+
+    openImportDialog(): void {
+        const dialogRef = this.dialogService.open(TrainingImportComponent, {
+            header: this.translationService.t("trainings.import"),
+            modal: true,
+            dismissableMask: true,
+            closable: true,
+            width: "40rem",
+            breakpoints: { "640px": "95vw" },
+        });
+        dialogRef.onClose.subscribe(() => this.loadData());
     }
 
     get completionOptions(): { label: string; value: boolean }[] {

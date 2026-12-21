@@ -1,12 +1,43 @@
 <div class="my-3 flex flex-wrap items-center gap-3">
     <p-button *ngIf="canManageTrainings" (click)="openCreateDialog()" type="button" iconPos="right" icon="pi pi-plus"
               [label]="'trainings.new' | translate" />
-    <!-- Clients only receive completed trainings, so filtering by completion is staff only. -->
-    <p-select *ngIf="!isClient" [(ngModel)]="selectedCompletion" [options]="completionOptions" optionLabel="label" optionValue="value"
+    <p-button *ngIf="isCoachInClientProfile" (click)="openImportDialog()" type="button" iconPos="right" icon="pi pi-upload"
+              [label]="'trainings.import' | translate" data-testid="training-import-open" />
+    <p-selectbutton *ngIf="isCoachInClientProfile" [(ngModel)]="view" [options]="viewOptions" optionLabel="label" optionValue="value"
+                    [allowEmpty]="false" [ariaLabel]="'trainings.view' | translate">
+        <ng-template #item let-option><i [class]="option.icon"></i><span class="ml-2">{{ option.label }}</span></ng-template>
+    </p-selectbutton>
+    <!-- Clients only receive completed and started trainings, so filtering by completion is for staff
+         and for a coach in their own client profile, who also gets the planned ones. -->
+    <p-select *ngIf="(!isClient || isCoachInClientProfile) && view === 'table'" [(ngModel)]="selectedCompletion" [options]="completionOptions" optionLabel="label" optionValue="value"
               [placeholder]="'trainings.allTrainings' | translate" [showClear]="true" styleClass="w-56"
               (onChange)="trainingsTable.filter($event.value, 'isCompleted', 'equals')" />
 </div>
 
+<ng-container *ngIf="view === 'calendar'">
+    <app-trainings-calendar [trainings]="trainings ?? []" [(selectedDay)]="selectedDay" />
+
+    <h3 class="mt-5 mb-3 text-lg font-semibold">{{ selectedDay | date: 'dd.MM.yyyy.' }}</h3>
+    <p *ngIf="!dayTrainings.length" class="text-muted-color">{{ "trainings.dayEmpty" | translate }}</p>
+    <div class="flex flex-col gap-3">
+        <div *ngFor="let training of dayTrainings" class="card p-4 m-0 flex items-center gap-4" data-testid="calendar-day-training">
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-semibold">{{ training.name }}</span>
+                    <p-tag [severity]="statusSeverity(training)" [value]="statusKey(training) | translate" />
+                </div>
+                <div class="text-sm text-muted-color mt-1 truncate">
+                    {{ training.date | date: 'HH:mm' }} · {{ training.exercises.length }} {{ "trainings.exercises" | translate | lowercase }}
+                </div>
+            </div>
+            <p-button [ariaLabel]="'a11y.details' | translate" (click)="openDetailsDialog(training)" icon="pi pi-eye" severity="secondary"
+                      [outlined]="true" />
+        </div>
+    </div>
+</ng-container>
+
+<!-- Hidden rather than removed, so the completion filter above can reach the table. -->
+<div [hidden]="view !== 'table'">
 <p-table
     #trainingsTable
     [value]="trainings"
@@ -43,7 +74,7 @@
             </th>
             <th style="width: 8rem">{{ "trainings.exercises" | translate }}</th>
             <th style="width: 9rem">{{ "trainings.heartRate" | translate }}</th>
-            <th *ngIf="!isClient" pSortableColumn="isCompleted" style="width: 10rem">
+            <th *ngIf="!isClient || isCoachInClientProfile" pSortableColumn="isCompleted" style="width: 10rem">
                 {{ "trainings.completed" | translate }}
                 <p-sortIcon field="isCompleted" />
             </th>
@@ -64,6 +95,9 @@
                     <i class="pi pi-heart-fill text-sm" style="color: #e5484d"></i> {{ heartRate.average }} bpm
                 </span>
                 <span *ngIf="!training.heartRate" class="text-muted-color">–</span>
+            </td>
+            <td *ngIf="isCoachInClientProfile">
+                <p-tag [severity]="statusSeverity(training)" [value]="statusKey(training) | translate" />
             </td>
             <td *ngIf="!isClient">
                 <p-checkbox *ngIf="canManageTrainings; else completionTag" [binary]="true" [ariaLabel]="'trainings.completed' | translate"
@@ -98,3 +132,4 @@
         </tr>
     </ng-template>
 </p-table>
+</div>

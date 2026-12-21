@@ -1,0 +1,39 @@
+<div class="flex flex-col gap-4" data-testid="training-import">
+    <p class="m-0 text-muted-color">{{ "trainings.importIntro" | translate }}</p>
+
+    <div>
+        <input #fileInput type="file" class="hidden" accept=".xlsx,.csv,.numbers,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+               (change)="onFileSelected($event)" />
+        <p-button [label]="'trainings.importChooseFile' | translate" icon="pi pi-upload" iconPos="right"
+                  [loading]="isImporting" (click)="fileInput.click()" />
+    </div>
+
+    <p-message *ngIf="showsNumbersHelp" severity="info" [text]="'trainings.importNumbersHelp' | translate" />
+    <p-message *ngIf="error" severity="error" [text]="error" />
+
+    <div *ngIf="result" class="flex flex-col gap-2" role="status">
+        <p class="m-0 font-semibold text-green-600 dark:text-green-400">{{ count("trainings.importCreated", result.createdTrainingsCount) }}</p>
+        <p *ngIf="result.skippedTrainingsCount > 0" class="m-0 font-semibold text-orange-600 dark:text-orange-400">
+            {{ count("trainings.importSkipped", result.skippedTrainingsCount) }}
+        </p>
+        <ul *ngIf="result.issues.length" class="m-0 pl-5 flex flex-col gap-1 max-h-60 overflow-auto">
+            <li *ngFor="let issue of result.issues">
+                <span class="text-muted-color">
+                    <ng-container *ngIf="issue.rowNumber > 0">{{ row(issue.rowNumber) }}</ng-container>
+                    <ng-container *ngIf="issue.training"> · {{ issue.training }}</ng-container>
+                    <ng-container *ngIf="issue.exercise"> · {{ issue.exercise }}</ng-container>
+                </span>
+                – {{ issue.reason }}
+            </li>
+        </ul>
+    </div>
+
+    <div class="border border-surface rounded-lg p-4 flex flex-col gap-2">
+        <h3 class="m-0 text-base font-semibold">{{ "trainings.importTemplateTitle" | translate }}</h3>
+        <p class="m-0 text-sm text-muted-color">{{ "trainings.importTemplateText" | translate }}</p>
+        <div>
+            <p-button [label]="'trainings.importTemplateDownload' | translate" icon="pi pi-download"
+                      severity="secondary" [outlined]="true" [loading]="isDownloading" (click)="downloadTemplate()" />
+        </div>
+    </div>
+</div>
