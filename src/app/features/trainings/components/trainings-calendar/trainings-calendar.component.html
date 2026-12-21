@@ -1,0 +1,30 @@
+<div class="card p-4" data-testid="trainings-calendar">
+    <div class="flex items-center gap-2 mb-3">
+        <h2 class="text-2xl font-bold m-0 flex-1" aria-live="polite">{{ title }}</h2>
+        <p-button [label]="'trainings.today' | translate" [text]="true" (click)="showToday()" />
+        <p-button icon="pi pi-chevron-left" [text]="true" [rounded]="true"
+                  [ariaLabel]="'trainings.previousMonth' | translate" (click)="showMonth(-1)" />
+        <p-button icon="pi pi-chevron-right" [text]="true" [rounded]="true"
+                  [ariaLabel]="'trainings.nextMonth' | translate" (click)="showMonth(1)" />
+    </div>
+
+    <div class="grid grid-cols-7 text-center text-sm text-muted-color pb-2" aria-hidden="true">
+        <div *ngFor="let weekday of weekdays">{{ weekday }}</div>
+    </div>
+
+    <div *ngFor="let week of weeks" class="grid grid-cols-7 border-t border-surface">
+        <ng-container *ngFor="let day of week; let index = index">
+            <div *ngIf="!day" class="day"></div>
+            <button *ngIf="day" type="button"
+                    class="day flex flex-col items-center gap-1 py-1 px-0.5 bg-transparent border-0 cursor-pointer rounded-md hover:bg-emphasis"
+                    [class.today]="isToday(day)" [class.selected]="isSelected(day)"
+                    [attr.aria-label]="dayLabel(day)" [attr.aria-pressed]="isSelected(day)"
+                    (click)="select(day)">
+                <span class="number text-base" [class.text-muted-color]="index >= 5 && !isToday(day)">{{ day.getDate() }}</span>
+                <span *ngFor="let training of trainingsOf(day).slice(0, 2)" class="entry w-full text-left"
+                      [class.done]="isDone(training)" [class.planned]="!isDone(training)">{{ training.name }}</span>
+                <span *ngIf="trainingsOf(day).length > 2" class="text-xs text-muted-color">+{{ trainingsOf(day).length - 2 }}</span>
+            </button>
+        </ng-container>
+    </div>
+</div>

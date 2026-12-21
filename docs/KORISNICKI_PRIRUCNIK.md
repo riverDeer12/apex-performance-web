@@ -82,7 +82,7 @@ Nakon uspješne prijave otvara se **Nadzorna ploča**.
 - **Kao klijent (moji treninzi)** – trener vidi aplikaciju kao klijent: svoje treninge, napredak i treninge s drugih uređaja. Pri prvoj takvoj prijavi automatski mu se otvara vlastiti klijentski profil na istom računu. Taj profil vide samo on i administratori.
 - **Natrag** vraća na obrazac za prijavu.
 
-U profilu trenera vlastiti klijentski profil nalazi se među njegovim klijentima, pa sebi planira i završava treninge kao svakom klijentu. Klijenti nemaju ovaj izbor i odmah su prijavljeni kao klijenti. Mobilne aplikacije imaju isti izbor od izdanja iOS 1.24 i Android 1.52; kalendar i uvoz treninga za trenera kao klijenta dolaze u sljedećem izdanju (vidi [4.6a](#46a-trener-kao-klijent-kalendar-i-uvoz-treninga-mobilne-aplikacije)).
+U profilu trenera vlastiti klijentski profil nalazi se među njegovim klijentima, pa sebi planira i završava treninge kao svakom klijentu. Klijenti nemaju ovaj izbor i odmah su prijavljeni kao klijenti. Mobilne aplikacije imaju isti izbor od izdanja iOS 1.24 i Android 1.52; kalendar i uvoz treninga za trenera kao klijenta imaju web i sljedeće izdanje aplikacija (vidi [4.6a](#46a-trener-kao-klijent-kalendar-i-uvoz-treninga)).
 
 Napomene:
 
@@ -324,9 +324,11 @@ Ovdje su vaši **odrađeni** treninzi koje je trener upisao (planirani treninzi 
 
 ![Klijentov popis treninga sa stupcima Datum, Naziv, Vježbe i Puls te ikonom za detalje](images/klijent-treninzi.webp)
 
-### 4.6a Trener kao klijent: kalendar i uvoz treninga (mobilne aplikacije)
+### 4.6a Trener kao klijent: kalendar i uvoz treninga
 
-**Gdje:** mobilna aplikacija (iPhone i Android), prijava **Kao klijent (moji treninzi)**, tab **Treninzi**. Dolazi u sljedećem izdanju aplikacija (nakon iOS 1.24 i Android 1.52). Na webu ovo nije dostupno.
+**Gdje:** prijava **Kao klijent (moji treninzi)**, pa **Treninzi**: na webu odmah, u mobilnoj aplikaciji (iPhone i Android) od sljedećeg izdanja (nakon iOS 1.24 i Android 1.52).
+
+**Na webu:** iznad popisa treninga su gumb **Uvezi treninge** i izbor prikaza **Kalendar** / **Tablica**. Kalendar se otvara prvi; klik na dan ispod kalendara prikazuje treninge tog dana sa statusom (Odrađen, U tijeku, Planiran) i gumbom za detalj. **Tablica** je uobičajeni popis treninga sa stupcem **Status** i filtrom po završenosti. Uvoz se otvara u prozoru s istim koracima kao u aplikaciji (predložak, odabir datoteke, rezultat uvoza).
 
 Trener koji vodi i vlastite treninge vidi u svom klijentskom profilu više od običnog klijenta:
 
@@ -338,7 +340,7 @@ Trener koji vodi i vlastite treninge vidi u svom klijentskom profilu više od ob
 
 **Uvoz treninga iz Excela ili CSV-a**
 
-1. U filtru **Kalendar** dodirnite **Uvezi treninge**.
+1. U aplikaciji u filtru **Kalendar** dodirnite **Uvezi treninge** (na webu kliknite **Uvezi treninge** iznad popisa).
 2. Prvi put dodirnite **Preuzmi predložak** i spremite Excel datoteku. Predložak ima tri lista: **Treninzi** (stupci s primjerima), **Upute** i **Vježbe** (nazivi svih vježbi iz biblioteke).
 3. Ispunite predložak u Numbersu ili Excelu.
 4. Dodirnite **Odaberi datoteku** i odaberite ispunjenu datoteku (.xlsx ili .csv).

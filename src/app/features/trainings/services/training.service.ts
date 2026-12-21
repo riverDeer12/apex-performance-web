@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { environment } from "../../../../environments/environment";
 import { Training, TrainingRequest } from "../models/training";
+import { TrainingImportResult } from "../models/training-import";
 
 @Injectable({
     providedIn: "root",
@@ -24,4 +25,14 @@ export class TrainingService {
 
     deleteTraining = (trainingId: string) =>
         this.http.delete(environment.apiUrl + "/trainings/" + trainingId);
+
+    // A coach's own trainings (logged in as a client) from an Excel or CSV file.
+    importTrainings(file: File) {
+        const formData = new FormData();
+        formData.append("file", file, file.name);
+        return this.http.post<TrainingImportResult>(environment.apiUrl + "/trainings/import", formData);
+    }
+
+    downloadImportTemplate = () =>
+        this.http.get(environment.apiUrl + "/trainings/import/template", { responseType: "blob" });
 }

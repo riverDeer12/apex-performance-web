@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-21
 
 ## Zadnje isporučeno
+- 2026-12-21 Trener kao klijent: mjesečni kalendar svojih treninga (i planiranih), stupac Status u tablici i uvoz treninga iz Excela/CSV-a s predloškom
 - 2026-12-21 Korisnički priručnik: poglavlje 4.6a o kalendaru i uvozu treninga trenera kao klijenta u mobilnim aplikacijama
 - 2026-12-20 Naslovnica: uklonjena napomena „Cijene su u eurima; nismo u sustavu PDV-a.” ispod cijena online coachinga
 - 2026-12-20 Pristupačnost: dijalog za potvrdu čitač zaslona najavljuje jednom, s naslovom (uklonjen neimenovani omotač)
 - 2026-12-20 Naslovnica: gumb „Pišite na WhatsApp” uz obrazac za upit i poveznica u podnožju (razgovor s trenerom, poruka na jeziku stranice)
 - 2026-12-20 Pravila privatnosti (hr, en, it, de, HTML i PDF): točka o kolačićima i Google Analyticsu za web stranicu, R.D.D. voditelj obrade za analitiku; vrijedi od 20. 12. 2026.
-- 2026-12-18 Naslovnica: traka za kolačiće (Google Analytics tek nakon pristanka), gumb Pošalji upit na dnu ekrana na mobitelu, Lato s vlastitog servera, pregled poveznice (Open Graph) i podaci za Google
 
 ## Čeka
 - Naslovnica: od vlasnika izjave klijenata, okvirna cijena private coachinga, adresa i radno vrijeme studija.
