@@ -82,7 +82,7 @@ Nakon uspješne prijave otvara se **Nadzorna ploča**.
 - **Kao klijent (moji treninzi)** – trener vidi aplikaciju kao klijent: svoje treninge, napredak i treninge s drugih uređaja. Pri prvoj takvoj prijavi automatski mu se otvara vlastiti klijentski profil na istom računu. Taj profil vide samo on i administratori.
 - **Natrag** vraća na obrazac za prijavu.
 
-U profilu trenera vlastiti klijentski profil nalazi se među njegovim klijentima, pa sebi planira i završava treninge kao svakom klijentu. Klijenti nemaju ovaj izbor i odmah su prijavljeni kao klijenti. U mobilnim aplikacijama izbor još nije dostupan.
+U profilu trenera vlastiti klijentski profil nalazi se među njegovim klijentima, pa sebi planira i završava treninge kao svakom klijentu. Klijenti nemaju ovaj izbor i odmah su prijavljeni kao klijenti. Mobilne aplikacije imaju isti izbor od izdanja iOS 1.24 i Android 1.52; kalendar i uvoz treninga za trenera kao klijenta dolaze u sljedećem izdanju (vidi [4.6a](#46a-trener-kao-klijent-kalendar-i-uvoz-treninga-mobilne-aplikacije)).
 
 Napomene:
 
@@ -323,6 +323,42 @@ Ovdje su vaši **odrađeni** treninzi koje je trener upisao (planirani treninzi 
 - Puls se šalje iz mobilne aplikacije (Apple Health ili Health Connect) nakon treninga. Ako ga nema, stoji „Još nije poslan…“.
 
 ![Klijentov popis treninga sa stupcima Datum, Naziv, Vježbe i Puls te ikonom za detalje](images/klijent-treninzi.webp)
+
+### 4.6a Trener kao klijent: kalendar i uvoz treninga (mobilne aplikacije)
+
+**Gdje:** mobilna aplikacija (iPhone i Android), prijava **Kao klijent (moji treninzi)**, tab **Treninzi**. Dolazi u sljedećem izdanju aplikacija (nakon iOS 1.24 i Android 1.52). Na webu ovo nije dostupno.
+
+Trener koji vodi i vlastite treninge vidi u svom klijentskom profilu više od običnog klijenta:
+
+- **Planirani treninzi** – uz treninge u tijeku i odrađene treninge vidi i one koje je tek isplanirao.
+- **Kalendar** – filtar koji se otvara prvi. Mjesečni prikaz kao u kalendaru na iPhoneu: tjedan počinje ponedjeljkom, današnji dan je u crvenom krugu, a u svakom danu piše do dva treninga (i „+n“ ako ih ima više).
+  - Plavo su odrađeni treninzi i treninzi u tijeku, narančasto planirani, zeleno aktivnosti s drugih uređaja.
+  - Strelice ili povlačenje prstom mijenjaju mjesec, **Danas** vraća na današnji dan.
+  - Dodir na dan ispod kalendara prikazuje treninge tog dana; dodir na trening otvara njegov detalj.
+
+**Uvoz treninga iz Excela ili CSV-a**
+
+1. U filtru **Kalendar** dodirnite **Uvezi treninge**.
+2. Prvi put dodirnite **Preuzmi predložak** i spremite Excel datoteku. Predložak ima tri lista: **Treninzi** (stupci s primjerima), **Upute** i **Vježbe** (nazivi svih vježbi iz biblioteke).
+3. Ispunite predložak u Numbersu ili Excelu.
+4. Dodirnite **Odaberi datoteku** i odaberite ispunjenu datoteku (.xlsx ili .csv).
+
+Pravila predloška:
+
+| Stupac | Obavezno | Opis |
+|---|---|---|
+| Datum | da | npr. 21.12.2026. |
+| Vrijeme | ne | početak treninga; bez vremena trening je u 12:00 |
+| Trening | da | naziv treninga |
+| Vježba | da | naziv vježbe točno kao u listu **Vježbe** |
+| Ponavljanja, Težina (kg), Trajanje (s ili min:s), Udaljenost (km) | ne | vrijednosti serije |
+| Napomena | ne | napomena treninga |
+
+- Jedan redak je jedna serija. Redci s istim datumom i nazivom treninga čine jedan trening; uzastopni redci iste vježbe su njezine serije.
+- Treninzi s datumom prije današnjeg uvoze se kao odrađeni, a ostali kao planirani.
+- Ako trening ima redak s greškom ili nepoznatu vježbu, cijeli trening se preskače. Nakon uvoza aplikacija prikaže koliko je treninga uvezeno, koliko nije te za svaki problem redak i razlog.
+- Trening istog naziva na isti dan koji već postoji ne uvozi se ponovno, pa istu datoteku možete uvesti više puta bez dupliciranja.
+- **Numbers** datoteku najprije izvezite: u Numbersu **Dijeli → Izvezi → Excel** (ili CSV), pa uvezite tu datoteku.
 
 ### 4.7 Napredak
 
