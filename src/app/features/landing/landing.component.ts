@@ -16,6 +16,13 @@ export type InquiryProgram = "OnlineCoaching" | "PrivateCoaching";
 export const WhatsAppNumber = "385993544895";
 
 // Privacy policy in the visitor's language; English for the others.
+// A sent inquiry as a Google Analytics conversion, only when the visitor accepted
+// analytics cookies (index.html loads Analytics only then).
+function trackLead(program: InquiryProgram): void {
+    const page = window as unknown as { apexAnalyticsLoaded?: boolean; gtag?: (...args: unknown[]) => void };
+    if (page.apexAnalyticsLoaded) page.gtag?.("event", "generate_lead", { program });
+}
+
 const PrivacyPolicies: Record<Language, string> = {
     hr: "assets/documents/privacy_policy_hr.html",
     en: "assets/documents/privacy_policy.html",
@@ -86,11 +93,15 @@ export class LandingComponent {
         return `https://wa.me/${WhatsAppNumber}?text=${encodeURIComponent(this.translationService.t("landing.whatsapp.message"))}`;
     });
 
-    readonly valid = computed(() =>
-        !!this.name().trim() &&
-        /^\S+@\S+\.\S+$/.test(this.email().trim()) &&
-        this.message().trim().length >= 5 &&
-        this.consent());
+    // What is missing, shown under the fields once the visitor tried to send.
+    readonly errors = computed(() => ({
+        name: !this.name().trim(),
+        email: !/^\S+@\S+\.\S+$/.test(this.email().trim()),
+        message: this.message().trim().length < 5,
+        consent: !this.consent(),
+    }));
+    readonly valid = computed(() => !Object.values(this.errors()).some(Boolean));
+    readonly submitted = signal(false);
 
     readonly isDark = computed(() => !!this.layoutService.isDarkTheme());
 
@@ -150,7 +161,17 @@ export class LandingComponent {
     }
 
     send(): void {
-        if (!this.valid() || this.state() === "sending") return;
+        if (this.state() === "sending") return;
+
+        this.submitted.set(true);
+
+        if (!this.valid()) {
+            // To the first field that needs fixing, its message is read out with it.
+            const errors = this.errors();
+            const first = (["name", "email", "message", "consent"] as const).find((field) => errors[field]);
+            document.getElementById(`inquiry-${first}`)?.focus();
+            return;
+        }
 
         this.state.set("sending");
         this.http.post(`${environment.apiUrl}/inquiries`, {
@@ -161,13 +182,17 @@ export class LandingComponent {
             message: this.message().trim(),
             website: this.website(),
         }).subscribe({
-            next: () => this.state.set("sent"),
+            next: () => {
+                this.state.set("sent");
+                trackLead(this.program());
+            },
             error: (error) => this.state.set(error?.status === 429 ? "limit" : "error"),
         });
     }
 
     newInquiry(): void {
         this.message.set("");
+        this.submitted.set(false);
         this.state.set("idle");
     }
 }

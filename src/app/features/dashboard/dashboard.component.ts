@@ -13,7 +13,8 @@ import { AppointmentRequestService } from "../appointments/appointment-requests/
 import { AppointmentRequest } from "../appointments/appointment-requests/models/appointment-request";
 import { HelperService } from "../../shared/services/helper.service";
 import { Button } from "primeng/button";
-import { MessageService } from "primeng/api";
+import { ConfirmationService, MessageService } from "primeng/api";
+import { getErrorMessage } from "../../constants/error-codes";
 import { RecurringAppointmentService } from "../appointments/recurring-appointments/services/recurring-appointment.service";
 import { ClientService } from "../clients/services/client.service";
 import { Client } from "../clients/models/client";
@@ -75,26 +76,62 @@ export class DashboardComponent {
     private recurringAppointmentService: RecurringAppointmentService,
     private messageService: MessageService,
     private helperService: HelperService,
+    private confirmationService: ConfirmationService,
   ) {
     this.loadData();
     this.getDataStatus();
   }
 
+  // The schedule is being generated, the button waits for the answer.
+  generating = false;
+
   generateRecurringAppointments(): void {
+    // Generating approves next week's appointments and takes a credit from every
+    // client, so it is confirmed first.
+    this.confirmationService.confirm({
+      header: this.translationService.t("dashboard.generateConfirmHeader"),
+      message: this.translationService.t("dashboard.generateConfirmMessage"),
+      icon: "pi pi-calendar-plus",
+      closable: true,
+      closeOnEscape: true,
+      defaultFocus: "reject",
+      rejectButtonProps: {
+        label: this.translationService.t("dashboard.generateConfirmReject"),
+        severity: "secondary",
+        outlined: true,
+      },
+      acceptButtonProps: {
+        label: this.translationService.t("dashboard.generateConfirmAccept"),
+      },
+      accept: () => this.generateConfirmed(),
+    });
+  }
+
+  private generateConfirmed(): void {
+    this.generating = true;
+
     this.recurringAppointmentService
       .generateNextWeekRecurringAppointments()
       .subscribe({
-        next: (data: boolean) => {
+        next: (response) => {
+          this.generating = false;
+          const made = response.status !== 204;
           this.messageService.add({
-            severity: "success",
-            summary: this.translationService.t("common.success"),
-            detail: this.translationService.t("dashboard.appointmentsGenerated"),
+            severity: made ? "success" : "info",
+            summary: this.translationService.t(made ? "common.success" : "dashboard.nothingGeneratedSummary"),
+            detail: this.translationService.t(made ? "dashboard.appointmentsGenerated" : "dashboard.nothingGenerated"),
+            life: made ? 3000 : 8000,
           });
 
           this.loadData();
         },
         error: (err) => {
-          console.error(err);
+          this.generating = false;
+          this.messageService.add({
+            severity: "error",
+            summary: this.translationService.t("dashboard.generateFailed"),
+            detail: getErrorMessage(err),
+          });
         },
       });
   }

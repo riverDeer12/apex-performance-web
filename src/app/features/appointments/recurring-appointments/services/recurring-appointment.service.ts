@@ -37,9 +37,12 @@ export class RecurringAppointmentService {
       request,
     );
 
+  // 201 when appointments were made, 204 when there was nothing to make
+  // (none of the recurring appointments could be made), so the status is kept.
   generateNextWeekRecurringAppointments = () =>
-      this.http.post<boolean>(
+      this.http.post(
           environment.apiUrl + "/recurring-appointments/generate-next-week",
           {},
+          { observe: "response" },
       );
 }

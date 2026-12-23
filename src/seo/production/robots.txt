@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /authentication
+
+Sitemap: https://apex-performance.fit/sitemap.xml

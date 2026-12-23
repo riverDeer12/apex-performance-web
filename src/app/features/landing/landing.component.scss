@@ -779,6 +779,7 @@ form {
 
 .field {
     display: grid;
+    align-content: start;
     gap: 6px;
 }
 
@@ -869,6 +870,31 @@ textarea {
 .error {
     margin: 0;
     color: #c62828;
+}
+
+// Under a field that needs fixing, once the visitor tried to send.
+.field-error {
+    margin: 0;
+    font-size: 13px;
+    color: #c62828;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border-color: #c62828;
+}
+
+.hint {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.sent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
 
 .sent {

@@ -2,8 +2,8 @@
 <html lang="hr">
 <head>
     <meta charset="utf-8" />
-    <title>Apex Performance</title>
-    <meta name="description" content="Apex Performance: online i private coaching s trenerom i Apex aplikacijom. Pošaljite upit za trening." />
+    <title>Personalni trener Rijeka – private i online coaching | Apex Performance</title>
+    <meta name="description" content="Personalni trener u Rijeci: private coaching uživo jedan na jedan i online coaching s Apex aplikacijom. Pošaljite upit za trening." />
     <base href="/" />
     <meta name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,15 +14,16 @@
     <meta property="og:site_name" content="Apex Performance" />
     <meta property="og:locale" content="hr_HR" />
     <meta property="og:url" content="https://apex-performance.fit/" />
-    <meta property="og:title" content="Apex Performance – trening po mjeri vašeg cilja" />
-    <meta property="og:description" content="Online i private coaching s trenerom i Apex aplikacijom. Pošaljite upit za trening." />
+    <meta property="og:title" content="Apex Performance – personalni trener Rijeka i online coaching" />
+    <meta property="og:description" content="Private coaching uživo u Rijeci i online coaching s trenerom i Apex aplikacijom. Pošaljite upit za trening." />
     <meta property="og:image" content="https://apex-performance.fit/assets/images/landing/og-apex-performance.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Trener Apex Performancea i natpis Trening po mjeri vašeg cilja" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- For Google: who the business is (address and opening hours follow once confirmed) -->
+    <!-- For Google: who the business is and what it offers where (in-person trainings in Rijeka gyms,
+         no own studio, so no address; online coaching anywhere) -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -30,12 +31,38 @@
         "name": "Apex Performance",
         "url": "https://apex-performance.fit/",
         "logo": "https://apex-performance.fit/assets/icons/apple-touch-icon.png",
-        "description": "Online i private coaching s trenerom i Apex aplikacijom.",
+        "description": "Personalni trener u Rijeci: private coaching uživo jedan na jedan i online coaching s Apex aplikacijom.",
+        "areaServed": [
+            { "@type": "City", "name": "Rijeka" },
+            { "@type": "Country", "name": "Hrvatska" }
+        ],
+        "knowsAbout": ["personalni trening", "trening snage", "online coaching", "mobilnost"],
+        "makesOffer": [
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Private coaching",
+                    "serviceType": "Personalni trening uživo jedan na jedan",
+                    "areaServed": { "@type": "City", "name": "Rijeka" }
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Online coaching",
+                    "serviceType": "Online personalni trening s aplikacijom",
+                    "areaServed": { "@type": "Country", "name": "Hrvatska" }
+                }
+            }
+        ],
         "sameAs": ["https://apps.apple.com/hr/app/apex-performance-fit/id6767208005"],
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "customer service",
             "url": "https://wa.me/385993544895",
+            "areaServed": "HR",
             "availableLanguage": ["hr", "en", "it", "de"]
         }
     }

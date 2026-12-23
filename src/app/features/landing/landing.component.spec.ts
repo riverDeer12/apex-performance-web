@@ -160,6 +160,36 @@ describe("LandingComponent", () => {
     expect(component.state()).toBe("idle");
   });
 
+  it("says what is missing once the visitor tried to send, and focuses the first field", () => {
+    fixture.detectChanges();
+    expect(element().querySelectorAll(".field-error").length).toBe(0);
+
+    component.name.set("Ana");
+    component.send();
+    fixture.detectChanges();
+
+    const errors = Array.from(element().querySelectorAll(".field-error")).map((e) => e.id);
+    expect(errors).toEqual(["inquiry-email-error", "inquiry-message-error", "inquiry-consent-error"]);
+    expect(document.activeElement?.id).toBe("inquiry-email");
+    expect(element().querySelector("#inquiry-email")?.getAttribute("aria-invalid")).toBe("true");
+    expect(element().querySelector("#inquiry-name")?.getAttribute("aria-invalid")).toBe("false");
+
+    fill();
+    fixture.detectChanges();
+    expect(element().querySelectorAll(".field-error").length).toBe(0);
+    http.expectNone(`${environment.apiUrl}/inquiries`);
+  });
+
+  it("notes that private coaching is in Rijeka only while it is chosen", () => {
+    component.program.set("PrivateCoaching");
+    fixture.detectChanges();
+    expect(element().querySelector("form .hint")).not.toBeNull();
+
+    component.program.set("OnlineCoaching");
+    fixture.detectChanges();
+    expect(element().querySelector("form .hint")).toBeNull();
+  });
+
   it("sends the inquiry trimmed, with the chosen program", () => {
     fill();
     component.ask("OnlineCoaching");

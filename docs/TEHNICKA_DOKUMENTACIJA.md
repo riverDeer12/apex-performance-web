@@ -86,9 +86,15 @@ Verzije su iz `package.json` (raspon) i instaliranih paketa u `node_modules` (st
   **Postavke kolačića** u podnožju naslovnice (`reopen()`) ponovno prikazuje traku.
 - **Fontovi:** Lato (400, 400 italic, 700; latin i latin-ext) i Michroma poslužuju se iz `assets/fonts`
   (OFL), bez vanjskog servisa; Lato 400 latin se preloada.
-- **Pregled poveznice i Google:** `index.html` ima `canonical`, Open Graph i Twitter oznake (slika
-  `assets/images/landing/og-apex-performance.jpg`, 1200×630) i JSON-LD `Organization`. Kad stigne
-  adresa studija i radno vrijeme, dodaje se `LocalBusiness` (`ExerciseGym`).
+- **Pregled poveznice i Google (lokalni SEO):** `index.html` ima naslov i opis s „Personalni trener Rijeka“,
+  `canonical`, Open Graph i Twitter oznake (slika `assets/images/landing/og-apex-performance.jpg`, 1200×630) i
+  JSON-LD `Organization` s `areaServed` (Rijeka, Hrvatska) i dvije usluge u `makesOffer` (Private coaching u
+  Rijeci, Online coaching u Hrvatskoj). Apex nema vlastiti studio (trener radi u teretanama u Rijeci), pa nema
+  `LocalBusiness`/`ExerciseGym` s adresom; Google Business profil otvara se kao usluga na području, bez adrese.
+- **robots.txt i sitemap:** `src/seo/production/` (`robots.txt` sa `Sitemap:` i `Disallow` za `/admin` i
+  `/authentication`, `sitemap.xml` s `/` i `/cjenici`) kopira se u korijen samo u konfiguraciji `production`
+  (`angular.json`, `assets`); `development` i `test` dobivaju `src/seo/test/robots.txt` s `Disallow: /`, da
+  test.apex-performance.fit ne ulazi u tražilice. Nova javna ruta dodaje se i u `sitemap.xml`.
 - `src/app/core/version-check.service.ts`: svakih 5 minuta dohvaća `/version.json?t=<timestamp>`
   (`cache: "no-store"`); ako se verzija promijenila u odnosu na onu pri učitavanju, radi
   `window.location.reload()`. Datoteku `version.json` piše deploy workflow (vidi [Deploy](#9-deploy)).
@@ -412,8 +418,11 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
   svim jezicima (kvačica uz trenutni).
 - Prekidač svijetle/tamne teme (ikona `pi-sun` / `pi-moon`).
 - `app-notifications-bell` – izvan sklopivog dijela, pa je vidljivo i na mobitelu.
-- Poveznica na `/admin/profile` sa slikom profila (`ProfileService.pictureUrl()`) ili ikonom, i
-  korisničkim imenom.
+- Poveznica na `/admin/profile` sa slikom profila (`ProfileService.pictureUrl()`) ili ikonom, imenom i
+  prezimenom iz profila (`displayName`, bez njih korisničko ime) i oznakom uloge (`roleTag`, element
+  `<small class="topbar-role">`, jer tema skriva `span` u `.layout-topbar-action`): Trener, Administrator,
+  Superadmin (crveno) ili Moji treninzi (trener kao klijent, narančasto, uz klasu `topbar-client-mode`
+  koja crta narančastu crtu ispod trake). Stilovi su u `src/styles.scss`.
 - Odjava: čisti `ProfileService` i `UserPictureService`, zatim `logOut("/authentication/login")`.
 
 ### 4.4 Tema (`layout/service/layout.service.ts`)
@@ -491,7 +500,7 @@ Termini i sve vezano uz njih; podmape su zasebne cjeline.
 - **recurring-appointments** – `RecurringAppointmentsComponent`, `RecurringAppointmentFormComponent`;
   `GET /recurring-appointments`, `GET /recurring-appointments/{id}/activity`,
   `POST /recurring-appointments/`, `PUT /recurring-appointments/{id}`,
-  `GET /recurring-appointments/generate-next-week`. Model koristi `status: boolean` (true = aktivan).
+  `POST /recurring-appointments/generate-next-week` (201 ili 204). Model koristi `status: boolean` (true = aktivan).
 
 ### audit-logs
 `AuditLogsComponent` – povijest promjena za super admina (tko je što kreirao, promijenio, obrisao ili
@@ -555,7 +564,13 @@ Cilj i plan klijenta koje piše trener (jedan po klijentu).
   (`GET /dashboard/today`, izravno preko `HttpClient`).
 - Client: kartica „čeka trenera" ili stanje kredita (preko `GET /clients/current-client`),
   `app-client-goal-card`, `app-monthly-reviews-list`.
-- Coach: gumb za generiranje rasporeda (ponavljajući termini za sljedeći tjedan).
+- Coach: gumb za generiranje rasporeda (ponavljajući termini za sljedeći tjedan) – prvo potvrda
+  (`ConfirmationService`), zatim `POST /recurring-appointments/generate-next-week` s
+  `observe: "response"`: 201 = termini napravljeni, 204 = nijedan (poruka „Nema novih termina“).
+  Greške se prikazuju toastom (`getErrorMessage`).
+- `AppointmentsCalendarComponent`: osoblje na „Otkaži“ dobiva potvrdu s danom, vremenom i klijentima
+  (`defaultFocus: "reject"`); gumb je onemogućen dok traje `cancelAppointment`, a neuspjeh se prikazuje
+  i osvježava raspored. Klijent i dalje šalje zahtjev za otkazivanje.
 - Svi: gumb „novi termin", `AppointmentsCalendarComponent` (odobreni i zauzeti termini) i popis
   zahtjeva na čekanju (`GET /appointments`, `GET /appointments/occupied`,
   `GET /appointment-requests/pending`).
@@ -634,14 +649,24 @@ treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nem
   predložak se dodjeljuje klijentima), `PersonalRecordsComponent` (rekordi koje računa API iz
   završenih treninga).
 - Trener prijavljen kao klijent (`profile.isCoachInClientProfile` iz `GET /profile`): u
-  `TrainingsComponent` izbor prikaza **Kalendar** (zadano) / **Tablica**, stupac Status i gumb
+  `TrainingsComponent` izbor prikaza **Kalendar** (zadano) / **Tablica**, stupac Stanje i gumb
   **Uvezi treninge**. API mu vraća i planirane treninge. `TrainingsCalendarComponent`
   (`components/trainings-calendar`, mjesec od ponedjeljka, `month-calendar.ts`: `monthWeeks`,
-  `dayKey`, `weekdayNames`, `monthTitle`; plavo odrađeni/u tijeku, narančasto planirani) i
+  `dayKey`, `weekdayNames`, `monthTitle`; plavo ispunjeni odrađeni, plavo obrubljeni s točkom u tijeku
+  (klasa `running`), narančasto planirani; `aria-label` dana navodi stanje svakog treninga) i
   `TrainingImportComponent` (`components/training-import`, DynamicDialog: .xlsx/.csv do 5 MB,
   `.numbers` samo uputa za izvoz, predložak `Apex_predlozak_treninzi.xlsx`, rezultat s brojem
   uvezenih/preskočenih i greškama po retku; `models/training-import.ts`).
+- Stanje treninga (`models/training.ts`): `trainingState` (planned / inProgress / completed iz `isCompleted`
+  i `startedAt`), `runningMinutes`, `durationLabel` („23 min“, „1 h 05 min“), `MAX_TRAINING_HOURS` (6, kao
+  validator API-ja). `TrainingsComponent` pri učitavanju postavlja `training.state` za filtar **Sva stanja**
+  i sortiranje. Za osoblje umjesto kućice Odrađen: stupac Stanje (oznaka s ikonom) i gumb po stanju –
+  `markCompleted` (odmah, toast `key="trainingUndo"` s gumbom Poništi 8 s), `endTraining` (potvrda;
+  `PUT /trainings/{id}/times` s krajem sada, a kad je početak stariji od 6 h samo `completion`; samo taj
+  trening, ne cijela sesija), `markPlanned` (bez vremena i pulsa odmah uz Poništi, inače potvrda pa
+  `times` null/null i `completion` false, bez Poništi jer API pri promjeni vremena briše puls).
 - `TrainingService`: `GET|POST /trainings`, `PUT|DELETE /trainings/{id}`, `PUT /trainings/{id}/completion`,
+  `PUT /trainings/{id}/times` (`{ startedAt, endedAt }`),
   `POST /trainings/import` (multipart, polje `file`), `GET /trainings/import/template` (blob).
 - `TrainingTemplateService`: `GET|POST /training-templates`, `PUT|DELETE /training-templates/{id}`,
   `POST /training-templates/{id}/assign` (`{ clients, date, notifyClient }`).
@@ -725,7 +750,17 @@ i označenu privolu (s poveznicom na pravila privatnosti na jeziku posjetitelja)
   ostavljaju praznim, spam skripte ga popune. Vrijednost se šalje API-ju.
 - **Stanja** (`state`): `idle` → `sending` → `sent` (potvrda + „pošalji novi upit") ili `error`;
   odgovor **429** postavlja `limit` i prikazuje posebnu poruku o previše pokušaja.
-- Gumb za slanje je onemogućen dok forma nije valjana ili dok traje slanje.
+- **Poruke o greškama:** gumb je onemogućen samo dok traje slanje. Klik na **Pošalji upit** s nepotpunom
+  formom postavlja `submitted`, prikazuje poruku ispod svakog polja kojem nešto nedostaje (`errors()`:
+  `name`, `email`, `message`, `consent`; ključevi `landing.form.required.*`, `.field-error` s `id`
+  `inquiry-<polje>-error`, polje dobiva `aria-invalid` i `aria-describedby`) i fokusira prvo takvo polje
+  (`id="inquiry-<polje>"`). Ne šalje se ništa. `newInquiry()` vraća `submitted` na `false`.
+- Kad je odabran **Private coaching**, ispod izbora programa piše da su to treninzi uživo u teretanama u
+  Rijeci (`landing.form.privateNote`).
+- **Nakon slanja:** potvrda uz gumb za WhatsApp i „Pošalji novi upit“. Ako je posjetitelj prihvatio
+  analitičke kolačiće (`window.apexAnalyticsLoaded`), `trackLead()` šalje Google Analytics događaj
+  `generate_lead` s parametrom `program`; bez privole ne šalje ništa. U Google Analyticsu taj događaj treba
+  označiti kao ključni događaj (konverziju) da se vidi broj upita.
 
 WhatsApp: konstanta `WhatsAppNumber` (`385993544895`, trenerov broj) u `landing.component.ts`; `whatsApp()` daje
 `https://wa.me/<broj>?text=<landing.whatsapp.message>` na jeziku stranice. Obična poveznica, bez WhatsAppove
@@ -1012,6 +1047,7 @@ npm run test:ci                            # jednom, bez prozora (ChromeHeadless
 | `LayoutService`: spremljena tamna tema primijenjena pri pokretanju, `"light"` pri gašenju | `layout/service/layout.service.spec.ts` |
 | Napredak klijenta: `parseReps` (raspon, decimalni zarez, „30 s"), `toWorkoutPoints`, indeks snage (Epley), najveća težina, treninzi po tjednu, mišićne skupine, serije po skupini bez drop setova, postotna promjena | `features/trainings/components/training-progress/training-progress.spec.ts` |
 | Kalendar i uvoz treninga: `monthWeeks`, `weekdayNames`, `monthTitle`, `trainingImportFileKind`, `trainingImportMessage` | `features/trainings/components/trainings-calendar/month-calendar.spec.ts` |
+| Stanje treninga: `trainingState`, `runningMinutes`, `durationLabel` | `features/trainings/models/training-state.spec.ts` |
 | `getTranslation` (rezervni jezici HR → EN, ostali → EN → HR, JSON string) | `features/workouts/models/localized-property.spec.ts` |
 | `getErrorMessage` i `errorCodeMessage` na sva četiri jezika; svaki kod ima tekst u svakom jeziku (i nema viška) | `constants/error-codes.spec.ts` |
 | `describeUserAgent` (preglednik · sustav, mobilne aplikacije) | `features/user-sessions/models/user-session.spec.ts` |

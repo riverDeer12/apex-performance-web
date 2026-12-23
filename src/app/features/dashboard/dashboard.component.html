@@ -24,7 +24,7 @@
 </div>
 
 <div class="my-3" *ngIf="userRole == userRoles.Coach">
-    <p-button (click)="generateRecurringAppointments()"
+    <p-button (click)="generateRecurringAppointments()" [loading]="generating" [disabled]="generating"
               type="button" iconPos="right" icon="pi pi-sync" [label]="'dashboard.generateSchedule' | translate" />
 </div>
 

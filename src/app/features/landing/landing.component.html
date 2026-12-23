@@ -164,7 +164,10 @@
                     <span class="sent-check" aria-hidden="true">✓</span>
                     <h3>{{ "landing.form.sentTitle" | translate }}</h3>
                     <p class="muted">{{ "landing.form.sentText" | translate }}</p>
-                    <button type="button" class="button ghost" (click)="newInquiry()">{{ "landing.form.another" | translate }}</button>
+                    <div class="sent-actions">
+                        <a class="button" [href]="whatsApp()" target="_blank" rel="noopener">{{ "landing.whatsapp.button" | translate }}</a>
+                        <button type="button" class="button ghost" (click)="newInquiry()">{{ "landing.form.another" | translate }}</button>
+                    </div>
                 </div>
             } @else {
                 <form (submit)="$event.preventDefault(); send()" novalidate>
@@ -178,18 +181,31 @@
                                     [class.active]="program() === 'PrivateCoaching'" (click)="program.set('PrivateCoaching')">
                                 Private coaching</button>
                         </div>
+                        @if (program() === "PrivateCoaching") {
+                            <p class="hint">{{ "landing.form.privateNote" | translate }}</p>
+                        }
                     </div>
 
                     <div class="row">
                         <label class="field">
                             <span class="label">{{ "landing.form.name" | translate }}</span>
-                            <input type="text" autocomplete="name" maxlength="100" required
+                            <input id="inquiry-name" type="text" autocomplete="name" maxlength="100" required
+                                   [attr.aria-invalid]="submitted() && errors().name"
+                                   [attr.aria-describedby]="submitted() && errors().name ? 'inquiry-name-error' : null"
                                    [value]="name()" (input)="name.set($any($event.target).value)">
+                            @if (submitted() && errors().name) {
+                                <span class="field-error" id="inquiry-name-error">{{ "landing.form.required.name" | translate }}</span>
+                            }
                         </label>
                         <label class="field">
                             <span class="label">{{ "landing.form.email" | translate }}</span>
-                            <input type="email" autocomplete="email" maxlength="200" required
+                            <input id="inquiry-email" type="email" autocomplete="email" inputmode="email" maxlength="200" required
+                                   [attr.aria-invalid]="submitted() && errors().email"
+                                   [attr.aria-describedby]="submitted() && errors().email ? 'inquiry-email-error' : null"
                                    [value]="email()" (input)="email.set($any($event.target).value)">
+                            @if (submitted() && errors().email) {
+                                <span class="field-error" id="inquiry-email-error">{{ "landing.form.required.email" | translate }}</span>
+                            }
                         </label>
                     </div>
 
@@ -201,9 +217,14 @@
 
                     <label class="field">
                         <span class="label">{{ "landing.form.message" | translate }}</span>
-                        <textarea rows="5" maxlength="4000" required
+                        <textarea id="inquiry-message" rows="5" maxlength="4000" required
+                                  [attr.aria-invalid]="submitted() && errors().message"
+                                  [attr.aria-describedby]="submitted() && errors().message ? 'inquiry-message-error' : null"
                                   [placeholder]="'landing.form.messagePlaceholder' | translate"
                                   [value]="message()" (input)="message.set($any($event.target).value)"></textarea>
+                        @if (submitted() && errors().message) {
+                            <span class="field-error" id="inquiry-message-error">{{ "landing.form.required.message" | translate }}</span>
+                        }
                     </label>
 
                     <!-- Left empty by people, it is not visible. -->
@@ -213,10 +234,17 @@
                     </label>
 
                     <label class="consent">
-                        <input type="checkbox" [checked]="consent()" (change)="consent.set($any($event.target).checked)">
+                        <input id="inquiry-consent" type="checkbox" [checked]="consent()"
+                               [attr.aria-invalid]="submitted() && errors().consent"
+                               [attr.aria-describedby]="submitted() && errors().consent ? 'inquiry-consent-error' : null"
+                               (change)="consent.set($any($event.target).checked)">
                         <span>{{ "landing.form.consent" | translate }}
                             <a [href]="privacyPolicy()" target="_blank" rel="noopener">{{ "landing.form.privacy" | translate }}</a></span>
                     </label>
+
+                    @if (submitted() && errors().consent) {
+                        <p class="field-error" id="inquiry-consent-error">{{ "landing.form.required.consent" | translate }}</p>
+                    }
 
                     @if (state() === "error") {
                         <p class="error" role="alert">{{ "landing.form.error" | translate }}</p>
@@ -224,7 +252,7 @@
                         <p class="error" role="alert">{{ "landing.form.limit" | translate }}</p>
                     }
 
-                    <button type="submit" class="button wide" [disabled]="!valid() || state() === 'sending'">
+                    <button type="submit" class="button wide" [disabled]="state() === 'sending'">
                         {{ (state() === "sending" ? "landing.form.sending" : "landing.form.send") | translate }}</button>
                 </form>
             }
