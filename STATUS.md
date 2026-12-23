@@ -9,14 +9,15 @@
 - **Zadnje ažurirano:** 2026-12-23
 
 ## Zadnje isporučeno
+- 2026-12-23 Manje grešaka s posljedicama: potvrda za Otkaži termin i Generiraj raspored (s porukom kad nema novih termina), stanje treninga Planiran / U tijeku / Odrađen u trenerovoj tablici s Poništi, trening u tijeku obrubljen u kalendaru, ime i uloga u gornjoj traci
 - 2026-12-23 Priručnik 6.4a: demo računi za recenzente (korisničko ime s „demo“) odvojeni su od stvarnih klijenata i trenera
 - 2026-12-23 Korisnički priručnik: deaktivirani klijent, trener ili korisnik odmah je odjavljen i više se ne može prijaviti
 - 2026-12-23 Povijest prijava: status „Promijenjena lozinka” kad je korisnik odjavljen zbog nove lozinke; priručnik opisuje odjavu ostalih uređaja
 - 2026-12-21 Trener kao klijent: mjesečni kalendar svojih treninga (i planiranih), stupac Status u tablici i uvoz treninga iz Excela/CSV-a s predloškom; ispravljeno zamrzavanje stranice Treninzi u kalendaru
 - 2026-12-21 Korisnički priručnik: poglavlje 4.6a o kalendaru i uvozu treninga trenera kao klijenta u mobilnim aplikacijama
-- 2026-12-20 Naslovnica: uklonjena napomena „Cijene su u eurima; nismo u sustavu PDV-a.” ispod cijena online coachinga
 
 ## Čeka
+- API paket (u izradi): treninge iz aplikacija pokreće i završava samo trener klijenta, obavijest klijentu samo na zahtjev, potpis tko je trening napravio, pokrenuo i završio, pregled prije generiranja rasporeda (klijent bez kredita preskače se sam); zatim web prikaz.
 - Naslovnica: od vlasnika izjave klijenata, okvirna cijena private coachinga, adresa i radno vrijeme studija.
 - Zaključavanje klijenta bez kredita u iOS i Android aplikaciji (sljedeća izdanja); do tada je zaključano samo na webu.
 - Pravila suradnje v1.3: API (RulesDocuments 1.3) na test i produkciju, zatim klijenti s Private coachingom ponovno prihvaćaju pravila.

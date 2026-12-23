@@ -18,7 +18,8 @@
                     <div class="calendar-appointment-actions" *ngIf="canCancel(appointment)">
                         <p-button (click)="cancel(appointment)"
                                   [label]="'appointmentsList.cancel' | translate"
-                                  icon="pi pi-times" severity="danger" [text]="true" size="small" />
+                                  icon="pi pi-times" severity="danger" [text]="true" size="small"
+                                  [loading]="cancelingId === appointment.id" [disabled]="cancelingId !== null" />
                     </div>
                     <div class="calendar-appointment-time">
                         {{ formatTime(appointment.startTime) }} - {{ formatTime(appointment.endTime) }}

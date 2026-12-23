@@ -3,13 +3,14 @@ import { CommonModule } from "@angular/common";
 import { Button } from "primeng/button";
 import { TranslatePipe } from "../../../../i18n/translate.pipe";
 import { TranslationService } from "../../../../i18n/translation.service";
-import { Training } from "../../models/training";
+import { Training, trainingState } from "../../models/training";
 import { dayKey, monthTitle, monthWeeks, weekdayNames } from "./month-calendar";
 
 const NO_TRAININGS: Training[] = [];
 
 // Month calendar of the trainings, Monday first, like the mobile apps:
-// completed and started trainings in blue, planned ones in orange.
+// completed and started trainings in blue, planned ones in orange. A training in
+// progress is only outlined, with a dot, so it doesn't look completed.
 @Component({
     selector: "app-trainings-calendar",
     standalone: true,
@@ -22,6 +23,9 @@ const NO_TRAININGS: Training[] = [];
         .entry.done { color: var(--p-primary-color); background: color-mix(in srgb, var(--p-primary-color) 16%, transparent); }
         .entry.planned { color: #c2650a; background: color-mix(in srgb, #ff9500 18%, transparent); }
         :host-context(.app-dark) .entry.planned { color: #ffb04d; }
+        .entry.running { background: transparent; box-shadow: inset 0 0 0 1px var(--p-primary-color); }
+        .entry.running::before { content: ""; display: inline-block; width: 0.4rem; height: 0.4rem; margin-right: 3px;
+                                 border-radius: 9999px; background: currentColor; vertical-align: middle; }
         .number { width: 2rem; height: 2rem; border-radius: 9999px; display: inline-flex;
                   align-items: center; justify-content: center; }
         .today .number { background: #e5484d; color: #fff; font-weight: 700; }
@@ -86,9 +90,16 @@ export class TrainingsCalendarComponent implements OnChanges, DoCheck {
         return training.isCompleted || !!training.startedAt;
     }
 
+    isRunning(training: Training): boolean {
+        return trainingState(training) === "inProgress";
+    }
+
+    // The date with every training and its state, for screen readers.
     dayLabel(day: Date): string {
         const date = new Intl.DateTimeFormat(this.translationService.locale(), { dateStyle: "full" }).format(day);
-        return [date, ...this.trainingsOf(day).map((x) => x.name)].join(", ");
+        const trainings = this.trainingsOf(day)
+            .map((x) => `${x.name} (${this.translationService.t("trainings." + trainingState(x))})`);
+        return [date, ...trainings].join(", ");
     }
 
     showMonth(offset: number): void {

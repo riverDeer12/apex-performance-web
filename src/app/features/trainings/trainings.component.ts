@@ -4,11 +4,10 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { TableModule } from "primeng/table";
 import { Button } from "primeng/button";
-import { Checkbox } from "primeng/checkbox";
 import { Tag } from "primeng/tag";
 import { Select } from "primeng/select";
 import { DialogService } from "primeng/dynamicdialog";
-import { ConfirmationService, MessageService } from "primeng/api";
+import { ConfirmationService, MessageService, ToastMessageOptions } from "primeng/api";
 import { AuthenticationService } from "../authentication/services/authentication.service";
 import { Roles } from "../../constants/roles";
 import { HelperService } from "../../shared/services/helper.service";
@@ -18,7 +17,9 @@ import { ActionType } from "../../enums/action-type";
 import { getErrorMessage } from "../../constants/error-codes";
 import { TranslationService } from "../../i18n/translation.service";
 import { TranslatePipe } from "../../i18n/translate.pipe";
-import { Training } from "./models/training";
+import { durationLabel, MAX_TRAINING_HOURS, runningMinutes, Training, TrainingState, trainingState } from "./models/training";
+import { Toast } from "primeng/toast";
+import { Observable, concat, toArray } from "rxjs";
 import { TrainingService } from "./services/training.service";
 import { TrainingDetailsComponent } from "./components/training-details/training-details.component";
 import { UserAvatarComponent } from "../../shared/components/user-avatar/user-avatar.component";
@@ -33,7 +34,7 @@ type TrainingsView = "calendar" | "table";
 @Component({
     selector: "app-trainings",
     standalone: true,
-    imports: [UserAvatarComponent, CommonModule, FormsModule, TableModule, Button, Checkbox, Tag, Select, SelectButton, Tooltip, TranslatePipe, TrainingsCalendarComponent],
+    imports: [UserAvatarComponent, CommonModule, FormsModule, TableModule, Button, Tag, Select, Toast, SelectButton, Tooltip, TranslatePipe, TrainingsCalendarComponent],
     providers: [DialogService],
     templateUrl: "./trainings.component.html",
 })
@@ -45,7 +46,10 @@ export class TrainingsComponent implements OnInit {
 
     isClient: boolean;
 
-    selectedCompletion: boolean | null = null;
+    selectedState: TrainingState | null = null;
+
+    // Training whose state is being changed, its button waits for the answer.
+    changingId: string | null = null;
 
     // Chosen by the coach in their client profile; until then the calendar.
     chosenView: TrainingsView | null = null;
@@ -116,13 +120,22 @@ export class TrainingsComponent implements OnInit {
     }
 
     statusKey(training: Training): string {
-        if (training.isCompleted) return "trainings.completed";
-        return training.startedAt ? "trainings.inProgress" : "trainings.planned";
+        return "trainings." + trainingState(training);
     }
 
     statusSeverity(training: Training): "success" | "info" | "warn" {
-        if (training.isCompleted) return "success";
-        return training.startedAt ? "info" : "warn";
+        switch (trainingState(training)) {
+            case "completed": return "success";
+            case "inProgress": return "info";
+            default: return "warn";
+        }
+    }
+
+    // "In progress · 23 min" while it runs, otherwise only the state.
+    statusLabel(training: Training): string {
+        const label = this.translationService.t(this.statusKey(training));
+        const minutes = runningMinutes(training);
+        return minutes === null ? label : `${label} · ${durationLabel(minutes)}`;
     }
 
     openImportDialog(): void {
@@ -137,11 +150,9 @@ export class TrainingsComponent implements OnInit {
         dialogRef.onClose.subscribe(() => this.loadData());
     }
 
-    get completionOptions(): { label: string; value: boolean }[] {
-        return [
-            { label: this.translationService.t("trainings.completed"), value: true },
-            { label: this.translationService.t("trainings.notCompleted"), value: false },
-        ];
+    get stateOptions(): { label: string; value: TrainingState }[] {
+        return (["planned", "inProgress", "completed"] as TrainingState[])
+            .map((value) => ({ label: this.translationService.t("trainings." + value), value }));
     }
 
     ngOnInit(): void {
@@ -186,20 +197,105 @@ export class TrainingsComponent implements OnInit {
         });
     }
 
-    toggleCompleted(training: Training, isCompleted: boolean): void {
-        this.trainingService.changeCompletion(training.id, isCompleted).subscribe({
-            next: (response) => {
-                training.isCompleted = response.isCompleted;
-                training.completedAt = response.completedAt;
+    // Planned → completed: one click, with "Undo" for a few seconds.
+    markCompleted(training: Training): void {
+        this.change(training, this.trainingService.changeCompletion(training.id, true), "trainings.markedCompleted",
+            () => this.trainingService.changeCompletion(training.id, false));
+    }
+
+    // In progress → completed: confirmed, it ends the training now. Only this training,
+    // the others of its session keep running.
+    endTraining(training: Training): void {
+        const startedAt = training.startedAt!;
+        const tooLong = Date.now() - new Date(startedAt).getTime() > MAX_TRAINING_HOURS * 3600_000;
+        const start = new Date(startedAt).toLocaleTimeString(this.translationService.locale(), { hour: "2-digit", minute: "2-digit" });
+        const lines = [
+            this.translationService.t(tooLong ? "trainings.endTooLongMessage" : "trainings.endConfirmMessage")
+                .replace("{client}", training.client.fullName).replace("{start}", start),
+        ];
+        if (training.sessionId) lines.push(this.translationService.t("trainings.endOnlyThisOne"));
+
+        this.confirm("trainings.endConfirmHeader", lines.join(" "), "trainings.endConfirmAccept", false, () => {
+            // Without an end time when the start is too long ago, the API would refuse it.
+            const request = tooLong
+                ? this.trainingService.changeCompletion(training.id, true)
+                : this.trainingService.changeTimes(training.id, startedAt, new Date().toISOString());
+            this.change(training, request, "trainings.ended", () => concat(
+                ...(tooLong ? [] : [this.trainingService.changeTimes(training.id, startedAt, null)]),
+                this.trainingService.changeCompletion(training.id, false)).pipe(toArray()));
+        });
+    }
+
+    // Completed → planned. With times or a heart rate it is confirmed, they are deleted and
+    // can't be brought back (changed times delete the heart rate), so there is no "Undo".
+    markPlanned(training: Training): void {
+        if (!training.startedAt && !training.heartRate) {
+            this.change(training, this.trainingService.changeCompletion(training.id, false), "trainings.markedPlanned",
+                () => this.trainingService.changeCompletion(training.id, true));
+            return;
+        }
+
+        this.confirm("trainings.reopenConfirmHeader", this.translationService.t("trainings.reopenConfirmMessage"),
+            "trainings.reopenConfirmAccept", true, () => {
+                const request = concat(
+                    this.trainingService.changeTimes(training.id, null, null),
+                    this.trainingService.changeCompletion(training.id, false)).pipe(toArray());
+                this.change(training, request, "trainings.markedPlanned", null);
+            });
+    }
+
+    undo(message: ToastMessageOptions): void {
+        this.messageService.clear("trainingUndo");
+        const undo = message.data?.undo as (() => Observable<unknown>) | undefined;
+        undo?.().subscribe({
+            next: () => this.loadData(),
+            error: (error) => this.showError(error),
+        });
+    }
+
+    private change(training: Training, request: Observable<unknown>, doneKey: string,
+                   undo: (() => Observable<unknown>) | null): void {
+        this.changingId = training.id;
+        request.subscribe({
+            next: () => {
+                this.changingId = null;
+                this.loadData();
+                const detail = this.translationService.t(doneKey).replace("{name}", training.name)
+                    .replace("{client}", training.client?.fullName ?? "");
+                this.messageService.clear("trainingUndo");
+                if (undo) {
+                    this.messageService.add({ key: "trainingUndo", severity: "success", detail, life: 8000, data: { undo } });
+                } else {
+                    this.messageService.add({ severity: "success", summary: this.translationService.t("common.success"), detail });
+                }
             },
             error: (error) => {
-                training.isCompleted = !isCompleted;
-                this.messageService.add({
-                    severity: "error",
-                    summary: this.translationService.t("trainings.saveErrorSummary"),
-                    detail: getErrorMessage(error),
-                });
+                this.changingId = null;
+                this.loadData();
+                this.showError(error);
             },
+        });
+    }
+
+    private confirm(headerKey: string, message: string, acceptKey: string, danger: boolean, accept: () => void): void {
+        this.confirmationService.confirm({
+            header: this.translationService.t(headerKey),
+            message,
+            icon: "pi pi-exclamation-triangle",
+            closable: true,
+            closeOnEscape: true,
+            defaultFocus: "reject",
+            rejectButtonProps: { label: this.translationService.t("trainings.confirmReject"), severity: "secondary", outlined: true },
+            acceptButtonProps: { label: this.translationService.t(acceptKey), severity: danger ? "danger" : undefined },
+            accept,
+        });
+    }
+
+    private showError(error: unknown): void {
+        this.messageService.add({
+            severity: "error",
+            summary: this.translationService.t("trainings.saveErrorSummary"),
+            detail: getErrorMessage(error),
         });
     }
 
@@ -256,7 +352,11 @@ export class TrainingsComponent implements OnInit {
 
     private loadData(): void {
         this.trainingService.getTrainings().subscribe((response: Training[]) => {
-            this.trainings = response.map(x => Object.assign(new Training(), x));
+            this.trainings = response.map(x => {
+                const training = Object.assign(new Training(), x);
+                training.state = trainingState(training);
+                return training;
+            });
             this.refreshDayTrainings();
         });
     }

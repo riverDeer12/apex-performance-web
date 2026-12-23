@@ -23,6 +23,11 @@ export class TrainingService {
         this.http.put<{ id: string; isCompleted: boolean; completedAt: string | null }>(
             environment.apiUrl + "/trainings/" + trainingId + "/completion", { isCompleted });
 
+    // When the training really started and ended; ending also marks it as completed.
+    changeTimes = (trainingId: string, startedAt: string | null, endedAt: string | null) =>
+        this.http.put<{ id: string; startedAt: string | null; endedAt: string | null; isCompleted: boolean; completedAt: string | null }>(
+            environment.apiUrl + "/trainings/" + trainingId + "/times", { startedAt, endedAt });
+
     deleteTraining = (trainingId: string) =>
         this.http.delete(environment.apiUrl + "/trainings/" + trainingId);
 

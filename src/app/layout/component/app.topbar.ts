@@ -1,4 +1,5 @@
-import { Component, inject } from "@angular/core";
+import { Component, computed, inject } from "@angular/core";
+import { Roles } from "../../constants/roles";
 import { MenuItem } from "primeng/api";
 import { RouterModule } from "@angular/router";
 import { CommonModule, NgOptimizedImage } from "@angular/common";
@@ -27,7 +28,7 @@ import { NotificationsBellComponent } from "../../features/notifications/compone
     LanguageSwitcherComponent,
     NotificationsBellComponent,
   ],
-  template: ` <div class="layout-topbar">
+  template: ` <div class="layout-topbar" [class.topbar-client-mode]="roleTag()?.mode === 'client'">
     <div class="layout-topbar-logo-container">
       <button
         class="layout-menu-button layout-topbar-action"
@@ -105,7 +106,7 @@ import { NotificationsBellComponent } from "../../features/notifications/compone
           <a
             routerLink="/admin/profile"
             class="layout-topbar-action topbar-profile-link"
-            [attr.aria-label]="'topbar.profile' | translate"
+            [attr.aria-label]="('topbar.profile' | translate) + ': ' + displayName() + (roleTag() ? ', ' + (roleTag()!.key | translate) : '')"
           >
             <img
               *ngIf="profileService.pictureUrl() as pictureUrl; else noPicture"
@@ -116,7 +117,8 @@ import { NotificationsBellComponent } from "../../features/notifications/compone
             <ng-template #noPicture>
               <i class="pi pi-user mx-2"></i>
             </ng-template>
-            <strong>{{ profileService.profile()?.username ?? username }}</strong>
+            <strong class="topbar-name">{{ displayName() }}</strong>
+            <small *ngIf="roleTag() as tag" class="topbar-role" [ngClass]="'topbar-role-' + tag.mode">{{ tag.key | translate }}</small>
           </a>
           <button (click)="logOut()" type="button" class="layout-topbar-action">
             <i class="pi pi-sign-out mx-2"></i> {{ "topbar.logOut" | translate }}
@@ -130,6 +132,25 @@ export class AppTopbar {
   items!: MenuItem[];
 
   username!: string;
+
+  // Name and surname, or the username for accounts without them.
+  displayName = computed(() => {
+    const profile = this.profileService.profile();
+    const name = [profile?.firstName, profile?.lastName].filter((x) => !!x).join(" ");
+    return name || profile?.username || this.username;
+  });
+
+  // Who is working: shown next to the name so nobody mistakes the account or the
+  // mode, above all a coach in their own client profile and the superadmin.
+  roleTag = computed((): { key: string; mode: "client" | "superadmin" | "staff" } | null => {
+    const profile = this.profileService.profile();
+    const roles = this.authenticationService.getLoggedUserRoles();
+    if (profile?.isCoachInClientProfile) return { key: "topbar.roleCoachAsClient", mode: "client" };
+    if (roles.includes(Roles.SuperAdmin)) return { key: "topbar.roleSuperAdmin", mode: "superadmin" };
+    if (roles.includes(Roles.Administrator)) return { key: "topbar.roleAdministrator", mode: "staff" };
+    if (roles.includes(Roles.Coach)) return { key: "topbar.roleCoach", mode: "staff" };
+    return null;
+  });
 
   constructor(
     public layoutService: LayoutService,

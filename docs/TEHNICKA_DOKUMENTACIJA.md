@@ -412,8 +412,11 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
   svim jezicima (kvačica uz trenutni).
 - Prekidač svijetle/tamne teme (ikona `pi-sun` / `pi-moon`).
 - `app-notifications-bell` – izvan sklopivog dijela, pa je vidljivo i na mobitelu.
-- Poveznica na `/admin/profile` sa slikom profila (`ProfileService.pictureUrl()`) ili ikonom, i
-  korisničkim imenom.
+- Poveznica na `/admin/profile` sa slikom profila (`ProfileService.pictureUrl()`) ili ikonom, imenom i
+  prezimenom iz profila (`displayName`, bez njih korisničko ime) i oznakom uloge (`roleTag`, element
+  `<small class="topbar-role">`, jer tema skriva `span` u `.layout-topbar-action`): Trener, Administrator,
+  Superadmin (crveno) ili Moji treninzi (trener kao klijent, narančasto, uz klasu `topbar-client-mode`
+  koja crta narančastu crtu ispod trake). Stilovi su u `src/styles.scss`.
 - Odjava: čisti `ProfileService` i `UserPictureService`, zatim `logOut("/authentication/login")`.
 
 ### 4.4 Tema (`layout/service/layout.service.ts`)
@@ -491,7 +494,7 @@ Termini i sve vezano uz njih; podmape su zasebne cjeline.
 - **recurring-appointments** – `RecurringAppointmentsComponent`, `RecurringAppointmentFormComponent`;
   `GET /recurring-appointments`, `GET /recurring-appointments/{id}/activity`,
   `POST /recurring-appointments/`, `PUT /recurring-appointments/{id}`,
-  `GET /recurring-appointments/generate-next-week`. Model koristi `status: boolean` (true = aktivan).
+  `POST /recurring-appointments/generate-next-week` (201 ili 204). Model koristi `status: boolean` (true = aktivan).
 
 ### audit-logs
 `AuditLogsComponent` – povijest promjena za super admina (tko je što kreirao, promijenio, obrisao ili
@@ -555,7 +558,13 @@ Cilj i plan klijenta koje piše trener (jedan po klijentu).
   (`GET /dashboard/today`, izravno preko `HttpClient`).
 - Client: kartica „čeka trenera" ili stanje kredita (preko `GET /clients/current-client`),
   `app-client-goal-card`, `app-monthly-reviews-list`.
-- Coach: gumb za generiranje rasporeda (ponavljajući termini za sljedeći tjedan).
+- Coach: gumb za generiranje rasporeda (ponavljajući termini za sljedeći tjedan) – prvo potvrda
+  (`ConfirmationService`), zatim `POST /recurring-appointments/generate-next-week` s
+  `observe: "response"`: 201 = termini napravljeni, 204 = nijedan (poruka „Nema novih termina“).
+  Greške se prikazuju toastom (`getErrorMessage`).
+- `AppointmentsCalendarComponent`: osoblje na „Otkaži“ dobiva potvrdu s danom, vremenom i klijentima
+  (`defaultFocus: "reject"`); gumb je onemogućen dok traje `cancelAppointment`, a neuspjeh se prikazuje
+  i osvježava raspored. Klijent i dalje šalje zahtjev za otkazivanje.
 - Svi: gumb „novi termin", `AppointmentsCalendarComponent` (odobreni i zauzeti termini) i popis
   zahtjeva na čekanju (`GET /appointments`, `GET /appointments/occupied`,
   `GET /appointment-requests/pending`).
@@ -634,14 +643,24 @@ treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nem
   predložak se dodjeljuje klijentima), `PersonalRecordsComponent` (rekordi koje računa API iz
   završenih treninga).
 - Trener prijavljen kao klijent (`profile.isCoachInClientProfile` iz `GET /profile`): u
-  `TrainingsComponent` izbor prikaza **Kalendar** (zadano) / **Tablica**, stupac Status i gumb
+  `TrainingsComponent` izbor prikaza **Kalendar** (zadano) / **Tablica**, stupac Stanje i gumb
   **Uvezi treninge**. API mu vraća i planirane treninge. `TrainingsCalendarComponent`
   (`components/trainings-calendar`, mjesec od ponedjeljka, `month-calendar.ts`: `monthWeeks`,
-  `dayKey`, `weekdayNames`, `monthTitle`; plavo odrađeni/u tijeku, narančasto planirani) i
+  `dayKey`, `weekdayNames`, `monthTitle`; plavo ispunjeni odrađeni, plavo obrubljeni s točkom u tijeku
+  (klasa `running`), narančasto planirani; `aria-label` dana navodi stanje svakog treninga) i
   `TrainingImportComponent` (`components/training-import`, DynamicDialog: .xlsx/.csv do 5 MB,
   `.numbers` samo uputa za izvoz, predložak `Apex_predlozak_treninzi.xlsx`, rezultat s brojem
   uvezenih/preskočenih i greškama po retku; `models/training-import.ts`).
+- Stanje treninga (`models/training.ts`): `trainingState` (planned / inProgress / completed iz `isCompleted`
+  i `startedAt`), `runningMinutes`, `durationLabel` („23 min“, „1 h 05 min“), `MAX_TRAINING_HOURS` (6, kao
+  validator API-ja). `TrainingsComponent` pri učitavanju postavlja `training.state` za filtar **Sva stanja**
+  i sortiranje. Za osoblje umjesto kućice Odrađen: stupac Stanje (oznaka s ikonom) i gumb po stanju –
+  `markCompleted` (odmah, toast `key="trainingUndo"` s gumbom Poništi 8 s), `endTraining` (potvrda;
+  `PUT /trainings/{id}/times` s krajem sada, a kad je početak stariji od 6 h samo `completion`; samo taj
+  trening, ne cijela sesija), `markPlanned` (bez vremena i pulsa odmah uz Poništi, inače potvrda pa
+  `times` null/null i `completion` false, bez Poništi jer API pri promjeni vremena briše puls).
 - `TrainingService`: `GET|POST /trainings`, `PUT|DELETE /trainings/{id}`, `PUT /trainings/{id}/completion`,
+  `PUT /trainings/{id}/times` (`{ startedAt, endedAt }`),
   `POST /trainings/import` (multipart, polje `file`), `GET /trainings/import/template` (blob).
 - `TrainingTemplateService`: `GET|POST /training-templates`, `PUT|DELETE /training-templates/{id}`,
   `POST /training-templates/{id}/assign` (`{ clients, date, notifyClient }`).
@@ -1012,6 +1031,7 @@ npm run test:ci                            # jednom, bez prozora (ChromeHeadless
 | `LayoutService`: spremljena tamna tema primijenjena pri pokretanju, `"light"` pri gašenju | `layout/service/layout.service.spec.ts` |
 | Napredak klijenta: `parseReps` (raspon, decimalni zarez, „30 s"), `toWorkoutPoints`, indeks snage (Epley), najveća težina, treninzi po tjednu, mišićne skupine, serije po skupini bez drop setova, postotna promjena | `features/trainings/components/training-progress/training-progress.spec.ts` |
 | Kalendar i uvoz treninga: `monthWeeks`, `weekdayNames`, `monthTitle`, `trainingImportFileKind`, `trainingImportMessage` | `features/trainings/components/trainings-calendar/month-calendar.spec.ts` |
+| Stanje treninga: `trainingState`, `runningMinutes`, `durationLabel` | `features/trainings/models/training-state.spec.ts` |
 | `getTranslation` (rezervni jezici HR → EN, ostali → EN → HR, JSON string) | `features/workouts/models/localized-property.spec.ts` |
 | `getErrorMessage` i `errorCodeMessage` na sva četiri jezika; svaki kod ima tekst u svakom jeziku (i nema viška) | `constants/error-codes.spec.ts` |
 | `describeUserAgent` (preglednik · sustav, mobilne aplikacije) | `features/user-sessions/models/user-session.spec.ts` |

@@ -35,7 +35,7 @@ Apex Performance je aplikacija fitness studija za online i private coaching. Na 
 
 > Napomena: na testnoj adresi slobodno isprobavajte nove mogućnosti. Sve što se tamo upiše ne utječe na prave klijente ni termine.
 
-> Slike zaslona u ovom priručniku snimljene su na testnoj verziji (svijetla tema, hrvatski jezik). Imena, e-mailovi, telefoni i profilne slike na njima namjerno su zamagljeni. Slike chata, otkazivanja termina, kartice „čeka dodjelu trenera“ i prozora Pravila suradnje prikazuju izmišljene primjere (Ana Horvat, Marko Kovač).
+> Slike zaslona u ovom priručniku snimljene su na testnoj verziji (svijetla tema, hrvatski jezik). Imena, e-mailovi, telefoni i profilne slike na njima namjerno su zamagljeni. Slike chata, otkazivanja termina, kartice „čeka dodjelu trenera“, prozora Pravila suradnje i trenerova popisa treninga prikazuju izmišljene primjere (Ana Horvat, Marko Kovač).
 
 ### Mobilne aplikacije
 
@@ -50,7 +50,7 @@ Klijenti većinom koriste mobilnu aplikaciju (termini, treninzi, chat, puls s mo
 
 Nakon prijave ekran ima tri dijela:
 
-- **Gornja traka** – logotip (vodi na naslovnu stranicu), izbor jezika, prekidač svijetle/tamne teme, zvono s obavijestima, poveznica na profil (vaše korisničko ime) i **Odjava**.
+- **Gornja traka** – logotip (vodi na naslovnu stranicu), izbor jezika, prekidač svijetle/tamne teme, zvono s obavijestima, poveznica na profil (vaše ime i prezime, a uz njega uloga: **Trener**, **Administrator**, **Superadmin** ili **Moji treninzi**) i **Odjava**. Trener prijavljen **Kao klijent (moji treninzi)** ima narančastu oznaku i narančastu crtu ispod gornje trake, a superadmin crvenu oznaku, da se uvijek vidi s kojim računom i u kojem načinu radite.
 - **Lijevi izbornik** – stavke ovise o vašoj ulozi (klijent, trener, administrator). Na mobitelu i manjim ekranima izbornik se otvara ikonom s tri crtice (☰).
 - **Glavni dio** – sadržaj odabrane stranice.
 
@@ -328,13 +328,13 @@ Ovdje su vaši **odrađeni** treninzi koje je trener upisao (planirani treninzi 
 
 **Gdje:** prijava **Kao klijent (moji treninzi)**, pa **Treninzi**: na webu odmah, u mobilnoj aplikaciji (iPhone i Android) od sljedećeg izdanja (nakon iOS 1.24 i Android 1.52).
 
-**Na webu:** iznad popisa treninga su gumb **Uvezi treninge** i izbor prikaza **Kalendar** / **Tablica**. Kalendar se otvara prvi; klik na dan ispod kalendara prikazuje treninge tog dana sa statusom (Odrađen, U tijeku, Planiran) i gumbom za detalj. **Tablica** je uobičajeni popis treninga sa stupcem **Status** i filtrom po završenosti. Uvoz se otvara u prozoru s istim koracima kao u aplikaciji (predložak, odabir datoteke, rezultat uvoza).
+**Na webu:** iznad popisa treninga su gumb **Uvezi treninge** i izbor prikaza **Kalendar** / **Tablica**. Kalendar se otvara prvi; klik na dan ispod kalendara prikazuje treninge tog dana sa statusom (Odrađen, U tijeku, Planiran) i gumbom za detalj. **Tablica** je uobičajeni popis treninga sa stupcem **Stanje** i filtrom **Sva stanja**. Uvoz se otvara u prozoru s istim koracima kao u aplikaciji (predložak, odabir datoteke, rezultat uvoza).
 
 Trener koji vodi i vlastite treninge vidi u svom klijentskom profilu više od običnog klijenta:
 
 - **Planirani treninzi** – uz treninge u tijeku i odrađene treninge vidi i one koje je tek isplanirao.
 - **Kalendar** – filtar koji se otvara prvi. Mjesečni prikaz kao u kalendaru na iPhoneu: tjedan počinje ponedjeljkom, današnji dan je u crvenom krugu, a u svakom danu piše do dva treninga (i „+n“ ako ih ima više).
-  - Plavo su odrađeni treninzi i treninzi u tijeku, narančasto planirani, zeleno aktivnosti s drugih uređaja.
+  - Plavo su odrađeni treninzi i treninzi u tijeku, narančasto planirani, zeleno aktivnosti s drugih uređaja. Na webu je trening u tijeku samo obrubljen plavom crtom s točkom ispred naziva, a odrađeni je ispunjen.
   - Strelice ili povlačenje prstom mijenjaju mjesec, **Danas** vraća na današnji dan.
   - Dodir na dan ispod kalendara prikazuje treninge tog dana; dodir na trening otvara njegov detalj.
 
@@ -435,7 +435,7 @@ Ispod pregleda su:
 
 - **Generiraj raspored za idući tjedan** – vidi 5.6.
 - **Novi termin** – brzo dodavanje termina (vidi 5.4).
-- **Tjedni raspored termina** – kalendar tjedna s vašim terminima (vrijeme, vrsta, klijenti). Na budućem odobrenom terminu gumb **Otkaži** otkazuje termin odmah (klijentima se vraća kredit).
+- **Tjedni raspored termina** – kalendar tjedna s vašim terminima (vrijeme, vrsta, klijenti). Na budućem odobrenom terminu gumb **Otkaži** otvara pitanje **Otkazati termin?** s danom, vremenom i klijentima. Tek **Otkaži termin** otkazuje termin (svakom klijentu vraća se kredit i dobiva obavijest); **Odustani** ostavlja termin. Ako otkazivanje ne uspije, pojavi se poruka **Termin nije otkazan**.
 - **Zahtjevi na čekanju** – tablica s gumbima **Odobri** i **Odbij**.
 
 ![Nadzorna ploča trenera: Pregled dana s pločicama, kartice Današnji termini, Zahtjevi na čekanju, Krediti pri kraju, Neaktivni klijenti i Mjesečni pregledi te Tjedni raspored termina (imena klijenata su zamagljena)](images/trener-nadzorna-ploca.webp)
@@ -549,8 +549,9 @@ Uređivanje: klik na termin u kalendaru ili olovka u tablici. Gumb za aktivnost 
 **Generiranje rasporeda za idući tjedan:**
 
 1. Na **Nadzornoj ploči** kliknite **Generiraj raspored za idući tjedan**.
-2. Aplikacija iz aktivnih ponavljajućih termina stvara odobrene termine za sljedeći tjedan i javlja „Termini su uspješno generirani.“
-3. Svakom klijentu skida se jedan kredit po terminu; klijenti dobivaju obavijest i podsjetnik.
+2. Potvrdite u prozoru **Generirati raspored za idući tjedan?** gumbom **Generiraj** (**Odustani** ne radi ništa).
+3. Aplikacija iz aktivnih ponavljajućih termina stvara odobrene termine za sljedeći tjedan i javlja „Termini su uspješno generirani.“ Ako nije napravljen nijedan termin (termini već postoje ili klijenti nemaju kredita), javlja **Nema novih termina**.
+4. Svakom klijentu skida se jedan kredit po terminu; klijenti dobivaju obavijest i podsjetnik.
 
 > Napomena: raspored se ne generira sam – kliknite gumb jednom tjedno. Prije toga provjerite kredite klijenata (pločica **Krediti pri kraju**), jer klijent bez kredita ne može dobiti termin.
 
@@ -560,7 +561,7 @@ Uređivanje: klik na termin u kalendaru ili olovka u tablici. Gumb za aktivnost 
 
 **Gdje:** **Treninzi → Treninzi**.
 
-Tablica treninga s **Datum**, **Klijent**, **Naziv**, **Vježbe**, **Puls** i **Odrađen**. Izbornik **Svi treninzi** filtrira odrađene / neodrađene.
+Tablica treninga s **Datum**, **Klijent**, **Naziv**, **Vježbe**, **Puls** i **Stanje**. Stanje je jedno od tri: **Planiran** (narančasto, ikona kalendara), **U tijeku** s trajanjem, npr. „U tijeku · 23 min“ (plavo, ikona štoperice) i **Odrađen** (zeleno, kvačica). Izbornik **Sva stanja** prikazuje samo treninge jednog stanja.
 
 **Novi trening:**
 
@@ -578,9 +579,15 @@ Tablica treninga s **Datum**, **Klijent**, **Naziv**, **Vježbe**, **Puls** i **
 7. Označite **Odrađen** ako je trening već odrađen; po želji **Pošalji obavijest klijentu**.
 8. Kliknite **Spremi**.
 
-**Ostale radnje u retku:** prekidač **Odrađen** (klijent vidi trening tek kad je odrađen), detalji, uređivanje, **Kopiraj trening** (novi trening s istim vježbama), **Spremi kao predložak** i brisanje.
+**Promjena stanja** (gumb u retku, ovisno o stanju; klijent vidi trening tek kad je odrađen ili u tijeku):
 
-![Trenerov popis treninga s gumbom Novi trening, filtrom, stupcima Datum, Klijent, Naziv, Vježbe, Puls i Odrađen te gumbima radnji (klijenti i datumi su zamagljeni)](images/trener-treninzi.webp)
+- **Označi kao odrađen** (kvačica, kod planiranog treninga) – odmah, a na dnu se 8 sekundi prikazuje poruka s gumbom **Poništi** koji vraća trening u planirane.
+- **Završi trening** (kod treninga u tijeku) – pita **Završiti trening koji traje?**; vrijeme završetka je sada. Kod treninga iz sesije završava samo taj trening, ostali u sesiji nastavljaju. Ako je trening počeo prije više od 6 sati, označava se odrađenim bez vremena završetka. I ovdje se pojavi **Poništi**.
+- **Vrati u planirane** (strelica, kod odrađenog treninga) – bez vremena i pulsa odmah, uz **Poništi**. Ako trening ima vrijeme ili puls, aplikacija prvo pita **Vratiti u planirane?**, jer se vrijeme i puls brišu i ne mogu se vratiti.
+
+**Ostale radnje u retku:** detalji, uređivanje, **Kopiraj trening** (novi trening s istim vježbama), **Spremi kao predložak** i brisanje.
+
+![Trenerov popis treninga s gumbom Novi trening, filtrom Sva stanja, stupcima Datum, Klijent, Naziv, Vježbe, Puls i Stanje (Planiran, U tijeku, Odrađen) te gumbima radnji i porukom s gumbom Poništi (izmišljeni primjer)](images/trener-treninzi.webp)
 
 ![Prozor Dodaj novi trening s izborom predloška, klijenta, datuma i naziva te jednom vježbom sa serijom, gumbima Dodaj superseriju, Drop set, Dodaj seriju i Dodaj vježbu](images/trener-novi-trening.webp)
 
@@ -1012,7 +1019,7 @@ Puls se šalje s mobitela (Apple Health ili Health Connect) nakon treninga, iz m
 Provjerite jesu li obavijesti za Apex aplikaciju dopuštene u postavkama mobitela. Administrator može provjeriti uređaj pod **Korisnici → Tokeni uređaja**. Obavijesti se vide i na webu pod ikonom zvona.
 
 **Generirao/la sam raspored, a neki klijent nema termin.**
-Provjerite ima li klijent kredita i je li njegov ponavljajući termin aktivan.
+Provjerite ima li klijent kredita i je li njegov ponavljajući termin aktivan. Ponavljajući termin u kojem ijedan klijent nema kredita trenutačno se preskače za sve klijente tog termina.
 
 **Stranica izgleda staro nakon nadogradnje.**
 Osvježite stranicu (Ctrl+F5 / Cmd+Shift+R) ili očistite predmemoriju preglednika.

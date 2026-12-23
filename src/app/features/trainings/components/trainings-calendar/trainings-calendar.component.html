@@ -22,7 +22,7 @@
                     (click)="select(day)">
                 <span class="number text-base" [class.text-muted-color]="index >= 5 && !isToday(day)">{{ day.getDate() }}</span>
                 <span *ngFor="let training of trainingsOf(day); let position = index" [hidden]="position >= 2" class="entry w-full text-left"
-                      [class.done]="isDone(training)" [class.planned]="!isDone(training)">{{ training.name }}</span>
+                      [class.done]="isDone(training)" [class.running]="isRunning(training)" [class.planned]="!isDone(training)">{{ training.name }}</span>
                 <span *ngIf="trainingsOf(day).length > 2" class="text-xs text-muted-color">+{{ trainingsOf(day).length - 2 }}</span>
             </button>
         </ng-container>

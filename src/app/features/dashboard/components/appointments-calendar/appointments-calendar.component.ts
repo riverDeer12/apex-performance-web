@@ -7,7 +7,8 @@ import { TranslatePipe } from "../../../../i18n/translate.pipe";
 import { TranslationService } from "../../../../i18n/translation.service";
 import { Button } from "primeng/button";
 import { DialogService } from "primeng/dynamicdialog";
-import { MessageService } from "primeng/api";
+import { ConfirmationService, MessageService } from "primeng/api";
+import { getErrorMessage } from "../../../../constants/error-codes";
 import { AppointmentService } from "../../../appointments/services/appointment.service";
 import { HelperService } from "../../../../shared/services/helper.service";
 import { DialogFormComponent } from "../../../../shared/components/dialog-form/dialog-form.component";
@@ -60,7 +61,11 @@ export class AppointmentsCalendarComponent implements OnChanges {
     private messageService: MessageService,
     private appointmentService: AppointmentService,
     private helperService: HelperService,
+    private confirmationService: ConfirmationService,
   ) {}
+
+  // Appointment being canceled, its button waits for the answer.
+  cancelingId: string | null = null;
 
   canCancel(appointment: Appointment): boolean {
     return (
@@ -75,8 +80,37 @@ export class AppointmentsCalendarComponent implements OnChanges {
       return;
     }
 
+    // Staff cancel at once, so they first see what is canceled: the clients
+    // get their credit back and a notification.
+    this.confirmationService.confirm({
+      header: this.translationService.t("appointmentsList.cancelConfirmHeader"),
+      message: this.translationService
+        .t("appointmentsList.cancelConfirmMessage")
+        .replace("{when}", this.describeTime(appointment))
+        .replace("{clients}", (appointment.clients ?? []).map((x) => x.fullName).join(", ")),
+      icon: "pi pi-exclamation-triangle",
+      closable: true,
+      closeOnEscape: true,
+      defaultFocus: "reject",
+      rejectButtonProps: {
+        label: this.translationService.t("appointmentsList.cancelConfirmReject"),
+        severity: "secondary",
+        outlined: true,
+      },
+      acceptButtonProps: {
+        label: this.translationService.t("appointmentsList.cancelConfirmAccept"),
+        severity: "danger",
+      },
+      accept: () => this.cancelConfirmed(appointment),
+    });
+  }
+
+  private cancelConfirmed(appointment: Appointment): void {
+    this.cancelingId = appointment.id;
+
     this.appointmentService.cancelAppointment(appointment.id).subscribe({
       next: () => {
+        this.cancelingId = null;
         this.messageService.add({
           severity: "success",
           summary: this.translationService.t("common.success"),
@@ -85,9 +119,25 @@ export class AppointmentsCalendarComponent implements OnChanges {
         this.helperService.triggerDataRefresh(true);
       },
       error: (err) => {
-        console.error(err);
+        this.cancelingId = null;
+        this.messageService.add({
+          severity: "error",
+          summary: this.translationService.t("appointmentsList.cancelFailed"),
+          detail: getErrorMessage(err),
+        });
+        // Someone may have changed it meanwhile, show the current schedule.
+        this.helperService.triggerDataRefresh(true);
       },
     });
+  }
+
+  // "Tuesday, 30. 12. at 17:00" in the current language.
+  private describeTime(appointment: Appointment): string {
+    const start = new Date(appointment.startTime);
+    const locale = this.translationService.locale();
+    const day = start.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "numeric" });
+    const time = start.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+    return `${day} ${this.translationService.t("appointmentsList.at")} ${time}`;
   }
 
   private openCancelationRequestDialog(appointmentId: string): void {

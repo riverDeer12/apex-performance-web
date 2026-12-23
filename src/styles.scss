@@ -91,6 +91,45 @@ html, body, .layout-wrapper { min-height: 100dvh; }
     text-decoration: none;
 }
 
+// Role next to the name in the top bar: orange for a coach in their own client
+// profile (with a line under the top bar), red for the superadmin.
+.topbar-name{
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.topbar-role{
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.1rem 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--surface-border);
+    color: var(--text-color-secondary);
+    white-space: nowrap;
+}
+
+.topbar-role-client{
+    border-color: #c2650a;
+    color: #c2650a;
+}
+
+.app-dark .topbar-role-client{
+    border-color: #ffb04d;
+    color: #ffb04d;
+}
+
+.topbar-role-superadmin{
+    background: #c0262d;
+    border-color: #c0262d;
+    color: #fff;
+}
+
+.layout-topbar.topbar-client-mode{
+    box-shadow: inset 0 -3px 0 #ff9500;
+}
+
 .topbar-avatar{
     width: 2rem;
     height: 2rem;

@@ -56,7 +56,34 @@ export class Training {
     // Client's heart rate between start and end, from the client's phone:
     // Apple Health on an iPhone, Health Connect on Android.
     heartRate?: TrainingHeartRate | null;
+    // Shared by the trainings of clients training at the same time, null on its own.
+    sessionId?: string | null;
+    // Set by the trainings page when loaded, for its state filter (not from the API).
+    state?: TrainingState;
 }
+
+// Planned: not started; in progress: started and not completed; completed.
+export type TrainingState = "planned" | "inProgress" | "completed";
+
+export function trainingState(training: Pick<Training, "isCompleted" | "startedAt">): TrainingState {
+    if (training.isCompleted) return "completed";
+    return training.startedAt ? "inProgress" : "planned";
+}
+
+// Whole minutes a training in progress has been running, null for the other states.
+export function runningMinutes(training: Pick<Training, "isCompleted" | "startedAt">, now: Date = new Date()): number | null {
+    if (trainingState(training) !== "inProgress") return null;
+    return Math.max(0, Math.floor((now.getTime() - new Date(training.startedAt!).getTime()) / 60000));
+}
+
+// "23 min" under an hour, "1 h 05 min" from then on.
+export function durationLabel(minutes: number): string {
+    if (minutes < 60) return `${minutes} min`;
+    return `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")} min`;
+}
+
+// The API refuses an end more than 6 hours after the start (a forgotten "End").
+export const MAX_TRAINING_HOURS = 6;
 
 // Beats per minute.
 export interface TrainingHeartRate {

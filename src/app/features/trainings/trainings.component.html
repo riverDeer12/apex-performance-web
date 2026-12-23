@@ -9,9 +9,10 @@
     </p-selectbutton>
     <!-- Clients only receive completed and started trainings, so filtering by completion is for staff
          and for a coach in their own client profile, who also gets the planned ones. -->
-    <p-select *ngIf="(!isClient || isCoachInClientProfile) && view === 'table'" [(ngModel)]="selectedCompletion" [options]="completionOptions" optionLabel="label" optionValue="value"
-              [placeholder]="'trainings.allTrainings' | translate" [showClear]="true" styleClass="w-56"
-              (onChange)="trainingsTable.filter($event.value, 'isCompleted', 'equals')" />
+    <p-select *ngIf="(!isClient || isCoachInClientProfile) && view === 'table'" [(ngModel)]="selectedState" [options]="stateOptions" optionLabel="label" optionValue="value"
+              [placeholder]="'trainings.allStates' | translate" [showClear]="true" styleClass="w-56"
+              [ariaLabel]="'trainings.state' | translate"
+              (onChange)="trainingsTable.filter($event.value, 'state', 'equals')" />
 </div>
 
 <ng-container *ngIf="view === 'calendar'">
@@ -74,9 +75,9 @@
             </th>
             <th style="width: 8rem">{{ "trainings.exercises" | translate }}</th>
             <th style="width: 9rem">{{ "trainings.heartRate" | translate }}</th>
-            <th *ngIf="!isClient || isCoachInClientProfile" pSortableColumn="isCompleted" style="width: 10rem">
-                {{ "trainings.completed" | translate }}
-                <p-sortIcon field="isCompleted" />
+            <th *ngIf="!isClient || isCoachInClientProfile" pSortableColumn="state" style="width: 11rem">
+                {{ "trainings.state" | translate }}
+                <p-sortIcon field="state" />
             </th>
             <th style="width: 11rem"></th>
         </tr>
@@ -96,22 +97,28 @@
                 </span>
                 <span *ngIf="!training.heartRate" class="text-muted-color">–</span>
             </td>
-            <td *ngIf="isCoachInClientProfile">
-                <p-tag [severity]="statusSeverity(training)" [value]="statusKey(training) | translate" />
-            </td>
-            <td *ngIf="!isClient">
-                <p-checkbox *ngIf="canManageTrainings; else completionTag" [binary]="true" [ariaLabel]="'trainings.completed' | translate"
-                            [(ngModel)]="training.isCompleted"
-                            (onChange)="toggleCompleted(training, $event.checked)" />
-                <ng-template #completionTag>
-                    <p-tag [severity]="training.isCompleted ? 'success' : 'secondary'"
-                           [value]="(training.isCompleted ? 'trainings.completed' : 'trainings.notCompleted') | translate" />
-                </ng-template>
+            <td *ngIf="!isClient || isCoachInClientProfile">
+                <p-tag [severity]="statusSeverity(training)" [value]="statusLabel(training)" styleClass="whitespace-nowrap"
+                       [icon]="training.state === 'inProgress' ? 'pi pi-stopwatch' : training.state === 'completed' ? 'pi pi-check' : 'pi pi-calendar'" />
             </td>
             <td class="flex">
                 <p-button [ariaLabel]="'a11y.details' | translate" (click)="openDetailsDialog(training)" class="mr-2" icon="pi pi-eye" severity="secondary"
                           [outlined]="true" />
                 <ng-container *ngIf="canManageTrainings">
+                    <ng-container [ngSwitch]="training.state">
+                        <p-button *ngSwitchCase="'planned'" (click)="markCompleted(training)" class="mr-2" icon="pi pi-check"
+                                  severity="secondary" [outlined]="true" [loading]="changingId === training.id"
+                                  [ariaLabel]="('trainings.markCompleted' | translate) + ': ' + training.name"
+                                  [pTooltip]="'trainings.markCompleted' | translate" tooltipPosition="top" />
+                        <p-button *ngSwitchCase="'inProgress'" (click)="endTraining(training)" class="mr-2" icon="pi pi-stop-circle"
+                                  severity="secondary" [outlined]="true" [loading]="changingId === training.id"
+                                  [ariaLabel]="('trainings.endTraining' | translate) + ': ' + training.name"
+                                  [pTooltip]="'trainings.endTraining' | translate" tooltipPosition="top" />
+                        <p-button *ngSwitchCase="'completed'" (click)="markPlanned(training)" class="mr-2" icon="pi pi-undo"
+                                  severity="secondary" [outlined]="true" [loading]="changingId === training.id"
+                                  [ariaLabel]="('trainings.markPlanned' | translate) + ': ' + training.name"
+                                  [pTooltip]="'trainings.markPlanned' | translate" tooltipPosition="top" />
+                    </ng-container>
                     <p-button [ariaLabel]="'a11y.edit' | translate" (click)="openUpdateDialog(training)" class="mr-2" icon="pi pi-pencil"
                               severity="secondary" [outlined]="true" />
                     <p-button (click)="openCopyDialog(training)" class="mr-2" icon="pi pi-copy"
@@ -133,3 +140,14 @@
     </ng-template>
 </p-table>
 </div>
+
+<!-- After a state change: what changed, with "Undo" for a few seconds. -->
+<p-toast key="trainingUndo" position="bottom-center">
+    <ng-template let-message #message>
+        <div class="flex items-center gap-3 w-full">
+            <i class="pi pi-check-circle"></i>
+            <span class="flex-1">{{ message.detail }}</span>
+            <p-button [label]="'trainings.undo' | translate" size="small" [outlined]="true" (click)="undo(message)" />
+        </div>
+    </ng-template>
+</p-toast>
