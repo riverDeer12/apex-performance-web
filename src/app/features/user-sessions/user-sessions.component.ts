@@ -112,6 +112,8 @@ export class UserSessionsComponent implements OnInit {
         switch (session.revokeReason) {
             case "NewLogin":
                 return "userSessions.status.newLogin";
+            case "PasswordChanged":
+                return "userSessions.status.passwordChanged";
             case "Administrator":
                 return "userSessions.status.administrator";
             case "Logout":
