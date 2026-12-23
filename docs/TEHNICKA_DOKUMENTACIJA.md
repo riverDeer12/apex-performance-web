@@ -650,6 +650,8 @@ treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nem
 ### user-sessions
 `UserSessionsComponent` – zadnje sesije korisnika i opoziv. `UserSessionService`:
 `GET /user-sessions`, `GET /user-sessions/{userId}`, `POST /user-sessions/{sessionId}/revoke`.
+Status završene prijave dolazi iz `revokeReason` (`NewLogin`, `PasswordChanged`, `Administrator`, `Logout`); nepoznat ili
+prazan razlog prikazuje se kao istekla sesija.
 
 ### users
 - `UsersComponent`, `UserFormComponent`, `LogsComponent` (zapisnici jednog dana: sažetak, greške

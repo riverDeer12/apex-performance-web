@@ -87,7 +87,7 @@ U profilu trenera vlastiti klijentski profil nalazi se među njegovim klijentima
 Napomene:
 
 - Korisničko ime je u pravilu vaša e-mail adresa (tako je postavljeno pri otvaranju računa). Možete ga kasnije promijeniti na profilu.
-- Ako se pojavi poruka **Sesija je završena** („Prijavljeni ste na drugom uređaju ili je vaša sesija ukinuta“), prijavite se ponovno. To se događa kad se prijavite na drugom uređaju ili kad administrator/trener ukine vašu sesiju.
+- Ako se pojavi poruka **Sesija je završena** („Prijavljeni ste na drugom uređaju, lozinka je promijenjena ili je vaša sesija ukinuta“), prijavite se ponovno. To se događa kad se prijavite na drugom uređaju, kad na drugom uređaju promijenite lozinku ili kad administrator/trener ukine vašu sesiju.
 
 ![Stranica za prijavu s poljima Korisničko ime i Lozinka, kućicom Zapamti me, poveznicom Zaboravljena lozinka? te gumbima Prijava i Registracija](images/prijava.webp)
 
@@ -109,7 +109,7 @@ Ako poveznica istekne ili ste izgubili e-mail, upotrijebite **Zaboravljena lozin
 3. Kliknite **Pošalji**. Pojavit će se poruka da ćete poveznicu za lozinku uskoro primiti.
 4. Otvorite e-mail i kliknite poveznicu. **Poveznica vrijedi samo nekoliko minuta (oko 10)**, pa je otvorite odmah.
 5. Upišite **Nova lozinka** i **Potvrdi lozinku**, zatim **Resetiraj lozinku**.
-6. Prijavite se novom lozinkom.
+6. Prijavite se novom lozinkom. Postavljanjem lozinke odjavljeni ste sa svih uređaja na kojima ste bili prijavljeni.
 
 ![Prozor „Molimo unesite svoj email u polje ispod:“ s poljem za e-mail i gumbom Pošalji](images/zaboravljena-lozinka.webp)
 
@@ -144,7 +144,7 @@ Na stranici **Profil** možete:
 - **Promijeniti profilnu sliku** – kliknite **Promijeni sliku** i odaberite JPG, PNG ili WebP sliku do 10 MB (automatski se smanjuje). Sliku uklanjate gumbom **Ukloni**. Slika se prikazuje u popisima klijenata, trenera i u chatu.
 - **Urediti osobne podatke** – u kartici **Osobni podaci** promijenite **Email**, **Ime**, **Prezime** i **Broj telefona** (ovisno o ulozi), zatim kliknite **Spremi**. Polje **Korisničko ime** ovdje se samo prikazuje.
 - **Promijeniti korisničko ime** – u kartici **Promijeni korisničko ime** upišite novo ime i potvrdite. Novo korisničko ime vrijedi od sljedeće prijave.
-- **Promijeniti lozinku** – u kartici **Promijeni lozinku** upišite novu lozinku dvaput i potvrdite.
+- **Promijeniti lozinku** – u kartici **Promijeni lozinku** upišite novu lozinku dvaput i potvrdite. Ostajete prijavljeni na uređaju na kojem ste je promijenili, a na svim ostalima (aplikacija, web i webshop) morate se ponovno prijaviti novom lozinkom.
 - **Pogledati Pravila suradnje** – klijenti private coachinga ovdje vide poveznicu na PDF **Pravila suradnje za individualne treninge** i datum kad su ih prihvatili (vidi [4.1](#41-pravila-suradnje)).
 
 ![Stranica Profil s profilnom slikom, karticom Osobni podaci te karticama Promijeni korisničko ime i Promijeni lozinku (osobni podaci su zamagljeni)](images/profil.webp)
@@ -654,7 +654,7 @@ Rad je isti kao kod klijenta (vidi 4.10), uz razlike:
 
 **Gdje:** **Korisnici → Sesije**.
 
-Trener vidi prijave svojih klijenata: **Zadnja prijava**, **Uređaj** (web ili mobilna aplikacija), **Broj prijava**. Klik otvara **Povijest prijava** (vrijeme, IP adresa, „Zapamti me“, status). Gumb **Ukini sesiju** odjavljuje uređaj korisnika pri sljedećem zahtjevu – korisno npr. kod izgubljenog mobitela.
+Trener vidi prijave svojih klijenata: **Zadnja prijava**, **Uređaj** (web ili mobilna aplikacija), **Broj prijava**. Klik otvara **Povijest prijava** (vrijeme, IP adresa, „Zapamti me“, status – npr. **Promijenjena lozinka** kad je korisnik odjavljen jer je postavio novu lozinku). Gumb **Ukini sesiju** odjavljuje uređaj korisnika pri sljedećem zahtjevu – korisno npr. kod izgubljenog mobitela.
 
 ### 5.16 Predračuni
 
@@ -966,7 +966,7 @@ Provjerite korisničko ime (u pravilu e-mail) i lozinku. Ako ste lozinku zaborav
 Provjerite neželjenu poštu i jeste li upisali e-mail s kojim je račun otvoren. Poveznica za zaboravljenu lozinku vrijedi samo oko 10 minuta, a poveznica za prvo postavljanje 72 sata – zatražite novu ako je istekla.
 
 **Odjavilo me je samo od sebe.**
-Prijavili ste se na drugom uređaju ili je sesija ukinuta. Prijavite se ponovno.
+Prijavili ste se na drugom uređaju, promijenjena vam je lozinka ili je sesija ukinuta. Prijavite se ponovno. Ako lozinku niste mijenjali vi, odmah postavite novu preko **Zaboravljena lozinka?** (poglavlje 2.3).
 
 **Registrirao/la sam se, ali ne mogu rezervirati termin ni pisati treneru.**
 Račun čeka dodjelu trenera. Studio je dobio obavijest i javit će vam se; nakon dodjele sve postaje dostupno.
