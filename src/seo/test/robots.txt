@@ -1,0 +1,3 @@
+# Test site: not for search engines (the real site is https://apex-performance.fit).
+User-agent: *
+Disallow: /
