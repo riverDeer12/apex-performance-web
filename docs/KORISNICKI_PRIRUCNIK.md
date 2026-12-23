@@ -1019,7 +1019,7 @@ Puls se šalje s mobitela (Apple Health ili Health Connect) nakon treninga, iz m
 Provjerite jesu li obavijesti za Apex aplikaciju dopuštene u postavkama mobitela. Administrator može provjeriti uređaj pod **Korisnici → Tokeni uređaja**. Obavijesti se vide i na webu pod ikonom zvona.
 
 **Generirao/la sam raspored, a neki klijent nema termin.**
-Provjerite ima li klijent kredita i je li njegov ponavljajući termin aktivan. Ponavljajući termin u kojem ijedan klijent nema kredita trenutačno se preskače za sve klijente tog termina.
+Provjerite ima li klijent kredita i je li njegov ponavljajući termin aktivan. Klijent bez kredita se preskače, a ostali klijenti istog ponavljajućeg termina dobivaju termin. Klijent s jednim kreditom u dva ponavljajuća termina dobiva samo prvi. Raspored e-mailom dobivaju samo klijenti koji su dobili termin.
 
 **Stranica izgleda staro nakon nadogradnje.**
 Osvježite stranicu (Ctrl+F5 / Cmd+Shift+R) ili očistite predmemoriju preglednika.

@@ -519,7 +519,7 @@ export const de: Record<string, string> = {
     "dashboard.addNewAppointment": "Neuen Termin hinzufügen",
     "dashboard.appointmentsGenerated": "Termine wurden erfolgreich erstellt.",
     "dashboard.generateConfirmHeader": "Plan für nächste Woche erstellen?",
-    "dashboard.generateConfirmMessage": "Aus den aktiven wiederkehrenden Terminen werden bestätigte Termine erstellt, und jedem Kunden wird pro Termin ein Guthaben abgezogen. Ein wiederkehrender Termin mit einem Kunden ohne Guthaben wird übersprungen.",
+    "dashboard.generateConfirmMessage": "Aus den aktiven wiederkehrenden Terminen werden bestätigte Termine erstellt, und jedem Kunden wird pro Termin ein Guthaben abgezogen. Ein Kunde ohne Guthaben wird übersprungen, die anderen desselben wiederkehrenden Termins bekommen ihn trotzdem.",
     "dashboard.generateConfirmAccept": "Erstellen",
     "dashboard.generateConfirmReject": "Abbrechen",
     "dashboard.nothingGeneratedSummary": "Keine neuen Termine",

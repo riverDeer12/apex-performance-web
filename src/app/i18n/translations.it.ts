@@ -519,7 +519,7 @@ export const it: Record<string, string> = {
     "dashboard.addNewAppointment": "Aggiungi nuovo appuntamento",
     "dashboard.appointmentsGenerated": "Appuntamenti generati.",
     "dashboard.generateConfirmHeader": "Generare il programma della prossima settimana?",
-    "dashboard.generateConfirmMessage": "Dagli appuntamenti ricorrenti attivi vengono creati appuntamenti approvati e a ogni cliente viene tolto un credito per appuntamento. Un appuntamento ricorrente con un cliente senza crediti viene saltato.",
+    "dashboard.generateConfirmMessage": "Dagli appuntamenti ricorrenti attivi vengono creati appuntamenti approvati e a ogni cliente viene tolto un credito per appuntamento. Un cliente senza crediti viene saltato, gli altri dello stesso appuntamento ricorrente lo ricevono comunque.",
     "dashboard.generateConfirmAccept": "Genera",
     "dashboard.generateConfirmReject": "Annulla",
     "dashboard.nothingGeneratedSummary": "Nessun nuovo appuntamento",
