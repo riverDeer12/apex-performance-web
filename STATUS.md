@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-23
 
 ## Zadnje isporučeno
+- 2026-12-23 Korisnički priručnik: deaktivirani klijent, trener ili korisnik odmah je odjavljen i više se ne može prijaviti
 - 2026-12-23 Povijest prijava: status „Promijenjena lozinka” kad je korisnik odjavljen zbog nove lozinke; priručnik opisuje odjavu ostalih uređaja
 - 2026-12-21 Trener kao klijent: mjesečni kalendar svojih treninga (i planiranih), stupac Status u tablici i uvoz treninga iz Excela/CSV-a s predloškom; ispravljeno zamrzavanje stranice Treninzi u kalendaru
 - 2026-12-21 Korisnički priručnik: poglavlje 4.6a o kalendaru i uvozu treninga trenera kao klijenta u mobilnim aplikacijama
 - 2026-12-20 Naslovnica: uklonjena napomena „Cijene su u eurima; nismo u sustavu PDV-a.” ispod cijena online coachinga
 - 2026-12-20 Pristupačnost: dijalog za potvrdu čitač zaslona najavljuje jednom, s naslovom (uklonjen neimenovani omotač)
-- 2026-12-20 Naslovnica: gumb „Pišite na WhatsApp” uz obrazac za upit i poveznica u podnožju (razgovor s trenerom, poruka na jeziku stranice)
 
 ## Čeka
 - Naslovnica: od vlasnika izjave klijenata, okvirna cijena private coachinga, adresa i radno vrijeme studija.

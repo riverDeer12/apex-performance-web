@@ -464,7 +464,7 @@ Klijent dobiva e-mail s poveznicom za postavljanje lozinke (vrijedi 72 sata); ko
 - **knjiga** – **Mjesečni review** (vidi 5.3),
 - **olovka** – uređivanje podataka,
 - **omotnica** – **Ponovno pošalji pristupne podatke**: klijent dobiva novi e-mail s poveznicom za postavljanje lozinke (vrijedi 72 sata), npr. kad je prva poveznica istekla ili je e-mail izgubljen. Nakon potvrde **Pošalji** prikazuje se poruka da se mail šalje. Dosadašnja lozinka vrijedi dok je klijent ne promijeni,
-- **kanta** – deaktivacija klijenta (uz potvrdu). Deaktivirani klijent se više ne može koristiti aplikacijom.
+- **kanta** – deaktivacija klijenta (uz potvrdu). Deaktivirani klijent odmah je odjavljen sa svih uređaja i više se ne može prijaviti u aplikaciju, na web ni u webshop. Deaktivacija se u aplikaciji ne može poništiti.
 
 ![Tablica Klijenti s gumbom Novi klijent, filtrom planova, stupcima Ime, Plan s oznakom „Pravila nisu prihvaćena“, Krediti i Status te gumbima radnji (imena su zamagljena)](images/trener-klijenti.webp)
 
@@ -738,7 +738,7 @@ Svi korisnički računi (klijenti, treneri, administratori) sa stupcima **Korisn
 1. **Novi korisnik** – upišite **Korisničko ime**, **Email**, **Lozinka**, **Potvrdi lozinku** i odaberite **Uloge**.
 2. Kliknite **Spremi**.
 
-Postojećim korisnicima mijenjate podatke i uloge (olovka) ili ih deaktivirate (kanta).
+Postojećim korisnicima mijenjate podatke i uloge (olovka) ili ih deaktivirate (kanta). Deaktivirani korisnik (i deaktivirani trener na stranici **Treneri**) odmah je odjavljen sa svih uređaja i više se ne može prijaviti. Deaktivacija se u aplikaciji ne može poništiti, a vlastiti račun ne možete deaktivirati.
 
 > Napomena: klijente i trenere najlakše je dodavati preko stranica **Klijenti** i **Treneri** – tada se račun stvara automatski i korisnik dobiva e-mail za lozinku.
 
