@@ -466,6 +466,8 @@ Klijent dobiva e-mail s poveznicom za postavljanje lozinke (vrijedi 72 sata); ko
 - **omotnica** – **Ponovno pošalji pristupne podatke**: klijent dobiva novi e-mail s poveznicom za postavljanje lozinke (vrijedi 72 sata), npr. kad je prva poveznica istekla ili je e-mail izgubljen. Nakon potvrde **Pošalji** prikazuje se poruka da se mail šalje. Dosadašnja lozinka vrijedi dok je klijent ne promijeni,
 - **kanta** – deaktivacija klijenta (uz potvrdu). Deaktivirani klijent odmah je odjavljen sa svih uređaja i više se ne može prijaviti u aplikaciju, na web ni u webshop. Deaktivacija se u aplikaciji ne može poništiti.
 
+> Napomena: demo klijenti (račun s „demo“ u korisničkom imenu, za recenzente App Storea i Google Playa) ne prikazuju se u popisu klijenata ni u odabiru klijenta za trening ili termin i ne mogu se odabrati. Vidi 6.4a.
+
 ![Tablica Klijenti s gumbom Novi klijent, filtrom planova, stupcima Ime, Plan s oznakom „Pravila nisu prihvaćena“, Krediti i Status te gumbima radnji (imena su zamagljena)](images/trener-klijenti.webp)
 
 ### 5.3 Cilj i plan te mjesečni review
@@ -741,6 +743,26 @@ Svi korisnički računi (klijenti, treneri, administratori) sa stupcima **Korisn
 Postojećim korisnicima mijenjate podatke i uloge (olovka) ili ih deaktivirate (kanta). Deaktivirani korisnik (i deaktivirani trener na stranici **Treneri**) odmah je odjavljen sa svih uređaja i više se ne može prijaviti. Deaktivacija se u aplikaciji ne može poništiti, a vlastiti račun ne možete deaktivirati.
 
 > Napomena: klijente i trenere najlakše je dodavati preko stranica **Klijenti** i **Treneri** – tada se račun stvara automatski i korisnik dobiva e-mail za lozinku.
+
+### 6.4a Demo računi (recenzenti App Storea i Google Playa)
+
+Za Appleove i Googleove recenzente postoje demo trener i demo klijent. **Demo račun je svaki račun čije korisničko ime sadrži „demo“** (npr. `demo.trener`, `demo.klijent`), bez obzira na velika i mala slova.
+
+Demo računi odvojeni su od stvarnog rada studija, na webu i u mobilnim aplikacijama:
+
+- Treneri i administratori **ne vide** demo klijente u popisima klijenata i **ne mogu ih odabrati** za trening, termin, mjerenje ni ostalo.
+- Demo trener vidi i bira **samo** demo klijente, pa recenzent ne može ništa upisati stvarnim klijentima.
+- Samo **superadmin** vidi sve klijente, pa i demo, da može upravljati demo računima.
+- Demo klijent može se dodijeliti samo demo treneru, a termini i ponavljajući termini ne mogu miješati demo i stvarne račune (spremanje javlja grešku).
+
+**Postavljanje demo računa** (superadmin):
+
+1. Na stranici **Klijenti** napravite klijenta, a na stranici **Treneri** trenera. Korisničko ime im je e-mail, pa upišite e-mail koji sadrži „demo“ (npr. `demo.klijent@…`), ili korisničko ime poslije promijenite na stranici **Korisnici**.
+2. Demo klijenta dodijelite demo treneru (uređivanjem trenera ili klijenta).
+3. Da bi recenzent mogao isprobati rezervaciju termina, demo treneru dodijelite vremenske termine (vidi 5.6).
+4. Podatke za prijavu demo računa upišite u App Store Connect i Google Play Console (podaci za recenziju aplikacije), a ne podatke superadmina.
+
+> Pazite da stvarni klijenti i treneri nemaju „demo“ u korisničkom imenu ni u e-mailu kojim su prijavljeni (npr. adresa tvrtke s „demo“ u nazivu), inače ih aplikacija skriva kao demo račune.
 
 ### 6.5 Korisničke uloge i dozvole
 
