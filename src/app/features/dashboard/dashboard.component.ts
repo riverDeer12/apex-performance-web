@@ -13,8 +13,10 @@ import { AppointmentRequestService } from "../appointments/appointment-requests/
 import { AppointmentRequest } from "../appointments/appointment-requests/models/appointment-request";
 import { HelperService } from "../../shared/services/helper.service";
 import { Button } from "primeng/button";
-import { ConfirmationService, MessageService } from "primeng/api";
+import { MessageService } from "primeng/api";
 import { getErrorMessage } from "../../constants/error-codes";
+import { NextWeekPreview, PlannedAppointment } from "../appointments/recurring-appointments/models/next-week-preview";
+import { Dialog } from "primeng/dialog";
 import { RecurringAppointmentService } from "../appointments/recurring-appointments/services/recurring-appointment.service";
 import { ClientService } from "../clients/services/client.service";
 import { Client } from "../clients/models/client";
@@ -34,6 +36,7 @@ import { MonthlyReviewsListComponent } from '../monthly-reviews/components/month
   standalone: true,
   imports: [
     CommonModule,
+    Dialog,
     AppointmentsRequestsListComponent,
     Button,
     ProgressBarModule,
@@ -76,7 +79,6 @@ export class DashboardComponent {
     private recurringAppointmentService: RecurringAppointmentService,
     private messageService: MessageService,
     private helperService: HelperService,
-    private confirmationService: ConfirmationService,
   ) {
     this.loadData();
     this.getDataStatus();
@@ -85,26 +87,43 @@ export class DashboardComponent {
   // The schedule is being generated, the button waits for the answer.
   generating = false;
 
+  // What generating would make, shown before the coach confirms it.
+  preview: NextWeekPreview | null = null;
+  previewVisible = false;
+
   generateRecurringAppointments(): void {
-    // Generating approves next week's appointments and takes a credit from every
-    // client, so it is confirmed first.
-    this.confirmationService.confirm({
-      header: this.translationService.t("dashboard.generateConfirmHeader"),
-      message: this.translationService.t("dashboard.generateConfirmMessage"),
-      icon: "pi pi-calendar-plus",
-      closable: true,
-      closeOnEscape: true,
-      defaultFocus: "reject",
-      rejectButtonProps: {
-        label: this.translationService.t("dashboard.generateConfirmReject"),
-        severity: "secondary",
-        outlined: true,
+    // Generating approves next week's appointments and takes a credit from every client,
+    // so the coach first sees exactly which appointments are made and who is skipped.
+    this.generating = true;
+    this.recurringAppointmentService.previewNextWeek().subscribe({
+      next: (preview) => {
+        this.generating = false;
+        this.preview = preview;
+        this.previewVisible = true;
       },
-      acceptButtonProps: {
-        label: this.translationService.t("dashboard.generateConfirmAccept"),
+      error: (err) => {
+        this.generating = false;
+        this.messageService.add({
+          severity: "error",
+          summary: this.translationService.t("dashboard.generateFailed"),
+          detail: getErrorMessage(err),
+        });
       },
-      accept: () => this.generateConfirmed(),
     });
+  }
+
+  // "utorak 30. 12. · 17:00–18:15" in the current language.
+  plannedTime(appointment: PlannedAppointment): string {
+    const locale = this.translationService.locale();
+    const start = new Date(appointment.startTime);
+    const end = new Date(appointment.endTime);
+    const time = (x: Date) => x.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+    return `${start.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "numeric" })} · ${time(start)}–${time(end)}`;
+  }
+
+  confirmGenerate(): void {
+    this.previewVisible = false;
+    this.generateConfirmed();
   }
 
   private generateConfirmed(): void {
@@ -119,7 +138,9 @@ export class DashboardComponent {
           this.messageService.add({
             severity: made ? "success" : "info",
             summary: this.translationService.t(made ? "common.success" : "dashboard.nothingGeneratedSummary"),
-            detail: this.translationService.t(made ? "dashboard.appointmentsGenerated" : "dashboard.nothingGenerated"),
+            detail: made
+              ? this.translationService.t("dashboard.appointmentsGeneratedCount").replace("{count}", String(this.preview?.appointmentsToMake ?? ""))
+              : this.translationService.t("dashboard.nothingGenerated"),
             life: made ? 3000 : 8000,
           });
 
