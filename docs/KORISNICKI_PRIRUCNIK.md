@@ -194,7 +194,7 @@ Javna stranica na adresi https://apex-performance.fit (bez prijave) predstavlja 
     - 10 treninga – 320 €
     - 12 treninga – 360 €
     - Ispod svake cijene piše **Bazna cijena (datum): iznos**.
-  - **Private coaching** („Jedan na jedan s trenerom“) – individualni treninzi uživo, 60 do 75 minuta, broj treninga i raspored po dogovoru. Cijena: **Cijena po dogovoru**.
+  - **Private coaching** („Uživo u Rijeci“) – individualni treninzi uživo s trenerom u teretanama u Rijeci, 60 do 75 minuta, broj treninga i raspored po dogovoru. Cijena: **Cijena po dogovoru**.
 - **Cjenici** (poveznica u podnožju, adresa `/cjenici`) – cjenici paketa treninga iz zadnjih 30 dana, najnoviji (oznaka **Važeći**) prvi, s vremenom i razlogom objave. **Preuzmi CSV** preuzima cjenik (otvara se u Excelu): paket, šifra, broj treninga, cijena, cijena po treningu, najniža cijena u zadnjih 30 dana i bazna cijena. Novi cjenik objavljuje se svako jutro i pri svakoj promjeni cijene.
 - **Kako počinjemo** – tri koraka: Pošaljite upit → Javljamo vam se → Trenirate uz aplikaciju.
 - **Iskustva** („Što kažu naši klijenti“) – izjave klijenata. Trenutačno su to samo primjeri označeni „Primjer izjave“ i prikazuju se samo na testnoj verziji.
@@ -210,11 +210,11 @@ Na mobitelu se, kad se stranica pomakne ispod uvoda, na dnu ekrana pojavi gumb *
 ### 3.2 Slanje upita (za posjetitelje)
 
 1. Kliknite **Pošalji upit** kod željenog programa (ili gumb programa na vrhu stranice).
-2. Pod **Program** odaberite **Online coaching** ili **Private coaching**.
+2. Pod **Program** odaberite **Online coaching** ili **Private coaching** (ispod piše da su to treninzi uživo u teretanama u Rijeci).
 3. Upišite **Ime i prezime**, **E-mail**, po želji **Telefon (nije obavezno)** i **Poruka** (cilj, iskustvo, kada vam odgovaraju treninzi).
 4. Označite **Pristajem da se moji podaci koriste za odgovor na ovaj upit.** (poveznica vodi na **Pravila privatnosti**).
-5. Kliknite **Pošalji upit**.
-6. Pojavit će se **Upit je poslan**. Za novi upit kliknite **Pošalji novi upit**.
+5. Kliknite **Pošalji upit**. Ako nešto nedostaje, ispod tog polja piše što treba ispraviti (npr. „Upišite ispravnu e-mail adresu…“ ili „Za slanje upita označite pristanak.“), a kursor se premjesti na prvo takvo polje. Upit se ne šalje dok sve nije ispravno.
+6. Pojavit će se **Upit je poslan**. Ako vam se žuri, gumb **Pišite na WhatsApp** otvara razgovor s trenerom. Za novi upit kliknite **Pošalji novi upit**.
 
 Napomene:
 

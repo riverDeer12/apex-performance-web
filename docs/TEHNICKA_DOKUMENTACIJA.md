@@ -86,9 +86,15 @@ Verzije su iz `package.json` (raspon) i instaliranih paketa u `node_modules` (st
   **Postavke kolačića** u podnožju naslovnice (`reopen()`) ponovno prikazuje traku.
 - **Fontovi:** Lato (400, 400 italic, 700; latin i latin-ext) i Michroma poslužuju se iz `assets/fonts`
   (OFL), bez vanjskog servisa; Lato 400 latin se preloada.
-- **Pregled poveznice i Google:** `index.html` ima `canonical`, Open Graph i Twitter oznake (slika
-  `assets/images/landing/og-apex-performance.jpg`, 1200×630) i JSON-LD `Organization`. Kad stigne
-  adresa studija i radno vrijeme, dodaje se `LocalBusiness` (`ExerciseGym`).
+- **Pregled poveznice i Google (lokalni SEO):** `index.html` ima naslov i opis s „Personalni trener Rijeka“,
+  `canonical`, Open Graph i Twitter oznake (slika `assets/images/landing/og-apex-performance.jpg`, 1200×630) i
+  JSON-LD `Organization` s `areaServed` (Rijeka, Hrvatska) i dvije usluge u `makesOffer` (Private coaching u
+  Rijeci, Online coaching u Hrvatskoj). Apex nema vlastiti studio (trener radi u teretanama u Rijeci), pa nema
+  `LocalBusiness`/`ExerciseGym` s adresom; Google Business profil otvara se kao usluga na području, bez adrese.
+- **robots.txt i sitemap:** `src/seo/production/` (`robots.txt` sa `Sitemap:` i `Disallow` za `/admin` i
+  `/authentication`, `sitemap.xml` s `/` i `/cjenici`) kopira se u korijen samo u konfiguraciji `production`
+  (`angular.json`, `assets`); `development` i `test` dobivaju `src/seo/test/robots.txt` s `Disallow: /`, da
+  test.apex-performance.fit ne ulazi u tražilice. Nova javna ruta dodaje se i u `sitemap.xml`.
 - `src/app/core/version-check.service.ts`: svakih 5 minuta dohvaća `/version.json?t=<timestamp>`
   (`cache: "no-store"`); ako se verzija promijenila u odnosu na onu pri učitavanju, radi
   `window.location.reload()`. Datoteku `version.json` piše deploy workflow (vidi [Deploy](#9-deploy)).
@@ -744,7 +750,17 @@ i označenu privolu (s poveznicom na pravila privatnosti na jeziku posjetitelja)
   ostavljaju praznim, spam skripte ga popune. Vrijednost se šalje API-ju.
 - **Stanja** (`state`): `idle` → `sending` → `sent` (potvrda + „pošalji novi upit") ili `error`;
   odgovor **429** postavlja `limit` i prikazuje posebnu poruku o previše pokušaja.
-- Gumb za slanje je onemogućen dok forma nije valjana ili dok traje slanje.
+- **Poruke o greškama:** gumb je onemogućen samo dok traje slanje. Klik na **Pošalji upit** s nepotpunom
+  formom postavlja `submitted`, prikazuje poruku ispod svakog polja kojem nešto nedostaje (`errors()`:
+  `name`, `email`, `message`, `consent`; ključevi `landing.form.required.*`, `.field-error` s `id`
+  `inquiry-<polje>-error`, polje dobiva `aria-invalid` i `aria-describedby`) i fokusira prvo takvo polje
+  (`id="inquiry-<polje>"`). Ne šalje se ništa. `newInquiry()` vraća `submitted` na `false`.
+- Kad je odabran **Private coaching**, ispod izbora programa piše da su to treninzi uživo u teretanama u
+  Rijeci (`landing.form.privateNote`).
+- **Nakon slanja:** potvrda uz gumb za WhatsApp i „Pošalji novi upit“. Ako je posjetitelj prihvatio
+  analitičke kolačiće (`window.apexAnalyticsLoaded`), `trackLead()` šalje Google Analytics događaj
+  `generate_lead` s parametrom `program`; bez privole ne šalje ništa. U Google Analyticsu taj događaj treba
+  označiti kao ključni događaj (konverziju) da se vidi broj upita.
 
 WhatsApp: konstanta `WhatsAppNumber` (`385993544895`, trenerov broj) u `landing.component.ts`; `whatsApp()` daje
 `https://wa.me/<broj>?text=<landing.whatsapp.message>` na jeziku stranice. Obična poveznica, bez WhatsAppove
