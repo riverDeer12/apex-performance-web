@@ -6,7 +6,7 @@ import { Tag } from "primeng/tag";
 import { TranslatePipe } from "../../../../i18n/translate.pipe";
 import { TranslationService } from "../../../../i18n/translation.service";
 import { getTranslation } from "../../../workouts/models/localized-property";
-import { describeSet, heartRateSourceName, NumberedSet, numberSets, Training, TrainingExercise, trainingMinutes } from "../../models/training";
+import { describeSet, heartRateSourceName, NumberedSet, numberSets, Training, TrainingExercise, trainingMinutes, TrainingPerson, trainingState } from "../../models/training";
 import { AuthenticationService } from "../../../authentication/services/authentication.service";
 import { Roles } from "../../../../constants/roles";
 import { UserAvatarComponent } from "../../../../shared/components/user-avatar/user-avatar.component";
@@ -45,6 +45,9 @@ export class TrainingDetailsComponent {
     // Length of the training, null while it is not ended.
     minutes: number | null;
 
+    // Who created, started, ended and completed it, in that order; only the steps that are known.
+    signature: { key: string; person: TrainingPerson }[];
+
     // "Apple Health" or "Health Connect" next to the heart rate.
     readonly sourceName = heartRateSourceName;
 
@@ -55,6 +58,33 @@ export class TrainingDetailsComponent {
         this.exercises = [...(this.training.exercises ?? [])].sort((a, b) => a.order - b.order);
         this.setRows = this.exercises.map(x => numberSets(x.sets));
         this.minutes = trainingMinutes(this.training);
+        const signature = this.training.signature;
+        this.signature = signature ? ([
+            ["trainings.signatureCreated", signature.createdBy],
+            ["trainings.signatureStarted", signature.startedBy],
+            ["trainings.signatureEnded", signature.endedBy],
+            ["trainings.signatureCompleted", signature.completedBy],
+        ] as [string, TrainingPerson | null][])
+            .filter((x): x is [string, TrainingPerson] => !!x[1])
+            .map(([key, person]) => ({ key, person })) : [];
+    }
+
+    statusKey(): string {
+        return "trainings." + trainingState(this.training);
+    }
+
+    statusSeverity(): "success" | "info" | "warn" {
+        const state = trainingState(this.training);
+        return state === "completed" ? "success" : state === "inProgress" ? "info" : "warn";
+    }
+
+    // "Ivan Horvat (trener)", "Studio" for staff shown to clients.
+    personLabel(person: TrainingPerson): string {
+        const name = person.name ?? this.translationService.t("trainings.signatureStudio");
+        const role = person.role === "Coach" ? "trainings.signatureRoleCoach"
+            : person.role === "Client" ? "trainings.signatureRoleClient"
+            : person.name ? "trainings.signatureRoleStaff" : null;
+        return role ? `${name} (${this.translationService.t(role)})` : name;
     }
 
     /**

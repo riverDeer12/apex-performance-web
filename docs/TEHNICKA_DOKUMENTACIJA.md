@@ -665,6 +665,10 @@ treneru). Gumb aktivnosti (oko) prikazuje se samo treneru, jer administrator nem
   `PUT /trainings/{id}/times` s krajem sada, a kad je početak stariji od 6 h samo `completion`; samo taj
   trening, ne cijela sesija), `markPlanned` (bez vremena i pulsa odmah uz Poništi, inače potvrda pa
   `times` null/null i `completion` false, bez Poništi jer API pri promjeni vremena briše puls).
+- Potpis treninga: `training.signature` iz `GET /trainings` (`createdBy`, `startedBy`, `endedBy`, `completedBy`, svaki
+  `{ name, role }` ili null; `name` null za osoblje studija kad gleda klijent). `TrainingDetailsComponent` ga
+  ispisuje (`personLabel`, „Studio“ bez imena), a `savedByStaff` (uloga autora Administrator ili Staff) u tablici
+  daje oznaku „Nije spremio trener“.
 - `TrainingService`: `GET|POST /trainings`, `PUT|DELETE /trainings/{id}`, `PUT /trainings/{id}/completion`,
   `PUT /trainings/{id}/times` (`{ startedAt, endedAt }`),
   `POST /trainings/import` (multipart, polje `file`), `GET /trainings/import/template` (blob).
@@ -1047,7 +1051,7 @@ npm run test:ci                            # jednom, bez prozora (ChromeHeadless
 | `LayoutService`: spremljena tamna tema primijenjena pri pokretanju, `"light"` pri gašenju | `layout/service/layout.service.spec.ts` |
 | Napredak klijenta: `parseReps` (raspon, decimalni zarez, „30 s"), `toWorkoutPoints`, indeks snage (Epley), najveća težina, treninzi po tjednu, mišićne skupine, serije po skupini bez drop setova, postotna promjena | `features/trainings/components/training-progress/training-progress.spec.ts` |
 | Kalendar i uvoz treninga: `monthWeeks`, `weekdayNames`, `monthTitle`, `trainingImportFileKind`, `trainingImportMessage` | `features/trainings/components/trainings-calendar/month-calendar.spec.ts` |
-| Stanje treninga: `trainingState`, `runningMinutes`, `durationLabel` | `features/trainings/models/training-state.spec.ts` |
+| Stanje i potpis treninga: `trainingState`, `runningMinutes`, `durationLabel`, `savedByStaff` | `features/trainings/models/training-state.spec.ts` |
 | `getTranslation` (rezervni jezici HR → EN, ostali → EN → HR, JSON string) | `features/workouts/models/localized-property.spec.ts` |
 | `getErrorMessage` i `errorCodeMessage` na sva četiri jezika; svaki kod ima tekst u svakom jeziku (i nema viška) | `constants/error-codes.spec.ts` |
 | `describeUserAgent` (preglednik · sustav, mobilne aplikacije) | `features/user-sessions/models/user-session.spec.ts` |

@@ -4,9 +4,14 @@
         <span class="inline-flex items-center gap-2"><strong>{{ "trainings.client" | translate }}:</strong>
             <app-user-avatar [name]="training.client.fullName" [pictureUrl]="training.client.pictureUrl" size="1.75rem"/>
             {{ training.client.fullName }}</span>
-        <p-tag *ngIf="!isClient" [severity]="training.isCompleted ? 'success' : 'secondary'"
-               [value]="(training.isCompleted ? 'trainings.completed' : 'trainings.notCompleted') | translate" />
+        <p-tag *ngIf="!isClient" [severity]="statusSeverity()" [value]="statusKey() | translate" />
     </div>
+    <!-- Signature: who created, started, ended and completed it (names of studio staff are left out for clients). -->
+    <p *ngIf="signature.length" class="m-0 text-sm text-muted-color" data-testid="training-signature">
+        <ng-container *ngFor="let step of signature; let last = last">
+            {{ step.key | translate }}: <strong class="text-color">{{ personLabel(step.person) }}</strong><ng-container *ngIf="!last"> · </ng-container>
+        </ng-container>
+    </p>
     <p *ngIf="training.note" class="m-0 whitespace-pre-line">{{ training.note }}</p>
 
     <!-- Start and end marked by the coach, heart rate from the client's phone (Apple Health or Health Connect). -->

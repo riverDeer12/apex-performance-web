@@ -17,7 +17,7 @@ import { ActionType } from "../../enums/action-type";
 import { getErrorMessage } from "../../constants/error-codes";
 import { TranslationService } from "../../i18n/translation.service";
 import { TranslatePipe } from "../../i18n/translate.pipe";
-import { durationLabel, MAX_TRAINING_HOURS, runningMinutes, Training, TrainingState, trainingState } from "./models/training";
+import { durationLabel, MAX_TRAINING_HOURS, runningMinutes, savedByStaff, Training, TrainingState, trainingState } from "./models/training";
 import { Toast } from "primeng/toast";
 import { Observable, concat, toArray } from "rxjs";
 import { TrainingService } from "./services/training.service";
@@ -130,6 +130,8 @@ export class TrainingsComponent implements OnInit {
             default: return "warn";
         }
     }
+
+    readonly savedByStaff = savedByStaff;
 
     // "In progress · 23 min" while it runs, otherwise only the state.
     statusLabel(training: Training): string {
