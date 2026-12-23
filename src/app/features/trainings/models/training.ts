@@ -58,8 +58,31 @@ export class Training {
     heartRate?: TrainingHeartRate | null;
     // Shared by the trainings of clients training at the same time, null on its own.
     sessionId?: string | null;
+    // Who created, started, ended and completed it, from the list of trainings (since 23.12.2026).
+    signature?: TrainingSignature | null;
     // Set by the trainings page when loaded, for its state filter (not from the API).
     state?: TrainingState;
+}
+
+// A person in a training's signature. Name is null for studio staff shown to clients ("Studio").
+export interface TrainingPerson {
+    name: string | null;
+    role: "Coach" | "Administrator" | "Client" | "Staff";
+}
+
+// Each is null when the step isn't done yet, or was done before the signature was kept.
+export interface TrainingSignature {
+    createdBy: TrainingPerson | null;
+    startedBy: TrainingPerson | null;
+    endedBy: TrainingPerson | null;
+    completedBy: TrainingPerson | null;
+}
+
+// Saved by someone who is neither a coach nor the client (an administrator, the superadmin):
+// trainings are saved by the client's coach, so the trainings page marks these to be checked.
+export function savedByStaff(training: Pick<Training, "signature">): boolean {
+    const role = training.signature?.createdBy?.role;
+    return role === "Administrator" || role === "Staff";
 }
 
 // Planned: not started; in progress: started and not completed; completed.

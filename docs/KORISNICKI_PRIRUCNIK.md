@@ -587,6 +587,8 @@ Tablica treninga s **Datum**, **Klijent**, **Naziv**, **Vježbe**, **Puls** i **
 
 **Ostale radnje u retku:** detalji, uređivanje, **Kopiraj trening** (novi trening s istim vježbama), **Spremi kao predložak** i brisanje.
 
+**Potpis treninga:** u detaljima treninga (ikona oka) ispod datuma i klijenta piše tko je trening **Napravio**, **Pokrenuo**, **Završio** i **Označio odrađenim**, s ulogom (npr. „Ivan Horvat (trener)“). Prikazuju se samo koraci koji su se dogodili; treninzi od prije 23. 12. 2026. nemaju potpis za pokretanje, završetak i označavanje. Klijenti vide imena trenera, a administratore studija kao **Studio**. Trening koji nije spremio trener nego administrator ili superadmin u tablici ima crvenu oznaku **Nije spremio trener** – provjerite je li točan.
+
 ![Trenerov popis treninga s gumbom Novi trening, filtrom Sva stanja, stupcima Datum, Klijent, Naziv, Vježbe, Puls i Stanje (Planiran, U tijeku, Odrađen) te gumbima radnji i porukom s gumbom Poništi (izmišljeni primjer)](images/trener-treninzi.webp)
 
 ![Prozor Dodaj novi trening s izborom predloška, klijenta, datuma i naziva te jednom vježbom sa serijom, gumbima Dodaj superseriju, Drop set, Dodaj seriju i Dodaj vježbu](images/trener-novi-trening.webp)
