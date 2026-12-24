@@ -564,8 +564,9 @@ Cilj i plan klijenta koje piše trener (jedan po klijentu).
   (`GET /dashboard/today`, izravno preko `HttpClient`).
 - Client: kartica „čeka trenera" ili stanje kredita (preko `GET /clients/current-client`),
   `app-client-goal-card`, `app-monthly-reviews-list`.
-- Coach: gumb za generiranje rasporeda (ponavljajući termini za sljedeći tjedan) – prvo potvrda
-  (`ConfirmationService`), zatim `POST /recurring-appointments/generate-next-week` s
+- Coach: gumb za generiranje rasporeda (ponavljajući termini za sljedeći tjedan) – prvo pregled
+  (`GET /recurring-appointments/next-week/preview`, `models/next-week-preview.ts`) u `p-dialog` s terminima,
+  klijentima bez kredita i zauzetim terminima, zatim `POST /recurring-appointments/generate-next-week` s
   `observe: "response"`: 201 = termini napravljeni, 204 = nijedan (poruka „Nema novih termina“).
   Greške se prikazuju toastom (`getErrorMessage`).
 - `AppointmentsCalendarComponent`: osoblje na „Otkaži“ dobiva potvrdu s danom, vremenom i klijentima

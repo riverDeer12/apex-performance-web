@@ -549,8 +549,8 @@ Uređivanje: klik na termin u kalendaru ili olovka u tablici. Gumb za aktivnost 
 **Generiranje rasporeda za idući tjedan:**
 
 1. Na **Nadzornoj ploči** kliknite **Generiraj raspored za idući tjedan**.
-2. Potvrdite u prozoru **Generirati raspored za idući tjedan?** gumbom **Generiraj** (**Odustani** ne radi ništa).
-3. Aplikacija iz aktivnih ponavljajućih termina stvara odobrene termine za sljedeći tjedan i javlja „Termini su uspješno generirani.“ Ako nije napravljen nijedan termin (termini već postoje ili klijenti nemaju kredita), javlja **Nema novih termina**.
+2. Otvara se pregled **Generirati raspored za idući tjedan?**: svaki termin sljedećih sedam dana s danom, vremenom, vrstom i klijentima, broj termina i koliko se kredita skida. Klijenti bez kredita navedeni su pod **Bez kredita, preskače se**, a termin u čije vrijeme već postoji drugi termin s **Ne radi se**. Neaktivni ponavljajući termini se ne generiraju.
+3. Kliknite **Generiraj termine (N)** (**Odustani** ne radi ništa). Aplikacija stvara upravo termine iz pregleda i javlja „Napravljeno termina: N.“ Ako nema nijednog termina za izradu, gumb je isključen, a ako ih u međuvremenu nije napravljen nijedan, javlja **Nema novih termina**.
 4. Svakom klijentu skida se jedan kredit po terminu; klijenti dobivaju obavijest i podsjetnik.
 
 > Napomena: raspored se ne generira sam – kliknite gumb jednom tjedno. Prije toga provjerite kredite klijenata (pločica **Krediti pri kraju**), jer klijent bez kredita ne može dobiti termin.

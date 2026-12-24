@@ -47,3 +47,40 @@
     <app-monthly-reviews-list></app-monthly-reviews-list>
 </div>
 
+
+<!-- Preview of next week's schedule: what generating makes and who is skipped, before it changes anything. -->
+<p-dialog [(visible)]="previewVisible" [modal]="true" [dismissableMask]="true" [closable]="true"
+          [header]="'dashboard.generateConfirmHeader' | translate" [style]="{ width: '40rem' }"
+          [breakpoints]="{ '640px': '95vw' }">
+    <ng-container *ngIf="preview as plan">
+        <p class="mt-0" *ngIf="plan.appointmentsToMake > 0">
+            {{ "dashboard.previewSummary" | translate }}
+        </p>
+        <p class="mt-0 font-semibold" *ngIf="plan.appointmentsToMake > 0" data-testid="preview-summary">
+            {{ ("dashboard.previewCounts" | translate).replace("{count}", "" + plan.appointmentsToMake).replace("{credits}", "" + plan.credits) }}
+        </p>
+        <p class="mt-0" *ngIf="plan.appointmentsToMake === 0">{{ "dashboard.nothingGenerated" | translate }}</p>
+        <ul class="list-none p-0 m-0 flex flex-col gap-2">
+            <li *ngFor="let appointment of plan.appointments" class="border border-surface rounded-md p-3"
+                [class.opacity-70]="appointment.skipped">
+                <div class="flex flex-wrap items-center gap-2">
+                    <i [class]="appointment.skipped ? 'pi pi-ban text-red-500' : 'pi pi-check-circle text-green-600'" aria-hidden="true"></i>
+                    <strong>{{ plannedTime(appointment) }}</strong>
+                    <span class="text-muted-color">· {{ appointment.type }}</span>
+                </div>
+                <div *ngIf="!appointment.skipped" class="mt-1">{{ appointment.clients.join(", ") }}</div>
+                <div *ngIf="appointment.skipped === 'SlotTaken'" class="mt-1 text-red-600">{{ "dashboard.previewSlotTaken" | translate }}</div>
+                <div *ngIf="appointment.clientsWithoutCredits.length" class="mt-1 text-orange-700">
+                    <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+                    {{ ("dashboard.previewNoCredits" | translate).replace("{clients}", appointment.clientsWithoutCredits.join(", ")) }}
+                </div>
+            </li>
+        </ul>
+    </ng-container>
+    <ng-template #footer>
+        <p-button [label]="'dashboard.generateConfirmReject' | translate" severity="secondary" [outlined]="true"
+                  (click)="previewVisible = false" />
+        <p-button [label]="('dashboard.generateCount' | translate).replace('{count}', '' + (preview?.appointmentsToMake ?? 0))"
+                  [disabled]="!preview?.appointmentsToMake" (click)="confirmGenerate()" />
+    </ng-template>
+</p-dialog>
