@@ -86,7 +86,7 @@ Verzije su iz `package.json` (raspon) i instaliranih paketa u `node_modules` (st
   **Postavke kolačića** u podnožju naslovnice (`reopen()`) ponovno prikazuje traku.
 - **Fontovi:** Lato (400, 400 italic, 700; latin i latin-ext) i Michroma poslužuju se iz `assets/fonts`
   (OFL), bez vanjskog servisa; Lato 400 latin se preloada.
-- **Pregled poveznice i Google (lokalni SEO):** `index.html` ima naslov i opis s „Personalni trener Rijeka“,
+- **Pregled poveznice i Google (lokalni SEO):** `index.html` ima naslov i opis s „Osobni trener Rijeka“,
   `canonical`, Open Graph i Twitter oznake (slika `assets/images/landing/og-apex-performance.jpg`, 1200×630) i
   JSON-LD `Organization` s `areaServed` (Rijeka, Hrvatska) i dvije usluge u `makesOffer` (Private coaching u
   Rijeci, Online coaching u Hrvatskoj). Apex nema vlastiti studio (trener radi u teretanama u Rijeci), pa nema

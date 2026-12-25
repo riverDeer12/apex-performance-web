@@ -6,15 +6,15 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** production = test
-- **Zadnje ažurirano:** 2026-12-23
+- **Zadnje ažurirano:** 2026-12-25
 
 ## Zadnje isporučeno
+- 2026-12-25 Naslovnica: „osobni trener” umjesto „personalni trener” u naslovu, opisu i podacima za Google
 - 2026-12-23 Generiraj raspored: pregled termina sljedećih 7 dana (klijenti, preskočeni bez kredita, zauzeti termini, broj kredita) prije potvrde
 - 2026-12-23 Potpis treninga u detaljima (tko je napravio, pokrenuo, završio i označio odrađenim) i oznaka „Nije spremio trener“ u tablici treninga
 - 2026-12-23 Generiraj raspored: tekst potvrde i priručnik prate API (klijent bez kredita preskače se sam, ostali dobivaju termin)
 - 2026-12-23 Naslovnica: lokalni SEO za Rijeku (naslov, opis, podaci za Google, robots.txt i sitemap) i jasnije greške u obrascu za upit, WhatsApp nakon slanja i mjerenje upita u Analyticsu
 - 2026-12-23 Manje grešaka s posljedicama: potvrda za Otkaži termin i Generiraj raspored (s porukom kad nema novih termina), stanje treninga Planiran / U tijeku / Odrađen u trenerovoj tablici s Poništi, trening u tijeku obrubljen u kalendaru, ime i uloga u gornjoj traci
-- 2026-12-23 Priručnik 6.4a: demo računi za recenzente (korisničko ime s „demo“) odvojeni su od stvarnih klijenata i trenera
 
 ## Čeka
 - Naslovnica: od vlasnika izjave klijenata, okvirna cijena private coachinga i teretane u Rijeci gdje trener radi (smiju li se navesti).
