@@ -8,6 +8,7 @@
     [showGridlines]="true"
     [paginator]="true"
     responsiveLayout="scroll"
+    styleClass="table-cards"
     showCurrentPageReport="true"
     [currentPageReportTemplate]="'common.entriesTemplate' | translate"
 >
@@ -28,7 +29,7 @@
     </ng-template>
     <ng-template #body let-appointment>
         <tr>
-            <td>
+            <td class="card-title">
                 {{ appointment.startTime | date : 'dd.MM.yyyy.' }}<br>
                 {{ appointment.startTime | date : 'HH:mm' }} - {{ appointment.endTime | date : 'HH:mm' }}
             </td>
@@ -38,8 +39,8 @@
             <td *ngIf="userRole != userRoles.Coach">
                 <p *ngFor="let coach of appointment.coaches" class="m-0 flex items-center gap-2"><app-user-avatar [name]="coach.firstName + ' ' + coach.lastName" [pictureUrl]="coach.pictureUrl" size="1.75rem"/>{{ coach.firstName }} {{ coach.lastName }}</p>
             </td>
-            <td>{{ appointment.type.name }}</td>
-            <td>
+            <td class="card-status">{{ appointment.type.name }}</td>
+            <td class="card-actions">
                 <ng-container *ngIf="canManage; else waiting">
                     <button class="p-button-outlined p-button-success mr-2" pButton type="button" icon="pi pi-check"
                             [label]="'appointmentsList.approve' | translate" (click)="approve(appointment)"></button>

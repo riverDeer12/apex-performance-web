@@ -1081,3 +1081,11 @@ Uočeno pri pisanju dokumentacije i testova. Sve točke su riješene (2026-12-10
 | 2 | **Riješeno.** Dokumentacija je opisivala naslovnu koja je bila samo na `test` grani | `docs/KORISNICKI_PRIRUCNIK.md` pogl. 3 | – | Naslovna je na produkciji od 2026-12-10, napomena je uklonjena |
 | 3 | **Riješeno.** Komentar uz `LocalizedProperty` navodio je samo `HR, EN, IT` | `features/workouts/models/localized-property.ts` | Aplikacija ima i `de`; za njemački `getTranslation` uzima EN pa HR, što je u redu, ali komentar zbunjuje | Komentar navodi jezike API-ja (HR, EN, IT) i da za `de` vrijedi EN pa HR |
 
+
+### Tablice kao kartice na mobitelu
+
+Globalna klasa `table-cards` u `src/styles.scss` (ispod 600 px) prikazuje retke `p-table` kao kartice: zaglavlje
+se skriva, ćelija `card-title` ide prva, `card-status` uz nju, ostale ćelije pokazuju naziv stupca iz atributa
+`data-label` (`[attr.data-label]="'kljuc' | translate"`), a `card-actions` ide zadnja i drži sve gumbe vidljive.
+Ćelija bez `data-label` (npr. komentar kad ga nema) nema oznaku. Primijenjeno na `trainings`, `clients`,
+`appointment-requests` i `pending-appointments` (`styleClass="table-cards"`).

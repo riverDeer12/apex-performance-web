@@ -52,6 +52,7 @@ Nakon prijave ekran ima tri dijela:
 
 - **Gornja traka** – logotip (vodi na naslovnu stranicu), izbor jezika, prekidač svijetle/tamne teme, zvono s obavijestima, poveznica na profil (vaše ime i prezime, a uz njega uloga: **Trener**, **Administrator**, **Superadmin** ili **Moji treninzi**) i **Odjava**. Trener prijavljen **Kao klijent (moji treninzi)** ima narančastu oznaku i narančastu crtu ispod gornje trake, a superadmin crvenu oznaku, da se uvijek vidi s kojim računom i u kojem načinu radite.
 - **Lijevi izbornik** – stavke ovise o vašoj ulozi (klijent, trener, administrator). Na mobitelu i manjim ekranima izbornik se otvara ikonom s tri crtice (☰).
+- **Tablice na mobitelu** – na ekranu užem od 600 px tablice **Treninzi**, **Klijenti**, **Zahtjevi za termine** i zahtjevi za otkazivanje i pridruživanje prikazuju svaki redak kao karticu: naziv i stanje gore, ostali podaci s nazivom polja, a svi gumbi odmah ispod, bez vodoravnog pomicanja. Razvrstavanje po stupcima tada nije dostupno; filtri iznad tablice rade i dalje.
 - **Glavni dio** – sadržaj odabrane stranice.
 
 ![Izgled aplikacije nakon prijave: gornja traka s jezikom, temom, zvonom, profilom i Odjavom, lijevi izbornik administratora i glavni dio s tablicom Korisničke uloge](images/admin-korisnicke-uloge.webp)
