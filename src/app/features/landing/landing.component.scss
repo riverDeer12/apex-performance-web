@@ -255,6 +255,69 @@ h1, h2, h3 {
     }
 }
 
+.language-code,
+.login-icon {
+    display: none;
+}
+
+// Phones: theme, language and login as three square buttons, in that order.
+@media (max-width: 560px) {
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .theme-toggle {
+        order: 1;
+    }
+
+    .language {
+        order: 2;
+
+        svg {
+            display: none;
+        }
+
+        select {
+            width: 44px;
+            padding: 0;
+            background-image: none;
+            color: transparent;
+        }
+
+        .language-code {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+    }
+
+    .topbar-actions > .button {
+        order: 3;
+    }
+
+    .button.small.login {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+
+        .login-icon {
+            display: block;
+        }
+
+        .login-text {
+            display: none;
+        }
+    }
+}
+
 .theme-toggle {
     display: grid;
     place-items: center;

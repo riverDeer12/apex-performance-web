@@ -9,12 +9,12 @@
 - **Zadnje ažurirano:** 2026-12-26
 
 ## Zadnje isporučeno
+- 2026-12-26 Naslovnica na mobitelu: tema, jezik s dva slova (HR) pa ikona za prijavu
 - 2026-12-26 Mobitel: tablice Treninzi, Klijenti i Zahtjevi su kartice (naziv, stanje i gumbi odmah vidljivi, bez vodoravnog pomicanja)
 - 2026-12-25 Naslovnica: „osobni trener” umjesto „personalni trener” u naslovu, opisu i podacima za Google
 - 2026-12-23 Generiraj raspored: pregled termina sljedećih 7 dana (klijenti, preskočeni bez kredita, zauzeti termini, broj kredita) prije potvrde
 - 2026-12-23 Potpis treninga u detaljima (tko je napravio, pokrenuo, završio i označio odrađenim) i oznaka „Nije spremio trener“ u tablici treninga
 - 2026-12-23 Generiraj raspored: tekst potvrde i priručnik prate API (klijent bez kredita preskače se sam, ostali dobivaju termin)
-- 2026-12-23 Naslovnica: lokalni SEO za Rijeku (naslov, opis, podaci za Google, robots.txt i sitemap) i jasnije greške u obrascu za upit, WhatsApp nakon slanja i mjerenje upita u Analyticsu
 
 ## Čeka
 - Naslovnica: od vlasnika izjave klijenata, okvirna cijena private coachinga i teretane u Rijeci gdje trener radi (smiju li se navesti).
