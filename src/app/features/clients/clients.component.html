@@ -20,6 +20,8 @@
     responsiveLayout="scroll"
     showCurrentPageReport="true"
     [currentPageReportTemplate]="'common.entriesTemplate' | translate"
+
+    styleClass="table-cards"
 >
     <ng-template>
         <div class="flex justify-between items-center flex-column sm:flex-row">
@@ -66,10 +68,10 @@
     </ng-template>
     <ng-template #body let-client>
         <tr [style]="{ 'background-color': client.credits <= 0 ? '#f8d7dacc' : '' }">
-            <td>
+            <td class="card-title">
                 <span class="flex items-center gap-2"><app-user-avatar [name]="client.fullName" [pictureUrl]="client.pictureUrl" size="2rem"/>{{ client.fullName }}</span>
             </td>
-            <td>
+            <td class="card-meta" [attr.data-label]="'clients.plan' | translate">
                 {{ ("clientPlans." + client.plan) | translate }}
                 <ng-container *ngIf="rulesAcceptances.get(client.id) as rules">
                     <span *ngIf="rules.isRequired" class="rules-tag" [class.rules-tag--ok]="rules.isCurrent"
@@ -79,16 +81,16 @@
                     </span>
                 </ng-container>
             </td>
-            <td>
+            <td class="card-meta" [attr.data-label]="'clients.credits' | translate">
                 {{ client.credits }}
             </td>
-            <td>
+            <td class="card-meta" [attr.data-label]="client.lastCreditsIncrease ? ('clients.lastCreditsIncrease' | translate) : null">
                 {{ client.lastCreditsIncrease | date : 'dd.MM.yyyy.' }}
             </td>
-            <td>
+            <td class="card-status">
                 {{ (client.isDeleted ? 'common.inactive' : 'common.active') | translate }}
             </td>
-            <td class="flex">
+            <td class="flex card-actions">
                 <p-button [ariaLabel]="'a11y.details' | translate" (click)="openInfoDialog(client)" class="mr-2" icon="pi pi-info-circle" severity="secondary"
                           [outlined]="true"/>
                 <p-button (click)="openGoalDialog(client)" class="mr-2" icon="pi pi-flag" severity="secondary"

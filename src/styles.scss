@@ -205,3 +205,85 @@ h1, h2, h3, h4, h5, h6,
         font-size: 16px !important;
     }
 }
+
+// Phones: a table with styleClass "table-cards" shows each row as a card instead of scrolling sideways.
+// The cell with class "card-title" leads, "card-status" sits next to it, the other cells show their
+// column name from data-label, and "card-actions" keeps all buttons in view.
+@media (max-width: 599px) {
+    .table-cards {
+        .p-datatable-table-container {
+            overflow: visible !important;
+        }
+
+        .p-datatable-table {
+            min-width: 0 !important;
+            display: block;
+        }
+
+        .p-datatable-thead {
+            display: none;
+        }
+
+        .p-datatable-tbody {
+            display: block;
+
+            > tr {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.25rem 0.75rem;
+                margin-bottom: 0.75rem;
+                padding: 0.75rem;
+                border: 1px solid var(--p-content-border-color);
+                border-radius: var(--p-content-border-radius, 8px);
+
+                > td {
+                    display: block;
+                    flex: 1 1 100%;
+                    padding: 0 !important;
+                    border: 0 !important;
+                    min-width: 0;
+                    overflow-wrap: break-word;
+
+                    &[data-label]::before {
+                        content: attr(data-label) ": ";
+                        color: var(--p-text-muted-color);
+                        font-size: 0.875rem;
+                    }
+
+                    &.card-title {
+                        order: -2;
+                        // Wide enough that the other cells go to the next lines.
+                        flex: 1 1 55%;
+                        font-weight: 600;
+                    }
+
+                    &.card-status {
+                        order: -1;
+                        flex: 0 0 auto;
+                    }
+
+                    &.card-meta {
+                        flex: 0 1 auto;
+                    }
+
+                    &.card-actions {
+                        order: 1;
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 0.5rem;
+                        margin-top: 0.5rem;
+
+                        p-button {
+                            margin: 0 !important;
+                        }
+                    }
+
+                    &:empty {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+}

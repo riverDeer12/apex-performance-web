@@ -50,6 +50,7 @@
     [showGridlines]="true"
     [paginator]="true"
     responsiveLayout="scroll"
+    styleClass="table-cards"
     showCurrentPageReport="true"
     [currentPageReportTemplate]="'common.entriesTemplate' | translate"
 >
@@ -84,17 +85,17 @@
     </ng-template>
     <ng-template #body let-training>
         <tr>
-            <td>{{ training.date | date: 'dd.MM.yyyy.' }}</td>
-            <td *ngIf="!isClient"><span class="flex items-center gap-2"><app-user-avatar [name]="training.client.fullName" [pictureUrl]="training.client.pictureUrl" size="2rem"/>{{ training.client.fullName }}</span></td>
-            <td>
+            <td class="card-meta" [attr.data-label]="'trainings.date' | translate">{{ training.date | date: 'dd.MM.yyyy.' }}</td>
+            <td *ngIf="!isClient" class="card-meta"><span class="flex items-center gap-2"><app-user-avatar [name]="training.client.fullName" [pictureUrl]="training.client.pictureUrl" size="2rem"/>{{ training.client.fullName }}</span></td>
+            <td class="card-title">
                 {{ training.name }}
                 <!-- Trainings are saved by the client's coach: one saved by an administrator is marked for a check. -->
                 <p-tag *ngIf="!isClient && savedByStaff(training)" severity="danger" styleClass="ml-2 whitespace-nowrap"
                        [value]="'trainings.savedByStaff' | translate" [pTooltip]="'trainings.savedByStaffHint' | translate"
                        tooltipPosition="top" />
             </td>
-            <td>{{ training.exercises.length }}</td>
-            <td>
+            <td class="card-meta" [attr.data-label]="'trainings.exercises' | translate">{{ training.exercises.length }}</td>
+            <td class="card-meta" [attr.data-label]="'trainings.heartRate' | translate">
                 <!-- Average with the range in the tooltip, from Apple Health on the client's iPhone. -->
                 <span *ngIf="training.heartRate as heartRate" class="whitespace-nowrap"
                       [pTooltip]="('trainings.heartRateMin' | translate) + ' ' + heartRate.min + ' · ' + ('trainings.heartRateMax' | translate) + ' ' + heartRate.max + ' bpm'"
@@ -103,11 +104,11 @@
                 </span>
                 <span *ngIf="!training.heartRate" class="text-muted-color">–</span>
             </td>
-            <td *ngIf="!isClient || isCoachInClientProfile">
+            <td *ngIf="!isClient || isCoachInClientProfile" class="card-status">
                 <p-tag [severity]="statusSeverity(training)" [value]="statusLabel(training)" styleClass="whitespace-nowrap"
                        [icon]="training.state === 'inProgress' ? 'pi pi-stopwatch' : training.state === 'completed' ? 'pi pi-check' : 'pi pi-calendar'" />
             </td>
-            <td class="flex">
+            <td class="flex card-actions">
                 <p-button [ariaLabel]="'a11y.details' | translate" (click)="openDetailsDialog(training)" class="mr-2" icon="pi pi-eye" severity="secondary"
                           [outlined]="true" />
                 <ng-container *ngIf="canManageTrainings">
