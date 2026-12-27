@@ -28,7 +28,11 @@
                     }
                 </button>
                 @if (isLogged) {
-                    <a routerLink="/admin/dashboard" class="button small">{{ "landing.openApp" | translate }}</a>
+                    <a routerLink="/admin/dashboard" class="button small login" [attr.aria-label]="'landing.openApp' | translate">
+                        <!-- Phones: only the app icon. -->
+                        <svg class="login-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></g></svg>
+                        <span class="login-text">{{ "landing.openApp" | translate }}</span>
+                    </a>
                 } @else {
                     <a routerLink="/authentication/login" class="button small ghost login" [attr.aria-label]="'landing.login' | translate">
                         <!-- Phones: only the user icon. -->

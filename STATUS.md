@@ -6,10 +6,10 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** production = test
-- **Zadnje ažurirano:** 2026-12-26
+- **Zadnje ažurirano:** 2026-12-27
 
 ## Zadnje isporučeno
-- 2026-12-26 Naslovnica na mobitelu: tema, jezik s dva slova (HR) pa ikona za prijavu
+- 2026-12-27 Naslovnica na mobitelu: tema, jezik s dva slova (HR) pa ikona za prijavu, odnosno za Otvori aplikaciju
 - 2026-12-26 Mobitel: tablice Treninzi, Klijenti i Zahtjevi su kartice (naziv, stanje i gumbi odmah vidljivi, bez vodoravnog pomicanja)
 - 2026-12-25 Naslovnica: „osobni trener” umjesto „personalni trener” u naslovu, opisu i podacima za Google
 - 2026-12-23 Generiraj raspored: pregled termina sljedećih 7 dana (klijenti, preskočeni bez kredita, zauzeti termini, broj kredita) prije potvrde

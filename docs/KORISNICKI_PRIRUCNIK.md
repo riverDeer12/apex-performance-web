@@ -187,7 +187,7 @@ Javna stranica na adresi https://apex-performance.fit (bez prijave) predstavlja 
 
 ### 3.1 Dijelovi stranice
 
-- **Zaglavlje** – izbor jezika („Jezik / Language“), prekidač **Tamna tema / Svijetla tema** i gumb **Prijava** (prijavljeni korisnici vide **Otvori aplikaciju**). Na mobitelu su redom: prekidač teme, oznaka jezika s dva slova (npr. **HR**; dodir otvara popis jezika) i ikona korisnika za **Prijavu**.
+- **Zaglavlje** – izbor jezika („Jezik / Language“), prekidač **Tamna tema / Svijetla tema** i gumb **Prijava** (prijavljeni korisnici vide **Otvori aplikaciju**). Na mobitelu su redom: prekidač teme, oznaka jezika s dva slova (npr. **HR**; dodir otvara popis jezika) i ikona korisnika za **Prijavu** (prijavljeni korisnici umjesto nje vide ikonu aplikacije za **Otvori aplikaciju**).
 - **Uvod** – „Trening po mjeri vašeg cilja“ i gumbi **Online coaching** i **Private coaching** koji vode izravno na obrazac za upit s već odabranim programom.
 - **Programi** („Odaberite kako želite trenirati“):
   - **Online coaching** („Gdje god trenirate“) – plan treninga u Apex aplikaciji, zapis treninga, osobni rekordi i mjere tijela, chat s trenerom, videozapisi vježbi te mobilnosti i fleksibilnosti. Cijene paketa (**Paketi**):
