@@ -463,6 +463,8 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
 - Slike ispod prvog ekrana imaju `loading="lazy"`.
 - Najmanji tekst je 12 px. Root font je 14 px, pa je to `0.857rem` (ne `0.75rem` = 10,5 px ni `text-xs`);
   `<small>` je globalno `max(12px, 0.8em)`.
+- Kvačice su 24×24 px (`--p-checkbox-width/height` pod `html:root` u `styles.scss`, jer PrimeNG svoj `:root`
+  ubacuje nakon našeg CSS-a).
 - Prigušeni tekst u svijetloj temi je `surface-600` (`--p-text-muted-color`, `--p-button-outlined-secondary-color`
   i `--p-button-text-secondary-color` u `styles.scss`), jer je Larin `surface-500` 4,3:1 na pozadini stranice.
   Za manje važan tekst koristi `var(--text-color-secondary)`, ne `opacity` (0.5 spušta kontrast na ~2,6:1).
@@ -495,7 +497,7 @@ Popis i uređivanje administratora (samo SA u izborniku).
 
 ### appointments
 Termini i sve vezano uz njih; podmape su zasebne cjeline.
-- `AppointmentsComponent` + `AppointmentsListComponent` (povijest termina), `AppointmentFormComponent`
+- `AppointmentsComponent` (povijest termina), `AppointmentFormComponent`
   (novi termin; koristi i nadzorna ploča).
 - `AppointmentService`: `GET /appointments` (status termina prijavljenog korisnika),
   `GET /appointments/occupied`, `GET /appointments/all`, `POST /appointments/`,
@@ -1111,4 +1113,4 @@ se skriva, ćelija `card-title` ide prva, `card-status` uz nju, ostale ćelije p
 Odustani), `appointmentConfirmMessage` (termin na čekanju: vrijeme, klijenti, kredit) i `requestConfirmMessage`
 (zahtjev: pošiljatelj, vrijeme; kod otkazivanja upozorenje da se otkazuje cijeli termin, kod pridruživanja kredit).
 Koriste ih `pending-appointments`, `appointment-requests` i `appointments-requests-list` (nadzorna ploča); svaki drži
-`busyId` dok zahtjev traje i greške prikazuje porukom (`getErrorMessage`). `appointments-list` se nigdje ne koristi.
+`busyId` dok zahtjev traje i greške prikazuje porukom (`getErrorMessage`).

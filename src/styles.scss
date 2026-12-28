@@ -183,6 +183,13 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 1.5rem;
 }
 
+// Checkboxes are 24 x 24 px (WCAG 2.5.8); the theme's 20 px box was 21 px with its border.
+// html:root outranks the :root rule PrimeNG injects after this stylesheet.
+html:root{
+    --p-checkbox-width: 24px;
+    --p-checkbox-height: 24px;
+}
+
 // <small> (field errors, hints) is 80% of its parent: 11.2px on 14px text. 12px is the floor.
 small{
     font-size: max(12px, 0.8em);
