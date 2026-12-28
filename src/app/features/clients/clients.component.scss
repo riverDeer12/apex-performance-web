@@ -21,3 +21,12 @@
     background: var(--p-green-100);
     color: var(--p-green-700);
 }
+
+// Client without credits: light red row; a dark red tint in the dark theme (the light one put white text on pink).
+:host ::ng-deep tr.row-no-credits {
+    background: #f8d7dacc;
+}
+
+:host-context(.app-dark) ::ng-deep tr.row-no-credits {
+    background: color-mix(in srgb, var(--p-red-500) 20%, var(--p-surface-900));
+}

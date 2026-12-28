@@ -1,0 +1,13 @@
+// Client's status cards. The colors used to be inline, so the dark theme put white text on the light
+// green/red/blue backgrounds (about 2:1); the dark theme now gets dark tints of the same colors.
+:host ::ng-deep .status-card {
+    &.status-card-ok { background: #d4eddaa8; }
+    &.status-card-empty { background: #f8d7dacc; }
+    &.status-card-waiting { background: #e8ebf4; }
+}
+
+:host-context(.app-dark) ::ng-deep .status-card {
+    &.status-card-ok { background: color-mix(in srgb, var(--p-green-500) 18%, var(--p-surface-900)); }
+    &.status-card-empty { background: color-mix(in srgb, var(--p-red-500) 20%, var(--p-surface-900)); }
+    &.status-card-waiting { background: color-mix(in srgb, var(--p-primary-color) 14%, var(--p-surface-900)); }
+}
