@@ -468,6 +468,9 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
   2,3–4:1 na bijelom. Tamna tema ostaje Larina.
 - `p-inputnumber` sa `showButtons` koristi `buttonLayout="horizontal"`: složeni gumbi bili su visoki 17 px.
 - Naslovna: polja forme upita imaju `:focus-visible` obrub od 2 px (`landing.component.scss`).
+- Boje pozadine ne pišu se u `[style]` u predlošku, nego kao klasa s varijantom za tamnu temu
+  (`:host-context(.app-dark)`): npr. kartice statusa na klijentovoj nadzornoj ploči (`dashboard.component.scss`)
+  i redak klijenta bez kredita (`clients.component.scss`). Svijetla boja uz bijeli tekst tamne teme bila je oko 2:1.
 - Svaka stranica ima `<main>` i jedan `h1` (na stranicama prijave vizualno skriven, `sr-only`).
 - Zum je dopušten (`index.html` bez `maximum-scale`/`user-scalable=no`); da se iOS ne bi zumirao na
   fokus, polja na mobitelu imaju 16px (`styles.scss`).

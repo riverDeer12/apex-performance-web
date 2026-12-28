@@ -68,7 +68,7 @@
         </tr>
     </ng-template>
     <ng-template #body let-client>
-        <tr [style]="{ 'background-color': client.credits <= 0 ? '#f8d7dacc' : '' }">
+        <tr [class.row-no-credits]="client.credits <= 0">
             <td class="card-title">
                 <span class="flex items-center gap-2"><app-user-avatar [name]="client.fullName" [pictureUrl]="client.pictureUrl" size="2rem"/>{{ client.fullName }}</span>
             </td>

@@ -37,6 +37,11 @@ import { UserPictureService, initialsOf } from "./user-picture.service";
             box-shadow: var(--user-avatar-ring, none);
         }
 
+        // Dark theme: the primary blue on its own tint was 3.9:1 for the small initials.
+        :host-context(.app-dark) .user-avatar {
+            color: #c7d4ff;
+        }
+
         img {
             width: 100%;
             height: 100%;
