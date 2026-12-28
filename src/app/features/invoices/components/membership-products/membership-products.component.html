@@ -39,7 +39,7 @@
     </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '40rem' }" [breakpoints]="{ '768px': '95vw' }"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '40rem' }" [breakpoints]="{ '768px': '95vw' }"
           [header]="(editing ? 'membershipProducts.edit' : 'membershipProducts.new') | translate">
     <form class="flex flex-col gap-4" (ngSubmit)="save()">
         <div class="flex flex-col gap-2">

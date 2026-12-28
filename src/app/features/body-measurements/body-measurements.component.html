@@ -101,14 +101,14 @@
             <td>
                 {{ bodyMeasurement.createdAt | date : 'dd.MM.yyyy. HH:mm:ss' }}
             </td>
-            <td>{{ bodyMeasurement.weight + 'kg' }}</td>
-            <td>{{ bodyMeasurement.shoulders + 'cm' }}</td>
-            <td>{{ bodyMeasurement.chest + 'cm' }}</td>
-            <td>{{ bodyMeasurement.upperArm + 'cm' }}</td>
-            <td>{{ bodyMeasurement.waist + 'cm' }}</td>
-            <td>{{ bodyMeasurement.thigh + 'cm' }}</td>
-            <td>{{ bodyMeasurement.calves + 'cm' }}</td>
-            <td>{{ bodyMeasurement.glutes + 'cm' }}</td>
+            <td>{{ bodyMeasurement.weight != null ? bodyMeasurement.weight + 'kg' : '—' }}</td>
+            <td>{{ bodyMeasurement.shoulders != null ? bodyMeasurement.shoulders + 'cm' : '—' }}</td>
+            <td>{{ bodyMeasurement.chest != null ? bodyMeasurement.chest + 'cm' : '—' }}</td>
+            <td>{{ bodyMeasurement.upperArm != null ? bodyMeasurement.upperArm + 'cm' : '—' }}</td>
+            <td>{{ bodyMeasurement.waist != null ? bodyMeasurement.waist + 'cm' : '—' }}</td>
+            <td>{{ bodyMeasurement.thigh != null ? bodyMeasurement.thigh + 'cm' : '—' }}</td>
+            <td>{{ bodyMeasurement.calves != null ? bodyMeasurement.calves + 'cm' : '—' }}</td>
+            <td>{{ bodyMeasurement.glutes != null ? bodyMeasurement.glutes + 'cm' : '—' }}</td>
             <td class="flex" *ngIf="canManageBodyMeasurements">
                 <p-button [ariaLabel]="'a11y.details' | translate" (click)="openInfoDialog(bodyMeasurement)" class="mr-2" icon="pi pi-info-circle"
                           severity="secondary"

@@ -49,7 +49,7 @@
 
 
 <!-- Preview of next week's schedule: what generating makes and who is skipped, before it changes anything. -->
-<p-dialog [(visible)]="previewVisible" [modal]="true" [dismissableMask]="true" [closable]="true"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="previewVisible" [modal]="true" [dismissableMask]="true" [closable]="true"
           [header]="'dashboard.generateConfirmHeader' | translate" [style]="{ width: '40rem' }"
           [breakpoints]="{ '640px': '95vw' }">
     <ng-container *ngIf="preview as plan">

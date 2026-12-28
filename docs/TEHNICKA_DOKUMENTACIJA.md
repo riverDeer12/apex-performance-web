@@ -454,7 +454,15 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
 - Gumb samo s ikonom uvijek dobiva ime: `[ariaLabel]="'a11y.edit' | translate"` (ključevi `a11y.*`:
   details, edit, delete, close, approve, decline, toggleActive, expand, move…, darkMode, colors, menu,
   moreActions), a obični `<button>` `[attr.aria-label]`.
-- `p-password` i `p-checkbox` dobivaju `inputId`, a `<label for>` pokazuje na njega (ne na `id` komponente).
+- `p-password`, `p-checkbox`, `p-datepicker` i `p-inputnumber` dobivaju `inputId`, a `<label for>` pokazuje na njega
+  (ne na `id` komponente; `id` s istom vrijednošću na omotaču se ne ponavlja).
+- `p-select` i `p-multiselect` (fokusira se `span` s `role="combobox"`, pa `<label for>` ne radi): oznaka dobiva
+  `id="<polje>-label"`, a komponenta `ariaLabelledBy="<polje>-label"`.
+- Ugrađeni `<p-dialog>` dobiva `[closeAriaLabel]="'a11y.close' | translate"`; PrimeNG inače ostavlja gumb za
+  zatvaranje bez imena (ne čita globalni prijevod).
+- Ikonski gumb s `pTooltip` dobiva i `[ariaLabel]` s istim ključem; tooltip čitač ekrana ne čita.
+- Oznake (`p-tag`) u svijetloj temi imaju pozadinu u 700 nijansi (`styles.scss`), jer je bijeli tekst na 500 nijansama
+  2,3–3,8:1.
 - Svaka stranica ima `<main>` i jedan `h1` (na stranicama prijave vizualno skriven, `sr-only`).
 - Zum je dopušten (`index.html` bez `maximum-scale`/`user-scalable=no`); da se iOS ne bi zumirao na
   fokus, polja na mobitelu imaju 16px (`styles.scss`).

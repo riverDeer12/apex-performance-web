@@ -77,7 +77,7 @@
                           severity="secondary"
                           [outlined]="true"/>
                 @if (!coach.isDeleted) {
-                    <p-button (click)="resendCredentials(coach)" class="mr-2" icon="pi pi-envelope" severity="secondary"
+                    <p-button [ariaLabel]="'credentials.resend' | translate" (click)="resendCredentials(coach)" class="mr-2" icon="pi pi-envelope" severity="secondary"
                               [outlined]="true" [pTooltip]="'credentials.resend' | translate" tooltipPosition="top"/>
                 }
                 <p-button [ariaLabel]="'a11y.delete' | translate" (click)="confirmDelete(coach)" icon="pi pi-trash" severity="danger"

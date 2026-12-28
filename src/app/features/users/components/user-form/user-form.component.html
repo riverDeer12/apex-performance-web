@@ -38,8 +38,8 @@
                    id="email-input">{{ "common.required" | translate }}</small>
         </div>
         <div class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="roles">{{ "common.roles" | translate }}</label>
-            <p-multiselect [filter]="true" appendTo="body" styleClass="w-full" [options]="roles"
+            <label id="roles-label">{{ "common.roles" | translate }}</label>
+            <p-multiselect ariaLabelledBy="roles-label" [filter]="true" appendTo="body" styleClass="w-full" [options]="roles"
                            formControlName="roles" optionLabel="name" optionValue="id"
                            id="roles"/>
             <small class="p-error"

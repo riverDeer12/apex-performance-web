@@ -48,7 +48,7 @@
     </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="editVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '30rem' }"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="editVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '30rem' }"
           [breakpoints]="{ '640px': '95vw' }" [header]="(editRow ? 'workoutTypes.edit' : 'workoutTypes.new') | translate">
     <form class="flex flex-col gap-4" (ngSubmit)="saveEdit()">
         <div class="flex flex-col gap-2">

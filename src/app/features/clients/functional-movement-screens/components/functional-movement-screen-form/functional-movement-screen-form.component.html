@@ -1,8 +1,8 @@
 <form [formGroup]="form" (submit)="submit()">
     <div class="formgrid grid">
         <div class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="client">{{ "common.clients" | translate }}</label>
-            <p-select [filter]="true" [options]="clients"
+            <label id="client-label">{{ "common.clients" | translate }}</label>
+            <p-select ariaLabelledBy="client-label" [filter]="true" [options]="clients"
                       appendTo="body" styleClass="w-full"
                       formControlName="client" optionLabel="fullName" optionValue="id"
                       id="client" />
@@ -65,7 +65,7 @@
                    id="rotaryStability-input">{{ "common.required" | translate }}</small>
         </div>
         <div class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="deepSquat">{{ "fms.shoulderMobility" | translate }}</label>
+            <label for="shoulderMobility">{{ "fms.shoulderMobility" | translate }}</label>
             <textarea id="shoulderMobility" pInputText
                       class="w-full {{ validationService.getInputClass(form, 'shoulderMobility', 'required') }}"
                       formControlName="shoulderMobility"></textarea>

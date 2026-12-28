@@ -251,7 +251,7 @@
     </section>
 </div>
 
-<p-dialog
+<p-dialog [closeAriaLabel]="'a11y.close' | translate"
     [(visible)]="newChatVisible"
     [header]="'chat.newChat' | translate"
     [modal]="true"
@@ -259,8 +259,8 @@
     [breakpoints]="{ '575px': '95vw' }"
 >
     <div class="flex flex-col gap-2">
-        <label for="chat-contact">{{ (isCoach ? "chat.chooseClient" : "chat.chooseCoach") | translate }}</label>
-        <p-select
+        <label id="chat-contact-label">{{ (isCoach ? "chat.chooseClient" : "chat.chooseCoach") | translate }}</label>
+        <p-select ariaLabelledBy="chat-contact-label"
             inputId="chat-contact"
             [options]="contactOptions"
             [(ngModel)]="newChatContactId"
@@ -289,7 +289,7 @@
 
 <p-menu #menu [model]="menuItems" [popup]="true" appendTo="body" />
 
-<p-dialog
+<p-dialog [closeAriaLabel]="'a11y.close' | translate"
     [visible]="!!previewUrl"
     (visibleChange)="!$event && (previewUrl = null)"
     [modal]="true"
@@ -301,7 +301,7 @@
     <img *ngIf="previewUrl" [src]="previewUrl" [alt]="'chat.image' | translate" class="chat__preview" />
 </p-dialog>
 
-<p-dialog
+<p-dialog [closeAriaLabel]="'a11y.close' | translate"
     [(visible)]="workoutVisible"
     [header]="'chat.shareWorkout' | translate"
     [modal]="true"
@@ -309,8 +309,8 @@
     [breakpoints]="{ '575px': '95vw' }"
 >
     <div class="flex flex-col gap-2">
-        <label for="chat-workout">{{ "chat.chooseWorkout" | translate }}</label>
-        <p-select
+        <label id="chat-workout-label">{{ "chat.chooseWorkout" | translate }}</label>
+        <p-select ariaLabelledBy="chat-workout-label"
             inputId="chat-workout"
             [options]="workoutOptions"
             [(ngModel)]="workoutId"
@@ -347,7 +347,7 @@
     </ng-template>
 </p-dialog>
 
-<p-dialog
+<p-dialog [closeAriaLabel]="'a11y.close' | translate"
     [(visible)]="reportVisible"
     [header]="'chat.report' | translate"
     [modal]="true"

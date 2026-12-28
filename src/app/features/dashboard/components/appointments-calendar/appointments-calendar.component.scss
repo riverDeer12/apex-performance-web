@@ -78,7 +78,7 @@
 }
 
 .calendar-appointment-type {
-    opacity: 0.75;
+    // No opacity: on the muted occupied slot it dropped the text under 4.5:1.
     font-size: 0.857rem;
 }
 

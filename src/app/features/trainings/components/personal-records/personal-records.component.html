@@ -1,6 +1,6 @@
 <div *ngIf="!isClient" class="my-3 flex flex-col gap-2 max-w-md">
-    <label for="client">{{ "trainings.client" | translate }}</label>
-    <p-select [filter]="true" [options]="clients" [(ngModel)]="selectedClient" optionLabel="fullName" optionValue="id"
+    <label id="client-label">{{ "trainings.client" | translate }}</label>
+    <p-select ariaLabelledBy="client-label" [filter]="true" [options]="clients" [(ngModel)]="selectedClient" optionLabel="fullName" optionValue="id"
               appendTo="body" styleClass="w-full" inputId="client" [showClear]="true"
               [placeholder]="'personalRecords.selectClient' | translate" (onChange)="loadRecords()" />
 </div>

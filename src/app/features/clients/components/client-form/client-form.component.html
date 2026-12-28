@@ -19,7 +19,7 @@
                    id="lastName-input">{{ "common.required" | translate }}</small>
         </div>
         <div class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="lastName">{{ "common.email" | translate }}</label>
+            <label for="email">{{ "common.email" | translate }}</label>
             <input type="text" class="w-full {{validationService.getInputClass(form, 'email', 'required')}}"
                    id="email"
                    pInputText formControlName="email"/>
@@ -49,16 +49,16 @@
                    id="credits-input">{{ "common.required" | translate }}</small>
         </div>
         <div class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="plan">{{ "clients.plan" | translate }}</label>
-            <p-select [options]="planOptions" optionLabel="label" optionValue="value"
+            <label id="plan-label">{{ "clients.plan" | translate }}</label>
+            <p-select ariaLabelledBy="plan-label" [options]="planOptions" optionLabel="label" optionValue="value"
                       appendTo="body" styleClass="w-full" formControlName="plan" inputId="plan" />
             <small class="p-error"
                    *ngIf="validationService.hasErrors(form, 'plan', 'required')"
                    id="plan-input">{{ "common.required" | translate }}</small>
         </div>
         <div *ngIf="userRole != userRoles.Coach" class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="coaches">{{ "common.coaches" | translate }}</label>
-            <p-multi-select [filter]="true" [options]="coaches"
+            <label id="coaches-label">{{ "common.coaches" | translate }}</label>
+            <p-multi-select ariaLabelledBy="coaches-label" [filter]="true" [options]="coaches"
                             appendTo="body" styleClass="w-full"
                             formControlName="coaches" optionLabel="fullName" optionValue="id"
                             id="coaches" />

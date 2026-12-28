@@ -70,19 +70,19 @@
     </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '52rem' }" [breakpoints]="{ '768px': '95vw' }"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '52rem' }" [breakpoints]="{ '768px': '95vw' }"
           [header]="'invoices.new' | translate">
     <form class="flex flex-col gap-4" (ngSubmit)="save()">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="flex flex-col gap-2">
-                <label for="invoiceClient">{{ "invoices.client" | translate }}</label>
-                <p-select inputId="invoiceClient" name="clientId" [(ngModel)]="form.clientId" [options]="clients"
+                <label id="invoiceClient-label">{{ "invoices.client" | translate }}</label>
+                <p-select ariaLabelledBy="invoiceClient-label" inputId="invoiceClient" name="clientId" [(ngModel)]="form.clientId" [options]="clients"
                           optionLabel="fullName" optionValue="id" [filter]="true" appendTo="body"
                           [placeholder]="'invoices.pickClient' | translate" (onChange)="onClientChange()" />
             </div>
             <div class="flex flex-col gap-2">
-                <label for="invoicePlan">{{ "invoices.plan" | translate }}</label>
-                <p-select inputId="invoicePlan" name="plan" [(ngModel)]="form.plan" [options]="plans" optionLabel="label"
+                <label id="invoicePlan-label">{{ "invoices.plan" | translate }}</label>
+                <p-select ariaLabelledBy="invoicePlan-label" inputId="invoicePlan" name="plan" [(ngModel)]="form.plan" [options]="plans" optionLabel="label"
                           optionValue="value" appendTo="body" (onChange)="onPlanChange()" />
             </div>
             <div class="flex flex-col gap-2">

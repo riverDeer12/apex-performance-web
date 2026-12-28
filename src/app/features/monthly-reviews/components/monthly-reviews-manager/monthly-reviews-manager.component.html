@@ -2,13 +2,13 @@
     <form [formGroup]="form" (submit)="submit()" class="flex flex-col gap-4">
         <div class="grid grid-cols-12 gap-4">
             <div class="col-span-12 md:col-span-6 flex flex-col gap-2">
-                <label for="month">{{ "monthlyReviews.month" | translate }}</label>
-                <p-select [options]="monthOptions" optionLabel="label" optionValue="value" appendTo="body"
+                <label id="month-label">{{ "monthlyReviews.month" | translate }}</label>
+                <p-select ariaLabelledBy="month-label" [options]="monthOptions" optionLabel="label" optionValue="value" appendTo="body"
                           styleClass="w-full" formControlName="month" inputId="month" />
             </div>
             <div class="col-span-12 md:col-span-6 flex flex-col gap-2">
-                <label for="year">{{ "monthlyReviews.year" | translate }}</label>
-                <p-select [options]="yearOptions" optionLabel="label" optionValue="value" appendTo="body"
+                <label id="year-label">{{ "monthlyReviews.year" | translate }}</label>
+                <p-select ariaLabelledBy="year-label" [options]="yearOptions" optionLabel="label" optionValue="value" appendTo="body"
                           styleClass="w-full" formControlName="year" inputId="year" />
             </div>
             <div class="col-span-12 flex flex-col gap-2">
