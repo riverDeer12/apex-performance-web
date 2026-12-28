@@ -5,7 +5,7 @@
 - **Projekt:** Apex Performance – web (Angular)
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** test ispred production (dorada UI-ja, krug 2, čeka provjeru vlasnika na testu)
+- **Verzija:** production = test
 - **Zadnje ažurirano:** 2026-12-28
 
 ## Zadnje isporučeno
