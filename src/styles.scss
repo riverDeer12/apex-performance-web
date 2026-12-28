@@ -198,6 +198,51 @@ html:root:not(.app-dark){
     --p-tag-danger-background: var(--p-red-700);
 }
 
+// Colored buttons in the light theme: Lara uses the 500 shades for filled backgrounds (white text) and for
+// outlined/text button labels, 2.3–4:1 on white. The 700 shades are 5:1 or more (WCAG AA 4.5:1).
+html:root:not(.app-dark){
+    --p-button-success-background: var(--p-green-700);
+    --p-button-success-border-color: var(--p-green-700);
+    --p-button-success-hover-background: var(--p-green-800);
+    --p-button-success-hover-border-color: var(--p-green-800);
+    --p-button-success-active-background: var(--p-green-900);
+    --p-button-success-active-border-color: var(--p-green-900);
+    --p-button-outlined-success-color: var(--p-green-700);
+    --p-button-text-success-color: var(--p-green-700);
+    --p-button-info-background: var(--p-sky-700);
+    --p-button-info-border-color: var(--p-sky-700);
+    --p-button-info-hover-background: var(--p-sky-800);
+    --p-button-info-hover-border-color: var(--p-sky-800);
+    --p-button-info-active-background: var(--p-sky-900);
+    --p-button-info-active-border-color: var(--p-sky-900);
+    --p-button-outlined-info-color: var(--p-sky-700);
+    --p-button-text-info-color: var(--p-sky-700);
+    --p-button-warn-background: var(--p-orange-700);
+    --p-button-warn-border-color: var(--p-orange-700);
+    --p-button-warn-hover-background: var(--p-orange-800);
+    --p-button-warn-hover-border-color: var(--p-orange-800);
+    --p-button-warn-active-background: var(--p-orange-900);
+    --p-button-warn-active-border-color: var(--p-orange-900);
+    --p-button-outlined-warn-color: var(--p-orange-700);
+    --p-button-text-warn-color: var(--p-orange-700);
+    --p-button-help-background: var(--p-purple-700);
+    --p-button-help-border-color: var(--p-purple-700);
+    --p-button-help-hover-background: var(--p-purple-800);
+    --p-button-help-hover-border-color: var(--p-purple-800);
+    --p-button-help-active-background: var(--p-purple-900);
+    --p-button-help-active-border-color: var(--p-purple-900);
+    --p-button-outlined-help-color: var(--p-purple-700);
+    --p-button-text-help-color: var(--p-purple-700);
+    --p-button-danger-background: var(--p-red-700);
+    --p-button-danger-border-color: var(--p-red-700);
+    --p-button-danger-hover-background: var(--p-red-800);
+    --p-button-danger-hover-border-color: var(--p-red-800);
+    --p-button-danger-active-background: var(--p-red-900);
+    --p-button-danger-active-border-color: var(--p-red-900);
+    --p-button-outlined-danger-color: var(--p-red-700);
+    --p-button-text-danger-color: var(--p-red-700);
+}
+
 // <small> (field errors, hints) is 80% of its parent: 11.2px on 14px text. 12px is the floor.
 small{
     font-size: max(12px, 0.8em);
