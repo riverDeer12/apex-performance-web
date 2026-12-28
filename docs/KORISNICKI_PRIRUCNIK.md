@@ -511,6 +511,8 @@ Termin koji kreira trener odmah je **odobren**, a svakom klijentu skida se jedan
 - **Zahtjevi za otkazivanje** – **Odobri** otkazuje termin i vraća kredit klijentima; **Odbij** ostavlja termin.
 - **Zahtjevi za pridruživanje** – **Odobri** dodaje klijenta u postojeći termin (skida se kredit); **Odbij** odbija zahtjev.
 
+**Odobri** i **Odbij** (ovdje i u **Zahtjevima na čekanju** na nadzornoj ploči) prvo otvaraju potvrdu s klijentom, vremenom termina i onim što se događa (npr. **Odobriti zahtjev?** – „Otkazuje se cijeli termin, za sve klijente u njemu, i svakome se vraća kredit ako mu je bio skinut.”). Fokus je na **Odustani**, pa Enter ne potvrđuje. Dok zahtjev traje, gumbi su onemogućeni; ako ne uspije, pojavi se poruka (npr. **Zahtjev nije odobren**) i popis se osvježi.
+
 Gumbi **Termin** i **Zahtjev** otvaraju detalje, a stupac **Komentar** prikazuje objašnjenje klijenta. Klijenti o odluci dobivaju obavijest/e-mail.
 
 ![Tablica Zahtjevi za otkazivanje sa statusima Odobren i Odbijen te gumbima Termin i Zahtjev; gumbi Odobri i Odbij prikazuju se samo kod zahtjeva na čekanju (pošiljatelji i komentari su zamagljeni)](images/trener-zahtjevi-otkazivanje.webp)

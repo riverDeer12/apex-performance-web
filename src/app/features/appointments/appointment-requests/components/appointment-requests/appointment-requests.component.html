@@ -55,11 +55,11 @@
             <td class="card-actions">
                 <p-button [ariaLabel]="'a11y.approve' | translate"
                         *ngIf="areActionsEnabled(appointmentRequest)"
-                        (click)="approve(appointmentRequest)" class="mr-2" icon="pi pi-check" severity="success"
+                        (click)="approve(appointmentRequest)" [disabled]="busyId === appointmentRequest.id" class="mr-2" icon="pi pi-check" severity="success"
                         [outlined]="true"/>
                 <p-button [ariaLabel]="'a11y.decline' | translate"
                         *ngIf="areActionsEnabled(appointmentRequest)"
-                        (click)="decline(appointmentRequest)" class="mr-2" icon="pi pi-times"
+                        (click)="decline(appointmentRequest)" [disabled]="busyId === appointmentRequest.id" class="mr-2" icon="pi pi-times"
                         severity="danger"
                         [outlined]="true"/>
                 <p *ngIf="isStatusTextVisible(appointmentRequest)"

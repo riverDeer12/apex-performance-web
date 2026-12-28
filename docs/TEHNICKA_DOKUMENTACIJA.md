@@ -1089,3 +1089,11 @@ se skriva, ćelija `card-title` ide prva, `card-status` uz nju, ostale ćelije p
 `data-label` (`[attr.data-label]="'kljuc' | translate"`), a `card-actions` ide zadnja i drži sve gumbe vidljive.
 Ćelija bez `data-label` (npr. komentar kad ga nema) nema oznaku. Primijenjeno na `trainings`, `clients`,
 `appointment-requests` i `pending-appointments` (`styleClass="table-cards"`).
+
+### Potvrde za Odobri i Odbij
+
+`shared/extensions/appointment-confirmations.ts`: `confirmApproveOrDecline` (globalni `ConfirmationService`, fokus na
+Odustani), `appointmentConfirmMessage` (termin na čekanju: vrijeme, klijenti, kredit) i `requestConfirmMessage`
+(zahtjev: pošiljatelj, vrijeme; kod otkazivanja upozorenje da se otkazuje cijeli termin, kod pridruživanja kredit).
+Koriste ih `pending-appointments`, `appointment-requests` i `appointments-requests-list` (nadzorna ploča); svaki drži
+`busyId` dok zahtjev traje i greške prikazuje porukom (`getErrorMessage`). `appointments-list` se nigdje ne koristi.
