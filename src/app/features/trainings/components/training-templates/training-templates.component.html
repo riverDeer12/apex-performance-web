@@ -42,7 +42,7 @@
             <td *ngIf="isAdministrator">{{ template.authorName || '-' }}</td>
             <td>
                 <div class="flex gap-2">
-                    <p-button (click)="openAssignDialog(template)" icon="pi pi-send" severity="primary"
+                    <p-button [ariaLabel]="'trainingTemplates.assign' | translate" (click)="openAssignDialog(template)" icon="pi pi-send" severity="primary"
                               [outlined]="true" [pTooltip]="'trainingTemplates.assign' | translate"
                               tooltipPosition="top" />
                     <ng-container *ngIf="template.canEdit">
@@ -62,13 +62,13 @@
     </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="assignVisible" [modal]="true" [dismissableMask]="true"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="assignVisible" [modal]="true" [dismissableMask]="true"
           [header]="('trainingTemplates.assign' | translate) + ': ' + (assignTemplate?.name ?? '')"
           [style]="{ width: '32rem' }" [breakpoints]="{ '640px': '95vw' }">
     <div class="flex flex-col gap-4">
         <div class="flex flex-col gap-2">
-            <label for="assignClients">{{ "common.clients" | translate }}</label>
-            <p-multiselect [options]="clients" [(ngModel)]="assignClients" optionLabel="fullName" optionValue="id"
+            <label id="assignClients-label">{{ "common.clients" | translate }}</label>
+            <p-multiselect ariaLabelledBy="assignClients-label" [options]="clients" [(ngModel)]="assignClients" optionLabel="fullName" optionValue="id"
                            [filter]="true" appendTo="body" styleClass="w-full" inputId="assignClients"
                            display="chip" />
         </div>

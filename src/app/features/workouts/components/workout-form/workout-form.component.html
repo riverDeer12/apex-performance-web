@@ -59,8 +59,8 @@
         </div>
 
         <div class="field col-12">
-            <label for="workoutTypes">{{ "workouts.workoutTypes" | translate }}</label>
-            <p-multiselect [filter]="true" appendTo="body"
+            <label id="workoutTypes-label">{{ "workouts.workoutTypes" | translate }}</label>
+            <p-multiselect ariaLabelledBy="workoutTypes-label" [filter]="true" appendTo="body"
                            styleClass="w-full" [options]="workoutTypes"
                            formControlName="workoutTypes" optionLabel="displayName" optionValue="id"
                            display="chip"
@@ -68,16 +68,16 @@
         </div>
 
         <div class="field col-12 md:col-6">
-            <label for="muscles">{{ "workouts.primaryMuscles" | translate }}</label>
-            <p-multiselect appendTo="body" styleClass="w-full" [options]="muscleOptions"
+            <label id="muscles-label">{{ "workouts.primaryMuscles" | translate }}</label>
+            <p-multiselect ariaLabelledBy="muscles-label" appendTo="body" styleClass="w-full" [options]="muscleOptions"
                            formControlName="muscles" optionLabel="label" optionValue="value"
                            display="chip" [showToggleAll]="false" inputId="muscles"
                            (onChange)="onMusclesChange('muscles')"/>
         </div>
 
         <div class="field col-12 md:col-6">
-            <label for="secondaryMuscles">{{ "workouts.secondaryMuscles" | translate }}</label>
-            <p-multiselect appendTo="body" styleClass="w-full" [options]="muscleOptions"
+            <label id="secondaryMuscles-label">{{ "workouts.secondaryMuscles" | translate }}</label>
+            <p-multiselect ariaLabelledBy="secondaryMuscles-label" appendTo="body" styleClass="w-full" [options]="muscleOptions"
                            formControlName="secondaryMuscles" optionLabel="label" optionValue="value"
                            display="chip" [showToggleAll]="false" inputId="secondaryMuscles"
                            (onChange)="onMusclesChange('secondaryMuscles')"/>
@@ -85,8 +85,8 @@
         </div>
 
         <div class="field col-12 flex flex-col gap-2">
-            <label for="paceType">{{ "workouts.paceType" | translate }}</label>
-            <p-select inputId="paceType" formControlName="paceType" [options]="paceOptions" optionLabel="label"
+            <label id="paceType-label">{{ "workouts.paceType" | translate }}</label>
+            <p-select ariaLabelledBy="paceType-label" inputId="paceType" formControlName="paceType" [options]="paceOptions" optionLabel="label"
                       optionValue="value" appendTo="body" styleClass="w-full md:w-80" />
             <small class="text-muted-color">{{ "workouts.paceTypeHint" | translate }}</small>
         </div>

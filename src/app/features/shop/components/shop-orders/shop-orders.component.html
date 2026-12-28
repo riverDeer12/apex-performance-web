@@ -54,7 +54,7 @@
     </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="detailsVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '40rem' }"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="detailsVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '40rem' }"
           [breakpoints]="{ '640px': '95vw' }" [header]="('shop.order' | translate) + ' ' + (selected?.number ?? '')">
     <div *ngIf="selected as order" class="flex flex-col gap-4">
         <div class="flex items-center gap-2 flex-wrap">

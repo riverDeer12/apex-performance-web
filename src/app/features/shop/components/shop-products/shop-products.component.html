@@ -62,7 +62,7 @@
     </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '960px': '95vw' }"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '50rem' }" [breakpoints]="{ '960px': '95vw' }"
           [header]="(editing ? 'shop.editProduct' : 'shop.newProduct') | translate">
     <form class="flex flex-col gap-4" (ngSubmit)="save()">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -97,8 +97,8 @@
         </div>
 
         <div class="flex flex-col gap-2">
-            <label for="productGender">{{ "shop.gender" | translate }}</label>
-            <p-select inputId="productGender" name="gender" [(ngModel)]="form.gender" [options]="genderOptions"
+            <label id="productGender-label">{{ "shop.gender" | translate }}</label>
+            <p-select ariaLabelledBy="productGender-label" inputId="productGender" name="gender" [(ngModel)]="form.gender" [options]="genderOptions"
                       optionLabel="label" optionValue="value" class="w-full md:w-80" appendTo="body" />
         </div>
 
@@ -118,8 +118,8 @@
         </div>
 
         <div class="flex flex-col gap-2">
-            <label for="productRelated">{{ "shop.related" | translate }}</label>
-            <p-multiselect inputId="productRelated" name="related" [(ngModel)]="form.relatedProductIds"
+            <label id="productRelated-label">{{ "shop.related" | translate }}</label>
+            <p-multiselect ariaLabelledBy="productRelated-label" inputId="productRelated" name="related" [(ngModel)]="form.relatedProductIds"
                            [options]="relatedOptions" optionLabel="label" optionValue="id" [filter]="true"
                            display="chip" [selectionLimit]="12" appendTo="body"
                            [placeholder]="'shop.relatedPlaceholder' | translate" class="w-full" />

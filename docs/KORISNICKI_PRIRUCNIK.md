@@ -387,6 +387,8 @@ Ako u razdoblju nema odrađenih treninga, stoji „U ovom razdoblju nema odrađe
 
 Popis mjerenja koja je upisao trener: **Vrijeme mjerenja**, **Težina**, **Ramena**, **Prsa**, **Nadlaktica**, **Struk**, **Bedro**, **Listovi**, **Stražnjica**. Iznad tablice je graf **Napredak u težini** sa zadnjom težinom, promjenom od prvog mjerenja i brojem mjerenja (graf se prikazuje od dva mjerenja nadalje). Klijent mjerenja samo pregledava.
 
+Mjera koja nije upisana (npr. gluteus, koji nije obavezan) u tablici se prikazuje kao „—“.
+
 ### 4.9 Vježbe
 
 **Gdje:** **Vježbe → Vježbe**.

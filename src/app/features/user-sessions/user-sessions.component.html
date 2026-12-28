@@ -110,7 +110,7 @@
     </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="historyVisible" [modal]="true" [dismissableMask]="true" [header]="historyHeader"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="historyVisible" [modal]="true" [dismissableMask]="true" [header]="historyHeader"
           [style]="{ width: '62rem' }" [breakpoints]="{ '960px': '95vw' }">
     <p-table [value]="history" [loading]="historyLoading" [rows]="10" [paginator]="history.length > 10"
              [showGridlines]="true" responsiveLayout="scroll">

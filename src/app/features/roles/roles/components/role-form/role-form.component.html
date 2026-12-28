@@ -19,8 +19,8 @@
                    id="description-input">{{ "common.required" | translate }}</small>
         </div>
         <div class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="permissions">{{ "common.permissions" | translate }}</label>
-            <p-multiselect [filter]="true" appendTo="body"
+            <label id="permissions-label">{{ "common.permissions" | translate }}</label>
+            <p-multiselect ariaLabelledBy="permissions-label" [filter]="true" appendTo="body"
                            styleClass="w-full" [options]="permissions"
                            formControlName="permissions" optionLabel="name" optionValue="id"
                            id="permissions"/>
@@ -29,8 +29,8 @@
                    id="permissions-input">{{ "common.required" | translate }}</small>
         </div>
         <div class="field col-12 xl:col-6 lg:col-6 md:col-6">
-            <label for="users">{{ "common.users" | translate }}</label>
-            <p-multiselect [filter]="true" appendTo="body"
+            <label id="users-label">{{ "common.users" | translate }}</label>
+            <p-multiselect ariaLabelledBy="users-label" [filter]="true" appendTo="body"
                            styleClass="w-full" [options]="users"
                            formControlName="users" optionLabel="username" optionValue="id"
                            id="users"/>

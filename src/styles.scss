@@ -190,6 +190,14 @@ html:root{
     --p-checkbox-height: 24px;
 }
 
+// Tags (p-tag) in the light theme: white text on Lara's 500 shades is 2.3–3.8:1; the 700 shades are 5:1 or more.
+html:root:not(.app-dark){
+    --p-tag-success-background: var(--p-green-700);
+    --p-tag-info-background: var(--p-sky-700);
+    --p-tag-warn-background: var(--p-orange-700);
+    --p-tag-danger-background: var(--p-red-700);
+}
+
 // <small> (field errors, hints) is 80% of its parent: 11.2px on 14px text. 12px is the floor.
 small{
     font-size: max(12px, 0.8em);

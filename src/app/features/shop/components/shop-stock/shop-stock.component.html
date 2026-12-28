@@ -88,7 +88,7 @@
     </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="adjustVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '28rem' }"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="adjustVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '28rem' }"
           [breakpoints]="{ '640px': '95vw' }" [header]="'shop.adjustStock' | translate">
     <form *ngIf="adjusting" class="flex flex-col gap-4" (ngSubmit)="saveAdjust()">
         <div>
@@ -97,8 +97,8 @@
                 {{ adjusting.stock }}</div>
         </div>
         <div class="flex flex-col gap-2">
-            <label for="stockReason">{{ "shop.stockReason" | translate }}</label>
-            <p-select inputId="stockReason" name="reason" [(ngModel)]="reason" [options]="reasons" optionLabel="label"
+            <label id="stockReason-label">{{ "shop.stockReason" | translate }}</label>
+            <p-select ariaLabelledBy="stockReason-label" inputId="stockReason" name="reason" [(ngModel)]="reason" [options]="reasons" optionLabel="label"
                       optionValue="value" appendTo="body" />
         </div>
         <div class="flex flex-col gap-2">
@@ -119,7 +119,7 @@
     </form>
 </p-dialog>
 
-<p-dialog [(visible)]="historyVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '44rem' }"
+<p-dialog [closeAriaLabel]="'a11y.close' | translate" [(visible)]="historyVisible" [modal]="true" [dismissableMask]="true" [style]="{ width: '44rem' }"
           [breakpoints]="{ '768px': '95vw' }"
           [header]="('shop.history' | translate) + ': ' + (history?.productName ?? '') + (history && variantName(history) ? ' · ' + variantName(history) : '')">
     <p *ngIf="historyLoading" class="text-muted-color">…</p>
