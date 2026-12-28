@@ -61,6 +61,7 @@ Većina popisa u aplikaciji su tablice s ovim zajedničkim mogućnostima:
 
 - klik na naslov stupca sortira tablicu,
 - ikona lijevka u naslovu stupca filtrira podatke, gumb **Očisti** briše sve filtre,
+- polje **Pretraži** iznad tablice traži po svim stupcima,
 - ispod tablice je straničenje i natpis „Ukupno unosa: …“,
 - ikona **i** otvara detalje, **olovka** uređivanje, **kanta** brisanje ili deaktivaciju (uvijek uz potvrdu **Da** / **Ne**).
 

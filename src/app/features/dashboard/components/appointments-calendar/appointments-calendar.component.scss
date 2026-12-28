@@ -35,12 +35,13 @@
 
 .calendar-day-name {
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: 0.857rem;
 }
 
 .calendar-day-date {
-    font-size: 0.75rem;
-    opacity: 0.7;
+    font-size: 0.857rem;
+    // Muted color instead of opacity, which dropped the date under 4.5:1.
+    color: var(--text-color-secondary);
 }
 
 .calendar-day-body {
@@ -57,7 +58,7 @@
     border-left: 3px solid var(--p-primary-color, #3b82f6);
     border-radius: 4px;
     padding: 0.4rem 0.5rem;
-    font-size: 0.8rem;
+    font-size: 0.857rem;
 }
 
 .calendar-occupied {
@@ -78,7 +79,7 @@
 
 .calendar-appointment-type {
     opacity: 0.75;
-    font-size: 0.75rem;
+    font-size: 0.857rem;
 }
 
 .calendar-appointment-people {
@@ -96,8 +97,8 @@
 }
 
 .calendar-empty {
-    font-size: 0.8rem;
-    opacity: 0.5;
+    font-size: 0.857rem;
+    color: var(--text-color-secondary);
     text-align: center;
     margin-top: 0.5rem;
 }

@@ -48,7 +48,7 @@ button.logs-stat {
 }
 
 .logs-stat-label {
-  font-size: 0.85rem;
+  font-size: 0.857rem;
   color: var(--text-color-secondary);
 }
 
@@ -123,13 +123,13 @@ button.logs-stat {
   flex-wrap: wrap;
   gap: 0.35rem 0.75rem;
   margin-top: 0.25rem;
-  font-size: 0.78rem;
+  font-size: 0.857rem;
   color: var(--text-color-secondary);
 }
 
 .logs-chip {
   font-family: monospace;
-  font-size: 0.75rem;
+  font-size: 0.857rem;
   padding: 0.05rem 0.4rem;
   border-radius: 4px;
   background: var(--surface-ground);
@@ -165,7 +165,7 @@ button.logs-stat {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.78rem;
+  font-size: 0.857rem;
   font-weight: 600;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
@@ -173,12 +173,12 @@ button.logs-stat {
   white-space: nowrap;
 
   .pi {
-    font-size: 0.75rem;
+    font-size: 0.857rem;
   }
 }
 
 .logs-level-small {
-  font-size: 0.7rem;
+  font-size: 0.857rem;
 }
 
 .logs-level-error {
@@ -209,18 +209,18 @@ button.logs-stat {
 .logs-method {
   font-family: monospace;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: 0.857rem;
 }
 
 .logs-path {
   font-family: monospace;
-  font-size: 0.85rem;
+  font-size: 0.857rem;
   min-width: 0;
 }
 
 .logs-status {
   font-family: monospace;
-  font-size: 0.78rem;
+  font-size: 0.857rem;
   font-weight: 700;
   padding: 0 0.35rem;
   border-radius: 4px;
@@ -239,7 +239,7 @@ button.logs-stat {
 
 .logs-exception-line {
   margin-top: 0.15rem;
-  font-size: 0.8rem;
+  font-size: 0.857rem;
   color: var(--logs-error);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -256,7 +256,7 @@ button.logs-stat {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 0.3rem 1rem;
-  font-size: 0.85rem;
+  font-size: 0.857rem;
 
   > span:nth-child(odd) {
     color: var(--text-color-secondary);
@@ -278,7 +278,7 @@ button.logs-stat {
   margin: 0;
   padding: 0.75rem;
   border-radius: 8px;
-  font-size: 0.78rem;
+  font-size: 0.857rem;
   line-height: 1.45;
   white-space: pre;
   background: var(--surface-ground);
@@ -291,7 +291,7 @@ button.logs-stat {
   gap: 0.6rem;
   align-items: start;
   padding: 0.3rem 0.4rem;
-  font-size: 0.8rem;
+  font-size: 0.857rem;
   border-radius: 6px;
 }
 

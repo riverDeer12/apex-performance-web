@@ -19,14 +19,15 @@
     [currentPageReportTemplate]="'common.entriesTemplate' | translate"
 >
     <ng-template>
-        <div class="flex justify-between items-center flex-column sm:flex-row">
+        <div class="flex flex-col items-stretch gap-2 sm:flex-row sm:justify-between sm:items-center">
             <button pButton [label]="'common.clear' | translate" class="p-button-outlined mb-2" icon="pi pi-filter-slash"
                     (click)="clear(deviceTokensTable)"></button>
             <p-iconfield iconPosition="left" class="ml-auto">
                 <p-inputicon>
                     <i class="pi pi-search"></i>
                 </p-inputicon>
-                <input pInputText type="text" (input)="onGlobalFilter(deviceTokensTable, $event)"
+                <input pInputText type="text" [attr.aria-label]="'common.search' | translate"
+                       [placeholder]="'common.search' | translate" (input)="onGlobalFilter(deviceTokensTable, $event)"
                        />
             </p-iconfield>
         </div>

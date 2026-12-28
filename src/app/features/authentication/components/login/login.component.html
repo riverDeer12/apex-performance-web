@@ -58,7 +58,8 @@
                         </div>
                         <p-button type="submit" [label]="'login.signIn' | translate" styleClass="w-full mb-4"
                                   [disabled]="loadingData" [loading]="loadingData"></p-button>
-                        <p-button [link]="true" routerLink="/authentication/registration" [label]="'login.createAccount' | translate" styleClass="w-full"></p-button>
+                        <!-- A real link: routerLink on <p-button> made its wrapper a second, invisible tab stop. -->
+                        <a routerLink="/authentication/registration" class="p-button p-button-link w-full">{{ 'login.createAccount' | translate }}</a>
                     </div>
                 </form>
                 }

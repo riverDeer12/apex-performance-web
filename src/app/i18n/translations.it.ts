@@ -1,6 +1,7 @@
 // Italian texts, same keys as English and Croatian in translations.ts.
 export const it: Record<string, string> = {
     "common.required": "Questo campo è obbligatorio.",
+    "common.search": "Cerca",
     "common.emailInvalid": "L'email non è valida.",
     "common.passwordMismatch": "Le password non coincidono.",
     "common.incompleteTitle": "Dati incompleti o errati",

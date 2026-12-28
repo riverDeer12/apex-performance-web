@@ -7,6 +7,7 @@ export type Language = "en" | "hr" | "it" | "de";
 export const translations: Record<Language, Record<string, string>> = {
   en: {
     "common.required": "This field is required.",
+    "common.search": "Search",
     "common.emailInvalid": "Email is not valid.",
     "common.passwordMismatch": "Passwords are not the same.",
     "common.incompleteTitle": "Incomplete or incorrect data",
@@ -1342,6 +1343,7 @@ export const translations: Record<Language, Record<string, string>> = {
   },
   hr: {
     "common.required": "Ovo polje je obavezno.",
+    "common.search": "Pretraži",
     "common.emailInvalid": "Email nije ispravan.",
     "common.passwordMismatch": "Lozinke se ne podudaraju.",
     "common.incompleteTitle": "Nepotpuni ili netočni podaci",
