@@ -35,7 +35,7 @@
 }
 
 .recurring-calendar-count {
-  font-size: 0.75rem;
+  font-size: 0.857rem;
   font-weight: 600;
   min-width: 1.5rem;
   text-align: center;
@@ -57,7 +57,7 @@
   border-radius: 4px;
   padding: 0.4rem 0.5rem;
   background: var(--surface-ground);
-  font-size: 0.85rem;
+  font-size: 0.857rem;
   overflow-wrap: anywhere;
 
   &.clickable {
@@ -73,7 +73,7 @@
   font-weight: 600;
 
   .pi {
-    font-size: 0.75rem;
+    font-size: 0.857rem;
   }
 }
 
@@ -86,16 +86,16 @@
   flex-wrap: wrap;
   gap: 0.15rem 0.6rem;
   margin-top: 0.15rem;
-  font-size: 0.75rem;
+  font-size: 0.857rem;
   color: var(--text-color-secondary);
 
   .pi {
-    font-size: 0.7rem;
+    font-size: 0.857rem;
   }
 }
 
 .recurring-calendar-empty {
-  font-size: 0.8rem;
+  font-size: 0.857rem;
   color: var(--text-color-secondary);
   padding: 0.25rem;
 }

@@ -157,6 +157,7 @@
                 <span class="text-muted-color">{{ "today.reviewsDue" | translate }} {{ reviewDueDate | date: 'dd.MM.' }}</span>
             </div>
             <div class="meter" [class.meter-warn]="reviewsUrgent" role="progressbar"
+                 [attr.aria-label]="'today.monthlyReviews' | translate"
                  [attr.aria-valuenow]="reviewsPercent" aria-valuemin="0" aria-valuemax="100">
                 <span class="meter-fill" [style.width.%]="reviewsPercent"></span>
             </div>

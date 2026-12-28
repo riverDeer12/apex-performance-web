@@ -45,6 +45,8 @@
         color: var(--text-color-secondary);
         border-radius: 50%;
         height: 2.5rem;
+        // Square target: without a width the button was only as wide as its icon (~18 px).
+        min-width: 2.5rem;
         color: var(--text-color);
         transition: background-color var(--element-transition-duration);
         cursor: pointer;
@@ -101,6 +103,16 @@
     .layout-topbar {
         padding: 0 2rem;
 
+        @media (max-width: 575px) {
+            padding: 0 1rem;
+
+            // A 6rem logo pushed "More" off a 320 px phone; 4.5rem leaves room for the 44 px buttons.
+            .layout-topbar-logo {
+                width: 4.5rem;
+                flex: none;
+            }
+        }
+
         .layout-topbar-logo-container {
             width: auto;
         }
@@ -112,6 +124,19 @@
 
         .layout-topbar-menu-button {
             display: inline-flex;
+        }
+
+        // Touch screens: topbar buttons are 44 x 44 px; tighter gaps keep them in one row on a 360 px phone.
+        .layout-topbar-actions,
+        .layout-config-menu {
+            gap: 0.25rem;
+        }
+
+        .layout-topbar-actions > .layout-config-menu .layout-topbar-action,
+        .layout-menu-button,
+        .layout-topbar-menu-button {
+            min-width: 44px;
+            height: 44px;
         }
 
         .layout-topbar-menu {
@@ -155,6 +180,18 @@
 
         .layout-topbar-menu-content {
             flex-direction: column;
+        }
+    }
+}
+
+// Narrowest phones (320 px): 40 px topbar buttons, still well above the 24 px minimum.
+@media (max-width: 359px) {
+    .layout-topbar {
+        .layout-topbar-actions > .layout-config-menu .layout-topbar-action,
+        .layout-menu-button,
+        .layout-topbar-menu-button {
+            min-width: 40px;
+            height: 40px;
         }
     }
 }

@@ -413,7 +413,7 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
 
 - Gumb za otvaranje/zatvaranje izbornika (`layoutService.onMenuToggle()`).
 - Logo (svijetla/tamna varijanta prema temi) s poveznicom na `/`.
-- `AppConfigurator` (paleta) je u predlošku, ali skriven (`visibility: hidden`).
+- `AppConfigurator` (paleta) je u predlošku, ali skriven (klasa `hidden`, pa ne zauzima mjesto u traci).
 - `app-language-switcher variant="topbar"` – gumb s kodom jezika (HR/EN/IT/DE) i popup izbornik sa
   svim jezicima (kvačica uz trenutni).
 - Prekidač svijetle/tamne teme (ikona `pi-sun` / `pi-moon`).
@@ -424,6 +424,9 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
   Superadmin (crveno) ili Moji treninzi (trener kao klijent, narančasto, uz klasu `topbar-client-mode`
   koja crta narančastu crtu ispod trake). Stilovi su u `src/styles.scss`.
 - Odjava: čisti `ProfileService` i `UserPictureService`, zatim `logOut("/authentication/login")`.
+- Veličine gumba (`src/assets/layout/_topbar.scss`): `.layout-topbar-action` je kvadrat (`min-width` = visina,
+  2.5rem); do 991 px gumbi trake su 44×44 px s razmakom 0.25rem, do 575 px logo je širok 4.5rem i
+  bočni razmak 1rem, a do 359 px gumbi su 40×40 px, da sve stane u jedan red i na 320 px.
 
 ### 4.4 Tema (`layout/service/layout.service.ts`)
 
@@ -458,6 +461,18 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
 - `TranslationService` postavlja `<html lang>` na odabrani jezik.
 - Stranice grešaka (`not-found`, `error`, `forbidden`) su prevedene (`error.*`) i vode na `/`.
 - Slike ispod prvog ekrana imaju `loading="lazy"`.
+- Najmanji tekst je 12 px. Root font je 14 px, pa je to `0.857rem` (ne `0.75rem` = 10,5 px ni `text-xs`);
+  `<small>` je globalno `max(12px, 0.8em)`.
+- Prigušeni tekst u svijetloj temi je `surface-600` (`--p-text-muted-color`, `--p-button-outlined-secondary-color`
+  i `--p-button-text-secondary-color` u `styles.scss`), jer je Larin `surface-500` 4,3:1 na pozadini stranice.
+  Za manje važan tekst koristi `var(--text-color-secondary)`, ne `opacity` (0.5 spušta kontrast na ~2,6:1).
+- Tekst u statusnim bojama: tamnija nijansa (narančasta 800, crvena 700; u tamnoj temi 400), jer su 500
+  nijanse ispod 4,5:1 na bijelom.
+- Polje za pretragu iznad tablice ima `[attr.aria-label]` i `placeholder` s ključem `common.search`.
+- Poveznica koja izgleda kao gumb je `<a routerLink class="p-button p-button-link">`, ne `<p-button routerLink>`
+  (tada je omotač `p-button` drugi, nevidljivi tab stop).
+- Zaglavlje tablice (`#caption`) koristi Tailwind `flex-col … sm:flex-row` (`flex-column` je PrimeFlex klasa
+  koje u projektu nema, pa se zaglavlje na mobitelu nije slagalo u stupac).
 
 ### 4.5 Ostalo u `layout/`
 

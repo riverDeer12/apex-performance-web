@@ -6,7 +6,15 @@
   --today-danger: var(--p-red-500, #ef4444);
   --today-danger-soft: color-mix(in srgb, var(--today-danger) 14%, transparent);
   --today-accent-soft: color-mix(in srgb, var(--p-primary-color) 12%, transparent);
+  // Text in the status colors: the 500 shades are under 4.5:1 on white (orange 2.8:1); orange-700 is 4.47:1 on the soft badge.
+  --today-warn-text: var(--p-orange-800, #9a3412);
+  --today-danger-text: var(--p-red-700, #b91c1c);
   display: block;
+}
+
+:host-context(.app-dark) {
+  --today-warn-text: var(--p-orange-400, #fb923c);
+  --today-danger-text: var(--p-red-400, #f87171);
 }
 
 .today {
@@ -18,7 +26,7 @@
 }
 
 .today-date {
-  font-size: 0.8rem;
+  font-size: 0.857rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-color-secondary);
@@ -87,7 +95,7 @@
   }
 
   &.stat-warn .stat-caption {
-    color: var(--today-warn);
+    color: var(--today-warn-text);
     font-weight: 600;
   }
 }
@@ -110,7 +118,7 @@
 
 .stat-label {
   grid-area: label;
-  font-size: 0.85rem;
+  font-size: 0.857rem;
   color: var(--text-color-secondary);
   line-height: 1.2;
 }
@@ -131,11 +139,11 @@
 
 .stat-caption {
   grid-area: caption;
-  font-size: 0.8rem;
+  font-size: 0.857rem;
   color: var(--text-color-secondary);
 
   .pi {
-    font-size: 0.75rem;
+    font-size: 0.857rem;
   }
 }
 
@@ -192,7 +200,12 @@
 }
 
 .card-link {
-  font-size: 0.85rem;
+  font-size: 0.857rem;
+  // Tap target of at least 24 px (WCAG 2.5.8).
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0 0.25rem;
   color: var(--p-primary-color);
   text-decoration: none;
 
@@ -201,7 +214,7 @@
   }
 
   .pi {
-    font-size: 0.7rem;
+    font-size: 0.857rem;
   }
 }
 
@@ -227,7 +240,7 @@
 .timeline-time {
   display: flex;
   flex-direction: column;
-  font-size: 0.85rem;
+  font-size: 0.857rem;
   line-height: 1.25;
   padding-top: 0.3rem;
 }
@@ -280,7 +293,12 @@
 }
 
 .timeline-past {
-  opacity: 0.5;
+  // Muted color instead of half opacity: at 0.5 the time was 2.6:1 on white (WCAG AA needs 4.5:1).
+  color: var(--text-color-secondary);
+
+  .font-semibold {
+    font-weight: 400;
+  }
 
   .timeline-dot::before {
     background: var(--surface-border);
@@ -300,7 +318,7 @@
 }
 
 .pill {
-  font-size: 0.72rem;
+  font-size: 0.857rem;
   font-weight: 600;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
@@ -339,7 +357,7 @@
   width: 1.9rem;
   height: 1.9rem;
   border-radius: 50%;
-  font-size: 0.7rem;
+  font-size: 0.857rem;
   font-weight: 600;
   background: var(--today-accent-soft);
   color: var(--p-primary-color);
@@ -365,25 +383,25 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 0.75rem;
+  font-size: 0.857rem;
   font-weight: 600;
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
   white-space: nowrap;
 
   .pi {
-    font-size: 0.7rem;
+    font-size: 0.857rem;
   }
 }
 
 .status-warn {
   background: var(--today-warn-soft);
-  color: var(--today-warn);
+  color: var(--today-warn-text);
 }
 
 .status-danger {
   background: var(--today-danger-soft);
-  color: var(--today-danger);
+  color: var(--today-danger-text);
 }
 
 // Requests
@@ -410,7 +428,7 @@
 .count {
   min-width: 1.6rem;
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.857rem;
   font-weight: 600;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
@@ -427,7 +445,7 @@
 .meter-label {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  font-size: 0.857rem;
 }
 
 .meter {

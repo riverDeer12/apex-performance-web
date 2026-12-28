@@ -59,6 +59,10 @@
 
 .import-template-link {
   margin-left: 0.5rem;
+  // At least 24 px high to tap (WCAG 2.5.8).
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
 }
 
 :host ::ng-deep .p-toast-detail {

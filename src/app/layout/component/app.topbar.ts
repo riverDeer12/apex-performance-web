@@ -46,14 +46,15 @@ import { NotificationsBellComponent } from "../../features/notifications/compone
           "
           width="602"
           height="262"
-          alt="menu-logo"
+          alt="Apex Performance"
         />
       </a>
     </div>
 
     <div class="layout-topbar-actions">
       <div class="layout-config-menu">
-        <div class="relative" style="visibility: hidden">
+        <!-- Color picker is off: display none, so the invisible button no longer takes up topbar room. -->
+        <div class="relative hidden">
           <button
             class="layout-topbar-action layout-topbar-action-highlight"
             pStyleClass="@next"

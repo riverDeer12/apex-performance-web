@@ -1,6 +1,7 @@
 // German texts, same keys as English and Croatian in translations.ts.
 export const de: Record<string, string> = {
     "common.required": "Dieses Feld ist erforderlich.",
+    "common.search": "Suchen",
     "common.emailInvalid": "E-Mail ist ungültig.",
     "common.passwordMismatch": "Die Passwörter stimmen nicht überein.",
     "common.incompleteTitle": "Unvollständige oder fehlerhafte Daten",
