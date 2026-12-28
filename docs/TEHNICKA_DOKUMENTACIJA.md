@@ -463,6 +463,11 @@ dohvaća `GET /background-jobs/dashboard-token` i preusmjerava prozor na
 - Ikonski gumb s `pTooltip` dobiva i `[ariaLabel]` s istim ključem; tooltip čitač ekrana ne čita.
 - Oznake (`p-tag`) u svijetloj temi imaju pozadinu u 700 nijansi (`styles.scss`), jer je bijeli tekst na 500 nijansama
   2,3–3,8:1.
+- Gumbi u boji (success, info, warn, help, danger) u svijetloj temi: ispunjeni imaju pozadinu u 700 nijansi (hover 800,
+  aktivno 900), a obrubljeni i tekstualni tekst u 700 nijansi (`--p-button-*` u `styles.scss`). Larine 500 nijanse su
+  2,3–4:1 na bijelom. Tamna tema ostaje Larina.
+- `p-inputnumber` sa `showButtons` koristi `buttonLayout="horizontal"`: složeni gumbi bili su visoki 17 px.
+- Naslovna: polja forme upita imaju `:focus-visible` obrub od 2 px (`landing.component.scss`).
 - Svaka stranica ima `<main>` i jedan `h1` (na stranicama prijave vizualno skriven, `sr-only`).
 - Zum je dopušten (`index.html` bez `maximum-scale`/`user-scalable=no`); da se iOS ne bi zumirao na
   fokus, polja na mobitelu imaju 16px (`styles.scss`).

@@ -139,7 +139,7 @@
                 <input pInputText class="col-span-4" [name]="'color' + i" [(ngModel)]="variant.color" maxlength="50"
                        [placeholder]="'shop.color' | translate" />
                 <p-inputnumber class="col-span-3" [name]="'stock' + i" [(ngModel)]="variant.stock" [min]="0"
-                               [showButtons]="true" [inputStyle]="{ width: '100%' }"
+                               [showButtons]="true" buttonLayout="horizontal" [inputStyle]="{ width: '100%' }"
                                [ariaLabel]="'shop.stock' | translate" />
                 <p-button type="button" class="col-span-1" icon="pi pi-times" severity="danger" [text]="true"
                           [disabled]="form.variants.length === 1" (click)="removeVariant(i)"

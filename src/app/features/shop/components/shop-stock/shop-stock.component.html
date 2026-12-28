@@ -103,7 +103,7 @@
         </div>
         <div class="flex flex-col gap-2">
             <label for="stockQuantity">{{ (reason === "Correction" ? "shop.countedStock" : "shop.pieces") | translate }}</label>
-            <p-inputnumber inputId="stockQuantity" name="quantity" [(ngModel)]="quantity" [min]="0" [showButtons]="true" />
+            <p-inputnumber inputId="stockQuantity" name="quantity" [(ngModel)]="quantity" [min]="0" [showButtons]="true" buttonLayout="horizontal" />
             <small *ngIf="newStock !== null" [class.p-error]="newStock < 0" class="text-muted-color">
                 {{ "shop.newStock" | translate }}: {{ newStock }}</small>
         </div>
