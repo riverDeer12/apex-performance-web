@@ -7,7 +7,10 @@ import {DialogInfoComponent} from "../../../../../shared/components/dialog-info/
 import {AppointmentRequest} from "../../models/appointment-request";
 import {AppointmentRequestService} from "../../services/appointment-request.service";
 import {Appointment} from '../../../models/appointment';
-import {MessageService} from 'primeng/api';
+import {ConfirmationService, MessageService} from 'primeng/api';
+import {Observable} from 'rxjs';
+import {getErrorMessage} from '../../../../../constants/error-codes';
+import {ApproveOrDecline, confirmApproveOrDecline, requestConfirmMessage} from '../../../../../shared/extensions/appointment-confirmations';
 import {BusinessStatuses} from '../../../../../constants/business-statuses';
 import {CommonModule} from '@angular/common';
 import {TranslationService} from '../../../../../i18n/translation.service';
@@ -37,6 +40,8 @@ export class AppointmentRequestsComponent implements OnInit {
     // Request type shown on this page (CancelationRequest or JoinRequest),
     // all types are shown when the route does not set it.
     requestType?: string;
+    // The request being approved or declined: its buttons wait for the answer.
+    busyId: string | null = null;
 
     public get businessStatuses(): typeof BusinessStatuses {
         return BusinessStatuses;
@@ -48,6 +53,7 @@ export class AppointmentRequestsComponent implements OnInit {
         private dialogService: DialogService,
         private translationService: TranslationService,
         private authenticationService: AuthenticationService,
+        private confirmationService: ConfirmationService,
         route: ActivatedRoute,
     ) {
         this.requestType = route.snapshot.data['requestType'];
@@ -84,34 +90,46 @@ export class AppointmentRequestsComponent implements OnInit {
         appointmentRequest.status.name != BusinessStatuses.Pending &&
         appointmentRequest.status.name != BusinessStatuses.InProgress;
 
+    // Approving a cancelation cancels the whole appointment, a join charges a credit: both ask first.
     approve(appointmentRequest: AppointmentRequest): void {
-        this.appointmentRequestService.approveAppointmentRequest(appointmentRequest.id).subscribe({
-            next: (data) => {
-                this.messageService.add({
-                    severity: 'success',
-                    summary: this.translationService.t('common.success'),
-                    detail: this.translationService.t('appointmentRequests.approvedDetail')
-                });
-                this.loadData();
-            },
-            error: (err) => {
-                console.error(err);
-            },
-        });
+        this.confirm(appointmentRequest, 'approve', () =>
+            this.run(appointmentRequest, this.appointmentRequestService.approveAppointmentRequest(appointmentRequest.id),
+                'appointmentRequests.approvedDetail', 'appointmentRequests.approveFailed'));
     }
 
     decline(appointmentRequest: AppointmentRequest): void {
-        this.appointmentRequestService.declineAppointmentRequest(appointmentRequest.id).subscribe({
-            next: (data) => {
+        this.confirm(appointmentRequest, 'decline', () =>
+            this.run(appointmentRequest, this.appointmentRequestService.declineAppointmentRequest(appointmentRequest.id),
+                'appointmentRequests.declinedDetail', 'appointmentRequests.declineFailed'));
+    }
+
+    private confirm(appointmentRequest: AppointmentRequest, action: ApproveOrDecline, accept: () => void): void {
+        confirmApproveOrDecline(this.confirmationService, this.translationService,
+            this.translationService.t(`appointmentRequests.${action}ConfirmHeader`),
+            requestConfirmMessage(appointmentRequest, action, this.translationService), action, accept);
+    }
+
+    private run(appointmentRequest: AppointmentRequest, request: Observable<unknown>, doneKey: string, failedKey: string): void {
+        this.busyId = appointmentRequest.id;
+        request.subscribe({
+            next: () => {
+                this.busyId = null;
                 this.messageService.add({
                     severity: 'success',
                     summary: this.translationService.t('common.success'),
-                    detail: this.translationService.t('appointmentRequests.declinedDetail')
+                    detail: this.translationService.t(doneKey)
                 });
                 this.loadData();
             },
             error: (err) => {
-                console.error(err);
+                this.busyId = null;
+                this.messageService.add({
+                    severity: 'error',
+                    summary: this.translationService.t(failedKey),
+                    detail: getErrorMessage(err)
+                });
+                // Someone may have answered it meanwhile: show the current list.
+                this.loadData();
             },
         });
     }

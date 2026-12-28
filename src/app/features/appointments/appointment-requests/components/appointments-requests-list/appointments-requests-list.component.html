@@ -41,12 +41,12 @@
             <td>
                 <p-button
                     *ngIf="showActionButtons"
-                    (click)="approve(appointmentRequest)" class="mr-2" icon="pi pi-check" severity="success"
+                    (click)="approve(appointmentRequest)" [disabled]="busyId === appointmentRequest.id" class="mr-2" icon="pi pi-check" severity="success"
                     [label]="'appointmentsList.approve' | translate"
                     [outlined]="true" />
                 <p-button
                     *ngIf="showActionButtons"
-                    (click)="decline(appointmentRequest)" class="mr-2" icon="pi pi-times"
+                    (click)="decline(appointmentRequest)" [disabled]="busyId === appointmentRequest.id" class="mr-2" icon="pi pi-times"
                     severity="danger"
                     [label]="'appointmentsList.decline' | translate"
                     [outlined]="true" />

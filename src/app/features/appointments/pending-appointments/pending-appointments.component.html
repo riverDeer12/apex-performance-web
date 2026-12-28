@@ -43,9 +43,11 @@
             <td class="card-actions">
                 <ng-container *ngIf="canManage; else waiting">
                     <button class="p-button-outlined p-button-success mr-2" pButton type="button" icon="pi pi-check"
-                            [label]="'appointmentsList.approve' | translate" (click)="approve(appointment)"></button>
+                            [label]="'appointmentsList.approve' | translate" (click)="approve(appointment)"
+                            [disabled]="busyId === appointment.id"></button>
                     <button class="p-button-outlined p-button-danger" pButton type="button" icon="pi pi-times"
-                            [label]="'appointmentsList.decline' | translate" (click)="decline(appointment)"></button>
+                            [label]="'appointmentsList.decline' | translate" (click)="decline(appointment)"
+                            [disabled]="busyId === appointment.id"></button>
                 </ng-container>
                 <ng-template #waiting>{{ "appointmentsList.pending" | translate }}</ng-template>
             </td>
