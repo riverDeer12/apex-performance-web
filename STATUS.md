@@ -6,15 +6,15 @@
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
 - **Verzija:** production = test
-- **Zadnje ažurirano:** 2026-12-28
+- **Zadnje ažurirano:** 2026-12-29
 
 ## Zadnje isporučeno
+- 2026-12-29 Priručnik: odluka o zahtjevu za otkazivanje je konačna (odobreni se više ne može odbiti) i što aplikacija tada javi
 - 2026-12-28 Tamna tema: kartica Status kredita i redak klijenta bez kredita čitljivi (bili svijetli s bijelim tekstom), inicijali u avataru jačeg kontrasta
 - 2026-12-28 Gumbi u boji (npr. Odbij, Odobri) tamnije nijanse radi čitljivosti; polje za količinu u webshopu s gumbima −/+ sa strane; vidljiv fokus u formi upita na naslovnici
 - 2026-12-28 Forme i dijalozi čitljivi čitaču ekrana (oznake polja, Zatvori, ikonski gumbi); E-mail kod klijenta i trenera fokusira pravo polje; oznake statusa jačeg kontrasta; prazna mjera „—“ umjesto „nullcm“
 - 2026-12-28 Kvačice 24×24 px (lakše za dodir); uklonjen nekorišteni kod popisa termina
 - 2026-12-28 Pristupačnost: gumbi gornje trake 44×44 px i na 320 px, najmanji tekst 12 px, jači kontrast sivog teksta, oznake na poljima Pretraži
-- 2026-12-28 Odobri i Odbij (termini i zahtjevi, i na nadzornoj ploči) prvo pitaju s klijentom, vremenom i posljedicom; greška se prikazuje
 
 ## Čeka
 - Dorada UI-ja (web): dijalozi Detalji nisu pregledani (treba testni račun ili pregled vlasnika); provjera čitačem ekrana i samo tipkovnicom (na vlasniku); mobilne aplikacije sljedeće, u zasebnoj sesiji.
