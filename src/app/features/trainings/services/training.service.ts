@@ -28,8 +28,9 @@ export class TrainingService {
         this.http.put<{ id: string; startedAt: string | null; endedAt: string | null; isCompleted: boolean; completedAt: string | null }>(
             environment.apiUrl + "/trainings/" + trainingId + "/times", { startedAt, endedAt });
 
+    // creditReturned: the credit the training took was given back to the client (since 29.12.2026).
     deleteTraining = (trainingId: string) =>
-        this.http.delete(environment.apiUrl + "/trainings/" + trainingId);
+        this.http.delete<{ id: string; creditReturned?: boolean }>(environment.apiUrl + "/trainings/" + trainingId);
 
     // A coach's own trainings (logged in as a client) from an Excel or CSV file.
     importTrainings(file: File) {

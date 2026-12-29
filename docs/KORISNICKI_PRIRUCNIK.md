@@ -595,6 +595,15 @@ Tablica treninga s **Datum**, **Klijent**, **Naziv**, **Vježbe**, **Puls** i **
 
 **Ostale radnje u retku:** detalji, uređivanje, **Kopiraj trening** (novi trening s istim vježbama), **Spremi kao predložak** i brisanje.
 
+**Krediti pri spremanju treninga:** novi trening klijentu private coachinga sam skida **1 kredit** – nakon upisa treninga više ne treba ručno smanjivati kredite na profilu klijenta. Uz poruku o spremanju pojavi se poruka **Krediti**:
+
+- „Klijentu je skinut 1 kredit (ostalo: N).“
+- „Kredit nije skinut: klijent je tog dana imao odobren termin.“ – kredit je skinut pri odobravanju termina, pa se trening istog dana ne naplaćuje još jednom.
+- „Kredit nije skinut: tog dana je već skinut za drugi trening.“ – najviše jedan kredit po klijentu na dan.
+- „Klijent nema kredita: trening je spremljen, kredit nije skinut.“ (upozorenje) – krediti nikad ne idu u minus; nadoplatite kredite (poglavlje 5.2).
+
+Brisanje treninga koji je skinuo kredit vraća taj kredit („Klijentu je vraćen 1 kredit.“). Izmjena postojećeg treninga (i datuma) ne mijenja kredite. Klijenti online coachinga i membershipa te trener kao klijent nemaju kredite pa se kod njih ništa ne skida, kao ni kod uvoza treninga iz datoteke i treninga s drugih uređaja. Termin koji se odobri tek nakon upisanog treninga istog dana naplaćuje se zasebno. Treninzi spremljeni prije 29. 12. 2026. nisu skidali kredit, pa ih brisanje ne vraća. Mobilne aplikacije poruku o kreditu prikazuju od sljedećih izdanja, a kredit skida i trening spremljen iz njih.
+
 **Potpis treninga:** u detaljima treninga (ikona oka) ispod datuma i klijenta piše tko je trening **Napravio**, **Pokrenuo**, **Završio** i **Označio odrađenim**, s ulogom (npr. „Ivan Horvat (trener)“). Prikazuju se samo koraci koji su se dogodili; treninzi od prije 23. 12. 2026. nemaju potpis za pokretanje, završetak i označavanje. Klijenti vide imena trenera, a administratore studija kao **Studio**. Trening koji nije spremio trener nego administrator ili superadmin u tablici ima crvenu oznaku **Nije spremio trener** – provjerite je li točan.
 
 ![Trenerov popis treninga s gumbom Novi trening, filtrom Sva stanja, stupcima Datum, Klijent, Naziv, Vježbe, Puls i Stanje (Planiran, U tijeku, Odrađen) te gumbima radnji i porukom s gumbom Poništi (izmišljeni primjer)](images/trener-treninzi.webp)
