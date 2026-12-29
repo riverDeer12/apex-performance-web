@@ -1351,6 +1351,7 @@ export const it: Record<string, string> = {
     "errors.1303": "Disponibilità insufficiente in magazzino.",
     "errors.1304": "Questo codice promozionale non è valido.",
     "errors.1305": "Questo codice promozionale non vale per questi prodotti.",
+    "errors.1306": "Il cliente non ha abbastanza crediti.",
     "errors.1400": "Si è verificato un errore durante il salvataggio.",
     "errors.1401": "Si è verificato un errore durante l'invio dell'email.",
     "errors.1500": "Troppi tentativi. Attendi qualche minuto e riprova.",

@@ -1351,6 +1351,7 @@ export const de: Record<string, string> = {
     "errors.1303": "Nicht genug auf Lager.",
     "errors.1304": "Dieser Promo-Code ist ungültig.",
     "errors.1305": "Dieser Promo-Code gilt nicht für diese Produkte.",
+    "errors.1306": "Der Kunde hat nicht genug Credits.",
     "errors.1400": "Beim Speichern ist ein Fehler aufgetreten.",
     "errors.1401": "Beim Senden der E-Mail ist ein Fehler aufgetreten.",
     "errors.1500": "Zu viele Versuche. Bitte warte ein paar Minuten und versuche es erneut.",
