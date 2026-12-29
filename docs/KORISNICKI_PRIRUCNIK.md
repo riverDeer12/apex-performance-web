@@ -518,6 +518,8 @@ Termin koji kreira trener odmah je **odobren**, a svakom klijentu skida se jedan
 
 Gumbi **Termin** i **Zahtjev** otvaraju detalje, a stupac **Komentar** prikazuje objašnjenje klijenta. Klijenti o odluci dobivaju obavijest/e-mail.
 
+> Napomena: odluka o zahtjevu za otkazivanje je konačna. Odobreni zahtjev (termin je već otkazan i kredit vraćen) više se ne može odbiti, a zahtjev koji je u međuvremenu riješio netko drugi (npr. drugi trener ili ista stranica otvorena u drugoj kartici) ne mijenja se ponovno. U tom slučaju klik na **Odobri** ili **Odbij** ne mijenja ništa, a aplikacija javi **Zahtjev nije odobren** odnosno **Zahtjev nije odbijen** s objašnjenjem **Ovaj zapis je već promijenjen.** – osvježite stranicu da vidite stvarni status zahtjeva.
+
 ![Tablica Zahtjevi za otkazivanje sa statusima Odobren i Odbijen te gumbima Termin i Zahtjev; gumbi Odobri i Odbij prikazuju se samo kod zahtjeva na čekanju (pošiljatelji i komentari su zamagljeni)](images/trener-zahtjevi-otkazivanje.webp)
 
 ### 5.6 Vremenski termini
