@@ -318,11 +318,12 @@ export class TrainingsComponent implements OnInit {
             },
             accept: () => {
                 this.trainingService.deleteTraining(training.id).subscribe({
-                    next: () => {
+                    next: (deleted) => {
                         this.messageService.add({
                             severity: "success",
                             summary: this.translationService.t("common.success"),
-                            detail: this.translationService.t("trainings.deletedDetail"),
+                            detail: this.translationService.t("trainings.deletedDetail")
+                                + (deleted?.creditReturned ? " " + this.translationService.t("trainings.credit.returned") : ""),
                         });
                         this.loadData();
                     },

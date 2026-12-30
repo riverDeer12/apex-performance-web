@@ -46,6 +46,7 @@ import {
     formatPace,
     PaceType,
     parseDuration,
+    trainingCreditMessage,
 } from "../../models/training";
 import { TrainingService } from "../../services/training.service";
 import { TrainingTemplate, TrainingTemplateRequest } from "../../models/training-template";
@@ -558,7 +559,7 @@ export class TrainingFormComponent implements OnInit {
         const prefix = this.isTemplate ? "trainingTemplates" : "trainings";
 
         save$.subscribe({
-            next: () => {
+            next: (saved) => {
                 this.messageService.add({
                     severity: "success",
                     summary: this.translationService.t("common.success"),
@@ -566,6 +567,19 @@ export class TrainingFormComponent implements OnInit {
                         ? `${prefix}.createdDetail`
                         : `${prefix}.updatedDetail`),
                 });
+
+                // A new training takes one of the client's credits: say whether it did.
+                const credit = !this.isTemplate && this.type == ActionType.Create
+                    ? trainingCreditMessage((saved as Training | null)?.credit)
+                    : null;
+
+                if (credit)
+                    this.messageService.add({
+                        severity: credit.severity,
+                        summary: this.translationService.t("trainings.credit.summary"),
+                        detail: this.translationService.t(credit.key).replace("{count}", String(credit.count ?? "")),
+                        life: credit.severity === "warn" ? 8000 : 5000,
+                    });
 
                 this.loadingData = false;
 

@@ -60,6 +60,8 @@ export class Training {
     sessionId?: string | null;
     // Who created, started, ended and completed it, from the list of trainings (since 23.12.2026).
     signature?: TrainingSignature | null;
+    // What saving it did to the client's credits, only in the answer of creating it (since 29.12.2026).
+    credit?: TrainingCredit | null;
     // Set by the trainings page when loaded, for its state filter (not from the API).
     state?: TrainingState;
 }
@@ -272,4 +274,26 @@ export function describeSet(set: TrainingExerciseSet, paceType?: PaceType | null
     }
 
     return (set.reps || "-") + (weight ? ` × ${weight}` : "") + (duration ? ` · ${duration}` : "");
+}
+
+// A training the staff saves takes one credit of a client with individual trainings (docs/TRAININGS_API.md):
+// at most one a day, nothing on the day of an approved appointment, never below zero.
+export type TrainingCreditOutcome = "Taken" | "AppointmentCharged" | "AlreadyTakenToday" | "NoCredits" | "NotUsed";
+
+export interface TrainingCredit {
+    outcome: TrainingCreditOutcome;
+    // Credits after it, null when the client doesn't use credits.
+    creditsLeft?: number | null;
+}
+
+// The message shown after saving, or null when there is nothing to say (no credits used, or an older API).
+export function trainingCreditMessage(credit?: TrainingCredit | null):
+    { severity: "info" | "warn"; key: string; count: number | null } | null {
+    switch (credit?.outcome) {
+        case "Taken": return { severity: "info", key: "trainings.credit.taken", count: credit.creditsLeft ?? 0 };
+        case "AppointmentCharged": return { severity: "info", key: "trainings.credit.appointmentCharged", count: null };
+        case "AlreadyTakenToday": return { severity: "info", key: "trainings.credit.alreadyTakenToday", count: null };
+        case "NoCredits": return { severity: "warn", key: "trainings.credit.noCredits", count: null };
+        default: return null;
+    }
 }
