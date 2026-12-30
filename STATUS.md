@@ -5,11 +5,11 @@
 - **Projekt:** Apex Performance – web (Angular)
 - **Klijent:** Apex Performance (fitness studio)
 - **Status:** Aktivan
-- **Verzija:** production 29. 12. 2026.; test ima i poruku o kreditu pri spremanju treninga
-- **Zadnje ažurirano:** 2026-12-29
+- **Verzija:** production = test
+- **Zadnje ažurirano:** 2026-12-30
 
 ## Zadnje isporučeno
-- 2026-12-29 Spremanje treninga javlja kredit klijenta (skinut 1, ostalo N; nije skinut zbog termina ili drugog treninga tog dana; klijent nema kredita), brisanje javlja vraćen kredit; priručnik 5.8 (na testu)
+- 2026-12-30 Spremanje treninga javlja kredit klijenta (skinut 1, ostalo N; nije skinut zbog termina ili drugog treninga tog dana; klijent nema kredita), brisanje javlja vraćen kredit; priručnik 5.8
 - 2026-12-29 Greška 1306 „Klijent nema dovoljno kredita.” prevedena (hr/en/it/de); priručnik: odluka o zahtjevu za pridruživanje je konačna
 - 2026-12-29 Priručnik: odluka o zahtjevu za otkazivanje je konačna (odobreni se više ne može odbiti) i što aplikacija tada javi
 - 2026-12-28 Tamna tema: kartica Status kredita i redak klijenta bez kredita čitljivi (bili svijetli s bijelim tekstom), inicijali u avataru jačeg kontrasta
@@ -17,7 +17,7 @@
 - 2026-12-28 Forme i dijalozi čitljivi čitaču ekrana (oznake polja, Zatvori, ikonski gumbi); E-mail kod klijenta i trenera fokusira pravo polje; oznake statusa jačeg kontrasta; prazna mjera „—“ umjesto „nullcm“
 
 ## Čeka
-- Kredit pri spremanju treninga: web na testu, API na testu; produkcija uz odobrenje vlasnika (API deploy primjenjuje migraciju).
+- Poruka o kreditu pri spremanju treninga u iOS i Android aplikaciji: spojeno, u sljedećim izdanjima.
 - Dorada UI-ja (web): dijalozi Detalji nisu pregledani (treba testni račun ili pregled vlasnika); provjera čitačem ekrana i samo tipkovnicom (na vlasniku); mobilne aplikacije sljedeće, u zasebnoj sesiji.
 - Naslovnica: od vlasnika izjave klijenata, okvirna cijena private coachinga i teretane u Rijeci gdje trener radi (smiju li se navesti).
 - Google Business profil kao usluga na području Rijeke (bez adrese) i sitemap u Google Search Consoleu (na vlasniku); u Google Analyticsu označiti događaj generate_lead kao ključni.
